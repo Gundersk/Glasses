@@ -1,0 +1,189 @@
+- goal_id: MT-2026-11-15-literature-review-v7
+  closes: roadmap:этап1-шаг2
+  max_iter: 1
+  status: done
+  request_sha256: 9cb0ac979ec5f33d25047a281ccc85cfee9722ada10ca482330f5de5a6c11133
+  id: collect-sources
+  goal: Проверить актуальные внешние источники по заданию
+  kind: research
+  execution: approved_commands
+  commands:
+  - python -m autonomy.research "smart glasses live captions deaf hard of hearing
+    speaker identification research study accessibility products official" --max-pages
+    2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v7
+  - python -m autonomy.research "CHiME-8 MMCSG speaker attributed ASR online offline
+    diarization cpWER WDER DER audio visual active speaker detection benchmark papers"
+    --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v7
+  - python -m autonomy.research "Russian streaming speech recognition ASR benchmark
+    WER latency dataset Vosk sherpa-onnx model code weights data licenses hardware
+    official documentation" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v7
+  inputs:
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/request.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/context.md
+  - docs/agent-context.md
+  - docs/scope.md
+  - docs/benchmarks.md
+  - docs/roadmap-changes.md
+  - docs/environment.md
+  - STATUS.md
+  - docs/local-goals.md
+  - docs/literature-review-2026-11.md
+  - docs/sources.md
+  - experiments/engine_choice.md
+  - reports/analytics-note-2026-11.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/research-plan-01.json
+  time_limit_minutes: 10
+  acceptance:
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md.json
+  - research_collection: MT-2026-11-15-literature-review-v7
+  time_budget:
+    lane: sources
+    scope: shared_request_lane
+    allowed_seconds: 600.0
+  hint: ''
+  verify_file: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/verdicts/collect-sources-1794761857342056900-eb38e37c.json
+  receipt: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/receipt.json
+  verify_fingerprint:
+    path: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/verdicts/collect-sources-1794761857342056900-eb38e37c.json
+    status: file
+    sha256: 3e5c2f96463ac5f7ac9182b2da509f2e42f624fefba1113fa383cbdc741e5191
+    size: 10259
+    mtime_ns: 1794761857342619400
+- goal_id: MT-2026-11-15-literature-review-v7
+  closes: roadmap:этап1-шаг2
+  max_iter: 1
+  status: done
+  request_sha256: 9cb0ac979ec5f33d25047a281ccc85cfee9722ada10ca482330f5de5a6c11133
+  id: collect-sources-r2
+  goal: Проверить актуальные внешние источники по заданию
+  kind: research
+  execution: approved_commands
+  commands:
+  - python -m autonomy.research "CHiME-8 MMCSG speaker-attributed ASR official challenge
+    page cpWER WDER definition results" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-3.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v7
+  - python -m autonomy.research "streaming diarization comparison pyannote speaker-diarization-3.1
+    sherpa-onnx streaming zipformer CPU hardware requirements latency" --max-pages
+    2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-4.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v7
+  inputs:
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/request.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/context.md
+  - docs/agent-context.md
+  - docs/scope.md
+  - docs/benchmarks.md
+  - docs/roadmap-changes.md
+  - docs/environment.md
+  - STATUS.md
+  - docs/local-goals.md
+  - docs/literature-review-2026-11.md
+  - docs/sources.md
+  - experiments/engine_choice.md
+  - reports/analytics-note-2026-11.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/research-plan-02.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md.json
+  time_limit_minutes: 10
+  acceptance:
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-3.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-3.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-4.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-4.md.json
+  - research_collection: MT-2026-11-15-literature-review-v7
+  time_budget:
+    lane: sources
+    scope: shared_request_lane
+    allowed_seconds: 600.0
+  depends_on:
+  - collect-sources
+  hint: ''
+  verify_file: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/verdicts/collect-sources-r2-1794761934250100400-5b7637f7.json
+  receipt: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215829-101b1f909363/receipt.json
+  verify_fingerprint:
+    path: autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/verdicts/collect-sources-r2-1794761934250100400-5b7637f7.json
+    status: file
+    sha256: 174badab89c757559c90cb14ab70e99a70016f65e3dc36b8458fc63ef53f3d3d
+    size: 10308
+    mtime_ns: 1794761934250100400
+- goal_id: MT-2026-11-15-literature-review-v7
+  closes: roadmap:этап1-шаг2
+  max_iter: 2
+  status: pending
+  request_sha256: 9cb0ac979ec5f33d25047a281ccc85cfee9722ada10ca482330f5de5a6c11133
+  id: answer-mentor
+  kind: documentation
+  execution: document_only
+  goal: 'Здравствуйте, прошу сделать литературный обзор, что было сделано по Вашей
+    теме до Вас.
+
+
+    Тогда далее будет проще сравнивать Ваши результаты с аналогами, если они есть.'
+  inputs:
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/request.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/context.md
+  - docs/agent-context.md
+  - docs/scope.md
+  - docs/benchmarks.md
+  - docs/roadmap-changes.md
+  - docs/environment.md
+  - STATUS.md
+  - docs/local-goals.md
+  - docs/literature-review-2026-11.md
+  - docs/sources.md
+  - experiments/engine_choice.md
+  - reports/analytics-note-2026-11.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/research-plan-02.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-3.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-3.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-4.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-4.md.json
+  depends_on:
+  - collect-sources
+  - collect-sources-r2
+  time_limit_minutes: 15
+  hint: 'Писать только response.md, claims.json, decision.json в reports/mentor/MT-2026-11-15-literature-review-v7.
+    claims: список {id, claim, status:supported|unverified, source_url, quote, evidence_file}.
+    supported — точная цитата из sources-*.md.json, не из памяти. decision: {roadmap_change:boolean,
+    report_change:boolean, reason, trigger, options:[no_change,...], owner_actions:[...]}.
+    При roadmap_change нужен trigger и минимум один supported claim; не менять канонические
+    документы. В response.md ссылаться на claim id и URL, разделять источник/измерено/план;
+    дать ответ по каждому requirements карточки и ограничения поиска. Обязательная
+    матрица decision.coverage: [{topic: точная тема research_policy.topics, claim_ids:
+    [ID подтверждённых утверждений]}], по записи на каждую тему. Минимумы разных URL/доменов
+    берутся из research_policy; количество не доказывает полноту. Если источников
+    не хватает, не выдумывай цитаты: decision.completion_status=partial, limitations=[причины/что
+    не проверено], по каждой непокрытой теме claim_ids=[] и gap=причина. В response.md
+    явно напиши ЧАСТИЧНЫЙ РЕЗУЛЬТАТ и перечисли ограничения. Это сохранение материала,
+    не выполнение задания; полный исход completion_status=complete.'
+  acceptance:
+  - file_exists: reports/mentor/MT-2026-11-15-literature-review-v7/response.md
+  - file_exists: reports/mentor/MT-2026-11-15-literature-review-v7/claims.json
+  - file_exists: reports/mentor/MT-2026-11-15-literature-review-v7/decision.json
+  - mentor_response: MT-2026-11-15-literature-review-v7
+  time_budget:
+    lane: answer
+    scope: shared_request_lane
+    allowed_seconds: 900.0

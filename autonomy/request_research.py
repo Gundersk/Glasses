@@ -4,15 +4,33 @@ Models propose queries, never commands or policy changes. Versioned plans are
 orchestration artifacts; every execution change still needs critic approval.
 """
 import copy
+import contextvars
 import json
 import re
 from urllib.parse import urlsplit
 
 from . import paths
+from . import task_profiles
 
 FIELDS = {"topics", "max_queries", "pages_per_query", "max_plan_revisions",
           "max_followup_rounds", "answer_attempts", "min_sources", "min_domains",
-          "reuse_sources", "retrieval_budget_usd", "max_reader_calls"}
+          "reuse_sources", "retrieval_budget_usd", "max_reader_calls", "profile",
+           "sources_time_limit_minutes", "coordinator_time_limit_minutes"}
+
+_STORAGE = contextvars.ContextVar('research_storage', default=None)
+
+
+def _plan_root(card):
+    from . import intake
+    original = intake.root(card['spec']['id'])
+    override = _STORAGE.get()
+    if override is None:
+        return original / 'run'
+    request_id, folder = override
+    expected = original / 'recovery-collection/attempt-001'
+    if request_id != card['spec']['id'] or folder != expected or folder.resolve() != folder:
+        raise ValueError('invalid isolated research storage')
+    return folder
 
 
 def query_list(queries, cap):
@@ -34,16 +52,14 @@ def query_list(queries, cap):
 def validate_policy(value, seed_queries):
     if not isinstance(value, dict) or set(value) - FIELDS:
         raise ValueError("unknown research_policy fields")
-    p = dict(value)
+    p = task_profiles.profile_policy(value, seed_queries)
     topics = p.get("topics")
     if (not isinstance(topics, list) or not 1 <= len(topics) <= 8
             or any(not isinstance(t, str) or not t.strip() or len(t) > 200 for t in topics)
             or len(set(topics)) != len(topics)):
         raise ValueError("research_policy requires 1..8 distinct coverage topics")
     for key, low, high, default in (
-        ("max_queries", 1, 6, 6), ("pages_per_query", 1, 3, 2),
-        ("max_plan_revisions", 0, 1, 1), ("max_followup_rounds", 0, 1, 1),
-        ("answer_attempts", 1, 2, 2), ("min_sources", 2, 12, 3),
+        ("min_sources", 2, 12, 3),
         ("min_domains", 1, 6, 2),
     ):
         v = p.setdefault(key, default)
@@ -70,8 +86,7 @@ def policy(card):
 
 
 def plan_files(card):
-    from . import intake
-    return sorted((intake.root(card["spec"]["id"]) / "run").glob("research-plan-*.json"))
+    return sorted(_plan_root(card).glob("research-plan-*.json"))
 
 
 def read_plan(card):
@@ -123,7 +138,7 @@ def propose(card, proposal, model, kind):
     data = {"request_sha256": card["sha256"], "previous_sha256": old["sha256"],
             "queries": queries, "reason": proposal["reason"], "kind": kind, "author_model": model}
     data["sha256"] = intake.digest(data)
-    fp = intake.root(card["spec"]["id"]) / "run" / f"research-plan-{number:02d}.json"
+    fp = _plan_root(card) / f"research-plan-{number:02d}.json"
     fp.parent.mkdir(parents=True, exist_ok=True)
     with fp.open("x", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -134,8 +149,7 @@ def propose(card, proposal, model, kind):
 
 
 def pending_update(card):
-    from . import intake
-    return intake.root(card["spec"]["id"]) / "run" / "research-update.pending.json"
+    return _plan_root(card) / "research-update.pending.json"
 
 
 def begin_update(card):
@@ -154,7 +168,7 @@ def commit_update(card, st):
     pending_update(card).unlink()
 
 
-def review_output(data, adaptive):
+def review_output(data, adaptive, research_policy=None):
     allowed = {"PASS", "FAIL", "ESCALATE"} | ({"SEARCH", "PARTIAL"} if adaptive else set())
     if (not isinstance(data, dict) or not isinstance(data.get("verdict"), str)
             or data["verdict"].upper() not in allowed or not isinstance(data.get("reason"), str)
@@ -165,7 +179,7 @@ def review_output(data, adaptive):
     if set(data) != keys:
         raise ValueError("unexpected REVIEW fields")
     if verdict == "SEARCH":
-        query_list(data["research_queries"], 6)
+        query_list(data["research_queries"], task_profiles.caps(research_policy)["max_queries"])
     return dict(data, verdict=verdict)
 
 
@@ -174,7 +188,7 @@ def evidence_bundle(card):
     from . import intake
     from .claim_validation import ClaimValidationError, validate_claims
     claims = json.loads((intake.output_dir(card) / "claims.json").read_text(encoding="utf-8"))
-    if not isinstance(claims, list) or len(claims) > 30:
+    if not isinstance(claims, list) or len(claims) > task_profiles.caps(policy(card))["max_claims"]:
         raise ValueError("invalid claims bundle")
     text = (intake.output_dir(card) / "response.md").read_text(encoding="utf-8")
     validate_claims(card, claims, text)
@@ -291,6 +305,11 @@ def check_coverage(card, claims, decision):
             if not partial or not isinstance(gap, str) or not gap.strip() or len(gap) > 1000:
                 raise ValueError("uncovered topic requires explicit partial gap")
             gaps.append({"topic": entry["topic"], "reason": gap})
+        elif 'gap' in entry:
+            gap = entry['gap']
+            if not partial or not isinstance(gap, str) or not gap.strip() or len(gap) > 1000:
+                raise ValueError('explicit coverage gap requires partial result and reason')
+            gaps.append({'topic': entry['topic'], 'reason': gap})
         seen.add(entry["topic"])
     return {"distinct_sources": len(urls), "distinct_domains": len(domains),
             "coverage_topics": sum(bool(e["claim_ids"]) for e in coverage),

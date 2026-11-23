@@ -1,0 +1,171 @@
+[
+  {
+    "id": "C01",
+    "claim": "AirCaps заявляет на своём сайте точность субтитров 97% и задержку 300 мс для очков с живыми субтитрами.",
+    "status": "supported",
+    "source_url": "https://aircaps.com",
+    "quote": "## Real-Time Captions 97% accuracy, even in noisy restaurants, parties, and crowded spaces. 300ms latency — captions faster than you can blink.",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json",
+    "evidence_sha256": "a4fa04d33ce99b729ede7531ecbb2b26f3763bd2a672c4e7131241fb173882e0",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "claim": "AirCaps упоминает speaker identification как функцию AI-встреч, но не описывает методику атрибуции говорящего.",
+    "status": "supported",
+    "source_url": "https://aircaps.com",
+    "quote": "Get real-time insights, automatic meeting notes with action items, MEDDIC tracking, speaker identification, and searchable conversation history.",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json",
+    "evidence_sha256": "a4fa04d33ce99b729ede7531ecbb2b26f3763bd2a672c4e7131241fb173882e0",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "claim": "Статья об AR-субтитрах с эмоциональными подсказками для глухих и слабослышащих использует Unity и добавляет маркеры тона и жестов в реальном времени.",
+    "status": "supported",
+    "source_url": "https://arxiv.org/pdf/2504.17171",
+    "quote": "These enhanced captions are rendered in an AR interface developed with Unity, and provide contextual annotations such as speaker tone markers (e.g., \"[concerned]\") and gesture indicators (e.g., \"[nods]\").",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json",
+    "evidence_sha256": "d556926dfe01cb729c0172066369a83fbe88ca2306e0a67f2ff46a627a2066c1",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "claim": "Корпус Golos содержит около 1240 часов русской речи с ручной аннотацией и опубликован свободно.",
+    "status": "supported",
+    "source_url": "https://www.isca-archive.org/interspeech_2021/karpov21_interspeech.pdf",
+    "quote": "The total duration of the audio is about 1240 hours. We have made the corpus freely avail- able to download, along with the acoustic model with CTC loss prepared on this corpus.",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json",
+    "evidence_sha256": "13b64387aa56313a12c1dd5fa52e5e654a9ed4dfc9b09494f663bb6721f601a1",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "claim": "Streaming Sortformer использует Arrival-Order Speaker Cache для хранения эмбеддингов ранее наблюдавшихся говорящих.",
+    "status": "supported",
+    "source_url": "https://arxiv.org/html/2507.18446v1",
+    "quote": "The proposed approach employs an Arrival-Order Speaker Cache (AOSC) to store frame-level acoustic embeddings of previously observed speakers.",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json",
+    "evidence_sha256": "2213d15af015526e5e7696611ecb7ba57e797bede68c75b6bb1427f41ff02954",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    ]
+  },
+  {
+    "id": "C13",
+    "claim": "TalkNet — модель активного говорящего (ASD) из статьи ACM MM 2021, определяющая, говорит ли лицо на экране.",
+    "status": "supported",
+    "source_url": "https://github.com/TaoRuijie/TalkNet-ASD/tree/main",
+    "quote": "This repository contains the code for our ACM MM 2021 paper (oral), TalkNet, an active speaker detection model to detect 'whether the face in the screen is speaking or not?'.",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json",
+    "evidence_sha256": "c27f435848625909f1e917cdc9abe53b829e93f158b503b44d409bc33d9b5f6d",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    ]
+  },
+  {
+    "id": "C15",
+    "claim": "Статья об ансамбле ASD для egocentric записей отмечает, что в очках синхронизационные методы ASD деградируют из-за окклюзий, размытия и перекрытия речи.",
+    "status": "supported",
+    "source_url": "https://arxiv.org/html/2508.10580",
+    "quote": "In egocentric recordings, e.g. captured by head-worn recording devices, such as smart or AR (AR) glasses, synchronisation-based ASD performance deteriorates significantly when compared to their performance on exocentric benchmarks",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json",
+    "evidence_sha256": "c27f435848625909f1e917cdc9abe53b829e93f158b503b44d409bc33d9b5f6d",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "method": "archive",
+        "source_path": "autonomy/workspace/requests/MT-2026-11-13-literature-review-v4/sources-3.md.json",
+        "source_sha256": "4f760be22b3523b63a0c468441866fd4c69f54f04ac61eff5c787c53ff6c08e7",
+        "receipt_path": "autonomy/workspace/requests/MT-2026-11-13-literature-review-v4/run/evidence/20261114T192027-2aca15e46789/receipt.json",
+        "receipt_sha256": "10e1523c44deaedb601616a78283b560124bdf729c19439f257b86bfb600cd4b",
+        "original_accessed": "2026-11-14T14:20:36Z",
+        "captured_accessed": "2026-11-14T14:20:36Z",
+        "max_age_days": 30,
+        "verified_at": "2026-11-15T19:29:15.489742Z",
+        "age_days": 1.214345946087963,
+        "limitation": "Archived fetched text; no scientific acceptance inherited"
+      }
+    ]
+  },
+  {
+    "id": "C21",
+    "claim": "DASHA — модульный каскад диаризации, speaker-attributed ASR и LLM-извлечения для медицинских диалогов на хинглише.",
+    "status": "supported",
+    "source_url": "https://arxiv.org/html/2603.06373v2",
+    "quote": "and propose DASHA, a modular cascade of diarization, speaker-attributed ASR (SA-ASR) and LLM-based extraction.",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json",
+    "evidence_sha256": "987418b1e3815901c4fe1a046653dbcabb4b592fa2026ae1f7d0e9d8cbcfda34",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    ]
+  },
+  {
+    "id": "C22",
+    "claim": "pyannote/speaker-diarization требует принятия условий на Hugging Face для доступа к файлам модели.",
+    "status": "supported",
+    "source_url": "https://huggingface.co/pyannote/speaker-diarization",
+    "quote": "This repository is publicly accessible, but you have to accept the conditions to access its files and content.",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json",
+    "evidence_sha256": "987418b1e3815901c4fe1a046653dbcabb4b592fa2026ae1f7d0e9d8cbcfda34",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    ]
+  },
+  {
+    "id": "C23",
+    "claim": "pyannote/speaker-diarization сообщает real-time factor около 2.5% на GPU Tesla V100.",
+    "status": "supported",
+    "source_url": "https://huggingface.co/pyannote/speaker-diarization",
+    "quote": "Real-time factor is around 2.5% using one Nvidia Tesla V100 SXM2 GPU (for the neural inference part) and one Intel Cascade Lake 6248 CPU",
+    "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json",
+    "evidence_sha256": "987418b1e3815901c4fe1a046653dbcabb4b592fa2026ae1f7d0e9d8cbcfda34",
+    "editorial_scope": "Inherited fragment only; use only narrow statement entailed by quote, not full legacy claim",
+    "retrieval": [
+      {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"CHiME-8 MMCSG speaker-attributed ASR official challenge page cpWER WDER definition results\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-3.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7",
+  "command_sha256": "7abb7b2dd55798dcf4115c09f0e2b33178d11d4ee28baeec8098780a26d605cb",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794761909775996700,
+  "finished_ns": 1794761922902536700,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215829-101b1f909363\\command-000.stdout.txt",
+    "status": "file",
+    "sha256": "8d5bcfaab4d0616efbed4ca01cd26b7fb5c998849b89ee378c6b424b073b6436",
+    "size": 194,
+    "mtime_ns": 1794761922903535500
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215829-101b1f909363\\command-000.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794761922910540900
+  }
+}

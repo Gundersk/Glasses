@@ -5,6 +5,7 @@ submit ничего не запускает. run — явный запуск д�
 """
 import argparse
 import contextlib
+from contextvars import ContextVar
 import copy
 import hashlib
 import json
@@ -19,6 +20,8 @@ CONTEXT_FILES = ("docs/agent-context.md", "docs/scope.md", "docs/benchmarks.md",
 KINDS = {"question", "research", "report", "roadmap_change", "measurement", "code"}
 TRIGGERS = {"hardware_or_license", "missing_reference", "license_restriction",
             "premise_refuted", "prior_art", "deadline_risk"}
+
+_RECOVERY_CONTEXT = ContextVar('intake_recovery_context', default=None)
 
 
 def digest(value):
@@ -64,7 +67,7 @@ def validate(spec):
     if not isinstance(spec, dict):
         raise ValueError("карточка должна быть JSON-объектом")
     allowed = {"id", "instruction", "kind", "closes", "requirements", "research_queries",
-               "budget_usd", "time_limit_minutes", "context_files", "research_policy"}
+               "budget_usd", "time_limit_minutes", "context_files", "research_policy", "strategic_review"}
     if set(spec) - allowed:
         raise ValueError("неизвестные поля карточки: " + ", ".join(sorted(set(spec) - allowed)))
     spec = copy.deepcopy(spec)
@@ -72,14 +75,20 @@ def validate(spec):
     spec["instruction"] = _text(spec.get("instruction"), "instruction")
     if spec.get("kind") not in KINDS:
         raise ValueError("неизвестный kind")
+    if "strategic_review" in spec:
+        from .strategic_review import validate_contract
+        if spec["kind"] != "research":
+            raise ValueError("strategic_review is only allowed for research requests")
+        spec["strategic_review"] = validate_contract(spec["strategic_review"])
     scope_step(spec.get("closes"))
     requirements = spec.get("requirements")
     if not isinstance(requirements, list) or not 1 <= len(requirements) <= 12:
         raise ValueError("requirements: нужны 1–12 критериев ответа")
     spec["requirements"] = [_text(x, "requirement", 1500) for x in requirements]
     queries = spec.setdefault("research_queries", [])
-    if not isinstance(queries, list) or len(queries) > 3:
-        raise ValueError("research_queries: максимум 3 запроса")
+    profiled = isinstance(spec.get('research_policy'), dict) and bool(spec['research_policy'].get('profile'))
+    if not isinstance(queries, list) or len(queries) > (12 if profiled else 3):
+        raise ValueError("research_queries: превышен предел начального плана")
     for query in queries:
         _text(query, "query", 500)
         # shellutil может перейти к shell=True; такие запросы не исполняем вообще.
@@ -145,8 +154,16 @@ def load(request_id, *, require_current=True):
     validate(card["spec"])
     if (root(request_id) / "context.md").read_text(encoding="utf-8") != render_context(card):
         raise ValueError("контекстная записка изменена после регистрации")
-    if require_current and context_hashes(card["spec"]) != card["context_sha256"]:
-        raise ValueError("контекст изменился: пересмотреть задание и зарегистрировать новую версию с новым id")
+    if require_current:
+        current = context_hashes(card["spec"])
+        overlay = _RECOVERY_CONTEXT.get()
+        if overlay and overlay[0] == request_id and overlay[1] == card['sha256']:
+            # Even a return to the original context after preparation is drift.
+            valid = current == overlay[2] and scope_step(card['spec']['closes']) == card['scope_quote']
+        else:
+            valid = current == card["context_sha256"]
+        if not valid:
+            raise ValueError("контекст изменился: требуется повторная проверка задания")
     return card
 
 
@@ -204,6 +221,8 @@ def build_plan(card):
     if policy:
         from . import request_limits
         caps = request_limits.lane_caps(card)
+        if policy.get('profile'):
+            tasks[0]['time_limit_minutes'] = caps['sources'] / 60
         for task, lane in zip(tasks, ("sources", "answer")):
             task["time_budget"] = {"lane": lane, "scope": "shared_request_lane",
                                    "allowed_seconds": caps[lane]}
@@ -216,6 +235,10 @@ def build_plan(card):
             "limitations=[причины/что не проверено], по каждой непокрытой теме claim_ids=[] и gap=причина. "
             "В response.md явно напиши ЧАСТИЧНЫЙ РЕЗУЛЬТАТ и перечисли ограничения. "
             "Это сохранение материала, не выполнение задания; полный исход completion_status=complete.")
+    if "strategic_review" in spec:
+        from .strategic_review import RESULT_PROMPT, validate_contract
+        validate_contract(spec["strategic_review"])
+        tasks[-1]["hint"] += RESULT_PROMPT
     return tasks
 
 
@@ -230,8 +253,9 @@ def check_response(request_id):
     text = (folder / "response.md").read_text(encoding="utf-8")
     claims = json.loads((folder / "claims.json").read_text(encoding="utf-8"))
     decision = json.loads((folder / "decision.json").read_text(encoding="utf-8"))
+    from .task_profiles import caps
     if (not 300 <= len(text.strip()) <= 24000 or not isinstance(claims, list)
-            or len(claims) > 30 or not isinstance(decision, dict)):
+            or len(claims) > caps(card['spec'].get('research_policy') or {})['max_claims'] or not isinstance(decision, dict)):
         raise ValueError("недостаточный ответ/нет списка утверждений")
     from . import request_research
     supported = validate_claims(card, claims, text)["supported_claims"]
@@ -252,34 +276,54 @@ def check_response(request_id):
             or "no_change" not in decision.get("options", []) or not supported):
         raise ValueError("RC требует проверенного факта, триггера и альтернативы no_change")
     coverage = request_research.check_coverage(card, claims, decision)
+    if "strategic_review" in card["spec"]:
+        from .strategic_review import validate_result
+        validate_result(card["spec"], claims, decision)
     return {"pass": True, "supported_claims": supported, **coverage,
             "limitation": "Проверены структура и наличие цитат, не истинность вывода/полнота обзора; нужен независимый REVIEW"}
 
 
 @contextlib.contextmanager
-def runtime(request_id):
+def runtime(request_id, *, recovery=None):
     """Отдельные STATE/план/вердикты/цели; общие доказательства и карта не меняются."""
     from . import goals, runner
-    card = load(request_id)
+    overlay_token = None
+    if recovery is None:
+        card = load(request_id)
+        base = root(request_id) / "run"
+        if base.exists():
+            raise ValueError("повторный запуск этого id запрещён; сохранить результат, проверить и создать новую версию")
+    else:
+        from . import request_recovery
+        metadata = request_recovery.inspect_resume(request_id, recovery)
+        card = load(request_id, require_current=False)
+        if metadata['request_sha256'] != card['sha256']:
+            raise request_recovery.RecoveryError('card_changed')
+        base = Path(recovery).absolute()
     if card["spec"]["kind"] in ("measurement", "code"):
         raise ValueError("это задание требует отдельно утверждённого исполнимого протокола")
-    base = root(request_id) / "run"
-    if base.exists():
-        raise ValueError("повторный запуск этого id запрещён; сохранить результат, проверить и создать новую версию")
-    base.mkdir(parents=True, exist_ok=False)
+    if recovery is None:
+        base.mkdir(parents=True, exist_ok=False)
     changes = {"WORKSPACE": base, "STATE_FILE": base / "STATE.json", "NIGHT_LOG": base / "NIGHT_LOG.md",
                "CACHE_DIR": base / "cache",
                "RUNS_DIR": base / "runs", "TASKS_DIR": base / "tasks", "OUTBOX_DIR": base / "outbox"}
     old = {key: getattr(paths, key) for key in changes}
-    old_runner = (runner.PLAN_FILE, runner.SNAP_FILE, runner.APPROVAL_FILE, runner._ACTIVE_REQUEST)
+    old_runner = (runner.PLAN_FILE, runner.SNAP_FILE, runner.APPROVAL_FILE, runner._ACTIVE_REQUEST,
+                  getattr(runner, '_RECOVERY_SOURCE_WORKSPACE', None))
     old_goals = goals.GOALS_FILE
     try:
+        if recovery is not None:
+            overlay_token = _RECOVERY_CONTEXT.set((request_id, card['sha256'],
+                                                    dict(metadata['current_context_sha256'])))
+            load(request_id)  # Close the inspect-to-bind drift window fail-closed.
         for key, value in changes.items():
             setattr(paths, key, value)
-        paths.ensure_dirs()
+        if recovery is None:
+            paths.ensure_dirs()
         goals.GOALS_FILE = base / "goals.yaml"
         # Это служебный реестр разового запуска, не новый дедлайн карты.
-        goals.save({"global": {"statement": "Ответить на задание в контексте проекта", "deadline": "not_assigned_by_owner"},
+        if recovery is None:
+            goals.save({"global": {"statement": "Ответить на задание в контексте проекта", "deadline": "not_assigned_by_owner"},
                     "stage": {"id": "request", "title": request_id, "deadline": "not_assigned_by_owner",
                               "status": "active", "exit_criteria": []},
                     "local_goals": [{"id": request_id, "text": card["spec"]["instruction"],
@@ -288,12 +332,16 @@ def runtime(request_id):
         runner.SNAP_FILE = base / "snapshot_before.json"
         runner.APPROVAL_FILE = base / "night_plan.approval.json"
         runner._ACTIVE_REQUEST = card
+        runner._RECOVERY_SOURCE_WORKSPACE = Path(metadata['source_run']) if recovery is not None else None
         yield card
     finally:
         for key, value in old.items():
             setattr(paths, key, value)
-        runner.PLAN_FILE, runner.SNAP_FILE, runner.APPROVAL_FILE, runner._ACTIVE_REQUEST = old_runner
+        (runner.PLAN_FILE, runner.SNAP_FILE, runner.APPROVAL_FILE, runner._ACTIVE_REQUEST,
+         runner._RECOVERY_SOURCE_WORKSPACE) = old_runner
         goals.GOALS_FILE = old_goals
+        if overlay_token is not None:
+            _RECOVERY_CONTEXT.reset(overlay_token)
 
 
 def main(argv=None):
@@ -302,6 +350,13 @@ def main(argv=None):
     subs.add_parser("submit").add_argument("spec")
     for name in ("show", "check", "run"):
         subs.add_parser(name).add_argument("id")
+    subs.add_parser("prepare-resume").add_argument("id")
+    resume = subs.add_parser("resume")
+    resume.add_argument("id")
+    resume.add_argument("recovery_path")
+    recover = subs.add_parser("recover-collection")
+    recover.add_argument("id")
+    recover.add_argument("--prepare", action="store_true")
     args = parser.parse_args(argv)
     if args.command == "submit":
         print(submit(json.loads(Path(args.spec).read_text(encoding="utf-8"))))
@@ -313,6 +368,33 @@ def main(argv=None):
         except ClaimValidationError as exc:
             print(str(exc))
             return 1
+    elif args.command == "prepare-resume":
+        from . import request_recovery
+        try:
+            print(request_recovery.prepare_resume(args.id))
+        except request_recovery.RecoveryError as exc:
+            print(json.dumps({'error': exc.code}))
+            return 1
+    elif args.command == "resume":
+        # Do not call tick until the parent integrates cumulative coordinator
+        # accounting and source-workspace proof validation and reviews the guard.
+        from . import request_recovery
+        try:
+            request_recovery.inspect_resume(args.id, args.recovery_path)
+            raise request_recovery.RecoveryError('launch_not_integrated')
+        except request_recovery.RecoveryError as exc:
+            print(json.dumps({'error': exc.code}))
+            return 1
+    elif args.command == "recover-collection":
+        from . import collection_recovery, runner
+        folder = root(args.id) / 'recovery-collection' / 'attempt-001'
+        if args.prepare or not folder.parent.exists():
+            folder = collection_recovery.prepare(args.id)
+        if args.prepare:
+            print(folder)
+        else:
+            with collection_recovery.runtime(args.id, folder):
+                return runner.tick()
     else:
         from . import runner
         with runtime(args.id):

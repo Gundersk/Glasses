@@ -1,0 +1,7 @@
+{
+  "operation": "lossless_claims_v1_envelope_unwrap",
+  "before_sha256": "e4d3c51dd2f50716af782dc30fc50841316211efa0828ab843b6e33fb95d913f",
+  "after_sha256": "47bd861e9ba0cc69260b578b8139002294b27d3466a0a2a1e9a2b4d8bcb1872d",
+  "claims_unchanged": true,
+  "author_model_calls": 0
+}

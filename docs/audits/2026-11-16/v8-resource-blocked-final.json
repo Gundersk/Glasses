@@ -1,0 +1,111 @@
+{
+  "recorded": "2026-11-16T19:27:51.428740+05:00",
+  "closes": [
+    "LG-2026-11-16-01",
+    "LG-2026-11-16-02"
+  ],
+  "request_id": "MT-2026-11-15-literature-review-v8",
+  "request_sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811",
+  "request_sha_matches_card": true,
+  "request_outcome": "partial",
+  "semantic_review": "PARTIAL",
+  "scientific_completion": false,
+  "resource_blocked_reason": "Full coverage needs new scientific sources and revision, but answer_attempts=4/4 and kimi_pro=8/8; no fifth author or replacement card is permitted.",
+  "artifacts": {
+    "reports\\mentor\\MT-2026-11-15-literature-review-v8\\response.md": {
+      "expected_sha256": "333329345a99f4cfd51d686d318bb450e20b134b9e204c6f1c5feb4774ac85bb",
+      "actual_sha256": "333329345a99f4cfd51d686d318bb450e20b134b9e204c6f1c5feb4774ac85bb",
+      "unchanged": true
+    },
+    "reports\\mentor\\MT-2026-11-15-literature-review-v8\\claims.json": {
+      "expected_sha256": "bdca53d896e286a65566fde730979cd7c8707970d053068c9a0de79ea0782f78",
+      "actual_sha256": "bdca53d896e286a65566fde730979cd7c8707970d053068c9a0de79ea0782f78",
+      "unchanged": true
+    },
+    "reports\\mentor\\MT-2026-11-15-literature-review-v8\\decision.json": {
+      "expected_sha256": "087d1daab17e1be7b35b602e22ce07d0c7ab519447d470e43151d3f25f3ced47",
+      "actual_sha256": "087d1daab17e1be7b35b602e22ce07d0c7ab519447d470e43151d3f25f3ced47",
+      "unchanged": true
+    }
+  },
+  "facts_sha256": "de49218b7a6ce2eeee872df7df1a02d6a11509c1e53364e58b51d6bcb2197513",
+  "facts_sha_matches_lifecycle": true,
+  "lifecycle_outcome": "partial",
+  "ledger": {
+    "request_answer_attempts": 4,
+    "request_sources_attempted": 13,
+    "request_work_seconds": {
+      "sources": 128.45199999999022,
+      "answer": 158.85900000005495
+    },
+    "request_coordinator_seconds": 1023.0469999999623,
+    "attempts_by_provider": {
+      "kimi_pro": 8,
+      "chatgpt": 3,
+      "deepseek1017": 4,
+      "chatgpt_critic": 1
+    },
+    "calls_by_provider": {
+      "kimi_pro": 8,
+      "chatgpt": 1,
+      "deepseek1017": 4,
+      "chatgpt_critic": 1
+    },
+    "budget_used_usd": 0.049417681
+  },
+  "answer_attempts": {
+    "allowed": 4,
+    "used": 4,
+    "remaining": 0
+  },
+  "observer_before_mission_result": {
+    "worker_alive": false,
+    "lifecycle": "partial",
+    "facts_sha": "de49218b7a6ce2eeee872df7df1a02d6a11509c1e53364e58b51d6bcb2197513",
+    "accepted_complete": false
+  },
+  "live_primary_return": {
+    "session_id": "ses_e1b40a47affeuQ5X378Eh2ieEb",
+    "session_matches": true,
+    "agent": "mentor",
+    "model": {
+      "id": "k3.1-pro",
+      "providerID": "kimi-code-plan-global",
+      "variant": "high"
+    },
+    "session_cost_metadata": 0,
+    "acknowledged_message_id": "msg_1e4bf5d320013GU0FlG43Vdpv1",
+    "acknowledged_user_message_present": true,
+    "assistant_messages_after_ack": 10,
+    "initial_live_dispatch_confirmed": true,
+    "quota_wait_resume_confirmed": false,
+    "note": "Read-only local OpenCode API check. Zero cost metadata is not a billing guarantee; live initial dispatch does not prove quota self-wake or crash recovery."
+  },
+  "offline_recheck": {
+    "command": ".venv\\Scripts\\python.exe -m unittest discover -s experiments/mission_watchdog -p test_*.py -q",
+    "returncode": 0,
+    "tests": 51,
+    "log": "docs/audits/2026-11-16/mission-watchdog-live-recheck.log",
+    "log_sha256": "f875fd69ff636e74c007695f84106786734f988286b758a94d80d4b77fc9f2dd",
+    "scope": "offline tests only; no native generation in tests"
+  },
+  "forbidden_actions": [
+    "no paid research API",
+    "no new author attempt",
+    "no paid subagent",
+    "no model switch",
+    "no ledger reset",
+    "no new request card",
+    "no report submission",
+    "no roadmap change"
+  ],
+  "analysis_artifact": "reports/mentor/MT-2026-11-15-literature-review-v8/GAP-ANALYSIS.md",
+  "controller_terminal": "author cap exhausted; accepted partial retained, full mission unresolved",
+  "controller_session_id": "ses_e1b40a47affeuQ5X378Eh2ieEb",
+  "mission_result": {
+    "status": "resource_blocked",
+    "session_id": "ses_e1b40a47affeuQ5X378Eh2ieEb",
+    "request_outcome": "partial",
+    "sha256": "cc5cb219d75d3a30111e330f6b8c03609e53f25686d334190e67c87c753fd16e"
+  }
+}

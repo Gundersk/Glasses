@@ -1,0 +1,206 @@
+- goal_id: MT-2026-11-15-literature-review-v8
+  closes: roadmap:этап1-шаг2
+  max_iter: 1
+  status: done
+  request_sha256: b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811
+  id: collect-sources
+  goal: Проверить актуальные внешние источники по заданию
+  kind: research
+  execution: approved_commands
+  commands:
+  - python -m autonomy.research "smart glasses live captions XRAI AirCaps Even Realities
+    official documentation supported languages speaker identification" --max-pages
+    2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "Russian multilingual streaming speech recognition
+    benchmark WER latency datasets research paper" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "streaming ASR sherpa-onnx Vosk NVIDIA NeMo official
+    documentation hardware requirements code model license" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "streaming speaker attributed speech recognition t-SOT
+    SURT serialized output training original paper" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "online offline speaker diarization EEND diart Sortformer
+    speaker label stability original paper" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "Russian conversational speech corpus speaker diarization
+    transcripts dataset license" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "audiovisual active speaker detection TalkNet Light-ASD
+    AVA original papers captions" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "speaker attributed transcription cpWER tcpWER WDER
+    DER definitions evaluation original papers MeetEval" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "live caption latency accuracy deaf hard of hearing
+    comprehension user study" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "on-device cloud edge hybrid speech recognition diarization
+    real-time captions research latency privacy" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  - python -m autonomy.research "speech recognition diarization pretrained model weights
+    code dataset licenses official documentation" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md"
+    --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls
+    2 --reader-scope MT-2026-11-15-literature-review-v8
+  inputs:
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/request.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/context.md
+  - docs/agent-context.md
+  - docs/scope.md
+  - docs/benchmarks.md
+  - docs/roadmap-changes.md
+  - docs/environment.md
+  - STATUS.md
+  - docs/local-goals.md
+  - docs/literature-review-2026-11.md
+  - docs/sources.md
+  - docs/research-thesis.md
+  - reports/analytics-note-2026-11.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/research-plan-01.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json
+  time_limit_minutes: 45.0
+  acceptance:
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md
+  - file_exists: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json
+  - research_collection: MT-2026-11-15-literature-review-v8
+  time_budget:
+    lane: sources
+    scope: shared_request_lane
+    allowed_seconds: 2700.0
+  hint: ''
+  verify_file: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/collect-sources-1794771695533601300-7a09c4db.json
+  receipt: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/evidence/20261116T002825-8de070f4f2b6/receipt.json
+  verify_fingerprint:
+    path: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/collect-sources-1794771695533601300-7a09c4db.json
+    status: file
+    sha256: 33d69f7022847eca6fb89521e4bfa6f6b3f0adad91a0cff94bbfac643018ebda
+    size: 27508
+    mtime_ns: 1794771695533601300
+- goal_id: MT-2026-11-15-literature-review-v8
+  closes: roadmap:этап1-шаг2
+  max_iter: 4
+  status: partial
+  request_sha256: b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811
+  id: answer-mentor
+  kind: documentation
+  execution: document_only
+  goal: 'Здравствуйте, прошу сделать литературный обзор, что было сделано по Вашей
+    теме до Вас.
+
+
+    Тогда далее будет проще сравнивать Ваши результаты с аналогами, если они есть.'
+  inputs:
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/request.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/context.md
+  - docs/agent-context.md
+  - docs/scope.md
+  - docs/benchmarks.md
+  - docs/roadmap-changes.md
+  - docs/environment.md
+  - STATUS.md
+  - docs/local-goals.md
+  - docs/literature-review-2026-11.md
+  - docs/sources.md
+  - docs/research-thesis.md
+  - reports/analytics-note-2026-11.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/research-plan-01.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md
+  - autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json
+  depends_on:
+  - collect-sources
+  time_limit_minutes: 30
+  hint: 'Писать только response.md, claims.json, decision.json в reports/mentor/MT-2026-11-15-literature-review-v8.
+    claims: список {id, claim, status:supported|unverified, source_url, quote, evidence_file}.
+    supported — точная цитата из sources-*.md.json, не из памяти. decision: {roadmap_change:boolean,
+    report_change:boolean, reason, trigger, options:[no_change,...], owner_actions:[...]}.
+    При roadmap_change нужен trigger и минимум один supported claim; не менять канонические
+    документы. В response.md ссылаться на claim id и URL, разделять источник/измерено/план;
+    дать ответ по каждому requirements карточки и ограничения поиска. Обязательная
+    матрица decision.coverage: [{topic: точная тема research_policy.topics, claim_ids:
+    [ID подтверждённых утверждений]}], по записи на каждую тему. Минимумы разных URL/доменов
+    берутся из research_policy; количество не доказывает полноту. Если источников
+    не хватает, не выдумывай цитаты: decision.completion_status=partial, limitations=[причины/что
+    не проверено], по каждой непокрытой теме claim_ids=[] и gap=причина. В response.md
+    явно напиши ЧАСТИЧНЫЙ РЕЗУЛЬТАТ и перечисли ограничения. Это сохранение материала,
+    не выполнение задания; полный исход completion_status=complete. decision.strategic_assessment
+    is mandatory even for partial results: {recommendation:continue|narrow|propose_change|insufficient_evidence,
+    rationale:string, alternatives:[{option:exact contract alternative, assessment:string,
+    claim_ids:[supported IDs]}], candidate_contributions:[{contribution:string,value:string,claim_ids:[supported
+    IDs],uncertainty:string,minimal_test:string,stop_condition:string}], next_experiment:{question:string,protocol:string,success_condition:string,stop_condition:string},
+    revisit_when:string}. Cover each alternative exactly once; 0–3 contributions.
+    All text fields nonempty, at most 2000 characters. Cite supported claims; zero
+    references only for insufficient_evidence with rationale explicitly stating insufficient
+    or no evidence. Treat plans as plans, not facts. propose_change requires roadmap_change=true
+    and existing RC conditions; no automatic change. РЕЖИМ ПОВТОРНОЙ ПРИЁМКИ: авторская
+    попытка4/4 уже завершена; операторские исправления записаны отдельно. Pending=VERIFY+REVIEW,
+    не EXECUTE. Любой FAIL не даёт пятой авторской попытки; итог partial или blocked.'
+  acceptance:
+  - file_exists: reports/mentor/MT-2026-11-15-literature-review-v8/response.md
+  - file_exists: reports/mentor/MT-2026-11-15-literature-review-v8/claims.json
+  - file_exists: reports/mentor/MT-2026-11-15-literature-review-v8/decision.json
+  - mentor_response: MT-2026-11-15-literature-review-v8
+  time_budget:
+    lane: answer
+    scope: shared_request_lane
+    allowed_seconds: 1800.0
+  verify_file: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/answer-mentor-1794803914826394700-8542b1f5.json
+  verify_fingerprint:
+    path: autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/answer-mentor-1794803914826394700-8542b1f5.json
+    status: file
+    sha256: 7d2aad94d94bf257f5c6cbc975740a82ca349aee49cd6395bd15c080e7691b8d
+    size: 22755
+    mtime_ns: 1794803914826394700

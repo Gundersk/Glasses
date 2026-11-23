@@ -1,0 +1,129 @@
+{
+  "night_id": "20261116",
+  "started": "2026-11-16 00:00",
+  "finished": "2026-11-16 00:03",
+  "tasks": [
+    {
+      "id": "collect-sources",
+      "goal_id": "MT-2026-11-15-literature-review-v8",
+      "status": "failed",
+      "verify_pass": null,
+      "checks_ok": 0,
+      "checks_total": 0,
+      "artifacts": [],
+      "last_error": null,
+      "verify_file": null,
+      "receipt": null,
+      "evidence_level": "file_only_or_legacy"
+    },
+    {
+      "id": "answer-mentor",
+      "goal_id": "MT-2026-11-15-literature-review-v8",
+      "status": "pending",
+      "verify_pass": null,
+      "checks_ok": 0,
+      "checks_total": 0,
+      "artifacts": [],
+      "last_error": null,
+      "verify_file": null,
+      "receipt": null,
+      "evidence_level": "file_only_or_legacy"
+    }
+  ],
+  "budget_usd": 0.0,
+  "calls_by_provider": {
+    "kimi_pro": 2,
+    "chatgpt": 1
+  },
+  "attempts_by_provider": {
+    "kimi_pro": 2,
+    "chatgpt": 1
+  },
+  "violations": [],
+  "last_error": null,
+  "needs_human": "ответ не создаётся: сбор источников не принят",
+  "lessons": [],
+  "plan_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/night_plan.yaml",
+  "goals_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/goals.yaml",
+  "request_id": "MT-2026-11-15-literature-review-v8",
+  "request_sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811",
+  "request_outcome": "blocked",
+  "request_gaps": [],
+  "request_limitations": [],
+  "retrieval_usage": {
+    "counts": 0,
+    "reserved_usd": 0.0,
+    "reported_cost_usd": 0,
+    "unknown_cost_attempts": 0,
+    "charge_usd": 0
+  },
+  "retrieval_charge_usd": 0,
+  "request_limits": {
+    "schema_version": 1,
+    "counts": {
+      "queries": {
+        "allowed": 30,
+        "used": 2,
+        "remaining": 28,
+        "planned": 12,
+        "unplanned_capacity": 18
+      },
+      "plan_revisions": {
+        "allowed": 3,
+        "used": 1,
+        "remaining": 2
+      },
+      "followup_rounds": {
+        "allowed": 4,
+        "used": 0,
+        "remaining": 4
+      },
+      "answer_attempts": {
+        "allowed": 4,
+        "used": 0,
+        "remaining": 4
+      }
+    },
+    "time": {
+      "sources": {
+        "allowed_seconds": 2700.0,
+        "used_seconds": 17.39000000001397,
+        "remaining_seconds": 2682.609999999986,
+        "scope": "shared across all collection tasks"
+      },
+      "answer": {
+        "allowed_seconds": 1800.0,
+        "used_seconds": 0.0,
+        "remaining_seconds": 1800.0,
+        "scope": "shared across all answer attempts"
+      },
+      "work_total": {
+        "allowed_seconds": 4500.0,
+        "used_seconds": 17.39000000001397,
+        "remaining_seconds": 4482.609999999986
+      },
+      "coordinator": {
+        "allowed_seconds": 7200.0,
+        "scope": "wall active excluding subscription wait, includes planning/review/verification"
+      }
+    },
+    "subscription_wait_seconds": 0.0
+  },
+  "goals": {
+    "global": "Ответить на задание в контексте проекта",
+    "stage": "request",
+    "stage_deadline": "not_assigned_by_owner",
+    "stage_closed": false,
+    "targets": [
+      {
+        "id": "MT-2026-11-15-literature-review-v8",
+        "kind": "local",
+        "text": "Здравствуйте, прошу сделать литературный обзор, что было сделано по Вашей теме до Вас.\n\nТогда далее будет проще сравнивать Ваши результаты с аналогами, если они есть.",
+        "status": "open",
+        "evidence": [],
+        "nights_without_progress": 1,
+        "blocked_reason": null
+      }
+    ]
+  }
+}

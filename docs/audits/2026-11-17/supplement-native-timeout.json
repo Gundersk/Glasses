@@ -1,0 +1,21 @@
+{
+  "recorded": "2026-11-17T17:07:57.719473+05:00",
+  "request_id": "MT-2026-11-15-literature-review-v8",
+  "session_id": "ses_e169e1dbbffeFAtG41MeUDDqBe",
+  "phase": "native generation request timed out; no persisted answer found",
+  "instruction_entries_match_exact_author_messages": true,
+  "session_message_count": 0,
+  "session_log_sse_sha256": "4593742204dda87b76dbf552678bd0c11ea179cacd784543366e78bf1512f6e7",
+  "generation_replayed": false,
+  "answer_attempts_used": 6,
+  "query_attempts_used": 21,
+  "model_attempts": {
+    "chatgpt": 4,
+    "chatgpt_critic": 1,
+    "deepseek1017": 5,
+    "kimi_pro": 8
+  },
+  "budget_used_usd": 0.049417681,
+  "accepted_original_preserved": true,
+  "limitation": "Timeout is not quota evidence and not proof of provider cancellation; tool-free generate has no message transcript here. No seventh author dispatched."
+}

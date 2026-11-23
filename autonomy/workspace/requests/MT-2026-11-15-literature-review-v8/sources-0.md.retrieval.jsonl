@@ -1,0 +1,7 @@
+{"accessed": "2026-11-15T19:03:34Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "archive", "operation": "scan", "outcome": "complete", "eligible_urls": 35, "max_age_days": 30}
+{"accessed": "2026-11-15T19:03:34Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "search", "outcome": "started"}
+{"accessed": "2026-11-15T19:03:37Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "search", "outcome": "response_received"}
+{"accessed": "2026-11-15T19:03:37Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "archive", "operation": "read", "requested_url": "https://www.youtube.com/watch?v=TXH_JzxV7xw", "outcome": "miss", "error_code": "no_bound_origin"}
+{"accessed": "2026-11-15T19:03:38Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "archive", "operation": "read", "requested_url": "https://arxiv.org/pdf/2504.17171", "outcome": "miss", "error_code": "no_bound_origin"}
+{"accessed": "2026-11-15T19:03:38Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "read", "outcome": "started", "requested_urls": ["https://www.youtube.com/watch?v=TXH_JzxV7xw", "https://arxiv.org/pdf/2504.17171"]}
+{"accessed": "2026-11-15T19:03:43Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "read", "requested_urls": ["https://www.youtube.com/watch?v=TXH_JzxV7xw", "https://arxiv.org/pdf/2504.17171"], "outcome": "available", "error_codes": []}

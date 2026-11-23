@@ -1,0 +1,21 @@
+{
+  "status": "PAUSED_OWNER_SEARCH_REPAIR",
+  "checkpoint_received": "2026-11-23",
+  "closes": "LG-2026-11-17-01",
+  "session_id": "ses_e1649519fffe0HgyuIxgdDZ8ij",
+  "provenance": "Parent transcribed researcher final handoff; no new research or source verification",
+  "queries": [],
+  "query_count_reported_current_segment": 0,
+  "query_cap": 4,
+  "direct_reads_network": [],
+  "direct_reads_local_reported": ["editorial/continuation-ledger.json", "editorial/inherited-evidence.json", "glob editorial/**", "glob docs/audits/2026-11-17/*.md"],
+  "section_written": false,
+  "source_records_written": false,
+  "reported_write_error": "Permission denied: edit",
+  "permissions_changed_by_parent": false,
+  "not_obtained": ["Peer-reviewed HCI full text with participant and task details", "AR captions and speaker-label user studies", "MeetEval paper and scorer definitions", "Primary WDER definition and denominator", "Versions and licenses"],
+  "next_step_if_owner_resumes": "Find ASSETS or CHI full text; read arXiv2307.11394, official MeetEval scorer and primary WDER source",
+  "historical_request_query_attempts_before_this_unit": 21,
+  "limitation": "Researcher reports zero network calls in the last segment only; no independent count is available for an earlier pre-restart segment",
+  "automatic_resume_allowed": false
+}

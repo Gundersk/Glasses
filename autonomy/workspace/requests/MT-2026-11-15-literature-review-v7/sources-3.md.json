@@ -1,0 +1,261 @@
+{
+  "query": "CHiME-8 MMCSG speaker-attributed ASR official challenge page cpWER WDER definition results",
+  "accessed": "2026-11-15T16:58:42Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://ieeexplore.ieee.org/abstract/document/10889243",
+      "content": "### IEEE Account\n\n* Change Username/Password\n* Update Address\n\n### Purchase Details\n\n### Profile Information\n\n### Need Help?\n\n* **US & Canada:** +1 800 678 4333\n* **Worldwide:**  +1 732 981 0060\n* Contact & Support\n\nA not-for-profit organization, IEEE is the world's largest technical professional organization dedicated to advancing technology for the benefit of humanity.  \n© Copyright 2026 IEEE - All rights reserved. Use of this web site signifies your agreement to the terms and conditions.",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    },
+    {
+      "url": "https://arxiv.org/html/2410.05986v1",
+      "content": "# The USTC-NERCSLIP Systems for the CHiME-8 MMCSG Challenge\n\n###### Abstract\n\nIn the two-person conversation scenario with one wearing smart glasses, transcribing and displaying the speaker’s content in real-time is an intriguing application, providing a priori information for subsequent tasks such as translation and comprehension. Meanwhile, multi-modal data captured from the smart glasses is scarce. Therefore, we propose utilizing simulation data with multiple overlap rates and a one-to-one matching training strategy to narrow down the deviation for the model training between real and simulated data. In addition, combining IMU unit data in the model can assist the audio to achieve better real-time speech recognition performance.\n\nIndex Terms: speech recognition, streaming system, multi-modal conversation scenario, smart glasses\n\n## 1 Introduction\n\nIn recent years, with the development of deep learning, automatic speech recognition (ASR) has made rapid progress [1], especially end-to-end (E2E) speech recognition models that have surpassed traditional models (with separate acoustic, pronunciation, and language model components). To address the issue of inconsistency between the length of the speech sequence and the output sequence, end-to-end speech recognition techniques can be typically categorized as follows: connectionist temporal classification (CTC) [2], recurrent neural network transducer (RNN-T) [3], and attention-based approaches [4, 5, 6] are the most prominent approaches in this field. In recent years, models based on the Transformer [7] structure have shown excellent performance across various tasks, including natural language understanding, machine translation, and speech recognition. RNN-T-based ASR systems have demonstrated advanced performance for streaming and online applications, with successful deployment in production systems [8]. Nevertheless, attention-based encoder-decoder architectures represent the most effective end-to-end ASR systems. However, due to the characteristics of the attention mechanism, it cannot be directly implemented in streaming scenarios, which makes its deployment in streaming systems still challenging and hinders its wide application in practice. To address this limitation, alternative streaming ASR approaches based on attention systems have been proposed, including Monotonic Attention [9, 10, 11], Chunk-wise [12, 13], Accumulation of Information [14] and Trigger Attention [15, 16], among others.\n\nMultimodal data can aid audio information for ASR. In Project Aria [17], smart glasses equipped with five cameras (two Mono Scene, one RGB, and two Eye Tracking cameras) as well as non-visual sensors (two IMUs, magnetometer, barometer, GPS, Wi-Fi beacon, Bluetooth beacon, and microphones), can provide useful multi-modal information for speech recognition of the person wearing them.\n\nIn this paper, our streaming ASR system uses the Fast-Conformer [18] architecture as an encoder of the RNN-T model. We leverage multi-overlap rates multi-channel simulated data and a 1:1 match training strategy between real and simulated data, to improve the generalizability of the model on real-world data. Besides, we incorporate the IMU unit data with audio data, to assist multi-modal ASR architecture for capturing the useful information embedded in IMU unit data for speech recognition. Experimental results show the efficiency of the proposed audio-only and multi-modal ASR model in streaming speech recognition in two-person conversation scenarios.\n\n## 2 System Description\n\n### 2.1 Audio-only ASR Architecture\n\nWe use the architecture shown in Fig. 1 as our audio-only ASR model, which consists of a front-end with multiple super-directive beamformers followed by an ASR module. Specifically, the N channels of raw audio data are fed into the beamformer front-end, called the Linearly Constrained Minimum Variance (NLCMV) beamforming technique [19]. The multiple NLCMV beamformers pre-process the raw multi-channel audio into K horizontal steering directions around the smart-glasses devices plus one in the speaker’s mouth direction. We use the predetermined beamformer weights with horizontal seeing directions K = 12, leading to 13-channel beamformed outputs. Then we extract the log-Mel features for each beamformer direction and concatenate them together. This concatenated vector constitutes the input of the ASR encoder.\n\nThe ASR module is modified to receive multiple input streams from single-channel ASR systems. It is trained via serialized output training [20] to detect speech from different directions, which allows it to classify and separate speech signals arriving from various directions, and leverage the differences in directional output from the beamformers. We use a Neural Transducer as our end-to-end ASR model, which consists of three components: an encoder, a prediction network, and a joint network. The audio encoder we adopt is a multi-channel convolutional downsampling module followed by a Fast-Conformer network [18], which processes the input sequence and produces a sequence of acoustic representations. The Fast-Conformer can enhance the conformer architecture for efficient training and inference, leveraging a novel downsampling schema and replacing global attention with limited context attention. The prediction neural network acts as an internal language model or decoder to generate a representation. Lastly, the joiner network takes the output representations from the encoder and prediction network as input and creates the joint representation. The conventional hybrid architecture uses two decoders, one CTC decoder and one RNN-T decoder as shown in Fig. 1. Both decoders share a single encoder and any of the two decoders can be used for inference after training is done. During training, we only use the RNN-T decoder to train our models and adopt the losses of the RNN-T decoder. Besides, we make all the convolution layers including those in the downsampling layers fully causal by padding of size to the left of the input sequence where k is the convolution kernel size, and zero padding for the right side.\n\n### 2.2 Streaming Training Mechanism\n\nThe model is non-autoregressive in the training stage, but the model of streaming ASR is not allowed to see the global information, so the system uses some methods to keep consistency in the training and inference process. Firstly, the system does not use normalization to process the Fbank features input to the Fast-Conformer model, while all the convolutional and downsampling layers of the model are modified to causal convolution. Moreover, the original BatchNorm [21] layers are replaced by LayerNorm [22] layers to prevent seeing global information.\n\nFor the self-attention layers, the model uses the chunk-aware look-ahead approach [23] to limit the length of the context. This approach divides the audio input into chunks. The token of the same chunk can access all other tokens in the same chunk and a limited number of tokens from previous chunks. Unlike regular look-ahead, the effective look-ahead of the chunk-aware approach is independent of the depth of the model, which reduces unnecessary repetitive computation and accelerates the speed of inference. Meanwhile, the average look-ahead of each token in chunk-aware look-ahead is larger than that of regular look-ahead, which makes it possible to obtain better accuracy with the same delay.\n\nDuring the inference stage, the model uses a caching mechanism to convert the non-autoregressive Fast-Conformer encoder into an autoregressive recurrent model by using a cache for activations computed from previous time steps. The cache size of the self-attention layers grows from zero to , which is the past context size. For a self-attention layer with a left context length of , the cache is empty in the first streaming step. For each subsequent streaming step, the number of activations from the input to self-attention layers is added to the cache, and old values are removed. The cache will finally grow to size . For a model with batch size , with L self-attention layers, and a hidden size D for each self-attention layer, a cache matrix of size is required, where .\n\n### 2.3 Multi-channel Audio Simulation\n\nThe multi-modal conversations in smart glasses (MMCSG) task [24] involves natural conversations between two people recorded with smart Aria glasses. The goal is to obtain speaker-attributed transcriptions in a streaming fashion, using audio, video, and inertial measurement unit (IMU) input modalities. We use Librispeech dataset [25] as the raw conversation data and the Deep Noise Suppression (DNS) challenge noises dataset [26] resampled to 16kHz as the noise data for simulation. In order to match the two-person dialog scenario of the MMCSG task, we randomly combine the single-channel raw audio into pairs, with one as SELF and the other as OTHER. Meanwhile, in order to satisfy the streaming needs, the original segment-level transcript will use the publicly available pre-computed alignment of Librispeech to accomplish the word-level alignment. To simulate a real conversation, we first randomly select the overlap length of a pair of audios within a certain ratio. Then we copy the original single-channel audio and noise wave into seven channels and use real multi-channel SELF and OTHER speakers’ room impulse response (RIR) information to convolve the expanded seven-channel audio to obtain the simulated seven-channel audio, as well as the noise data. Finally, we select the signal-noise ratio (SNR) of the noise in a weighted manner, adding to the simulated seven-channel audio and obtaining the simulated data.\n\nGiven the scarcity of real audio data, we generated nearly 2,000 hours of two-person dialogue data in simulated conversational scenarios, in contrast to the less than 10 hours of real data available. Training the model with a direct mix of simulated and real data poses a risk of overfitting the simulated data. This is because the real data can be overwhelmed by the vast amount of simulated data, and random selection during training might result in batches composed entirely of simulated data, which hinders the model’s learning process. To mitigate this risk, we propose a balanced training strategy. In each training batch, for every real audio sample randomly selected, we randomly select a corresponding simulated audio sample from our simulated dataset. This approach ensures that each batch consists of 50 real audio data and 50 simulated audio data. Real data provides the model with authentic variations and noise characteristics present in natural environments, while simulated data offers a diverse and extensive set of training examples. By maintaining this balance, we aim to enhance the model’s ability to generalize from both real and simulated data, thereby reducing the risk of overfitting and improving overall performance. This balanced data strategy helps prevent the model from becoming biased towards the synthetic patterns present in the simulated data, thereby enhancing its ability to perform well on unseen real-world data.\n\n### 2.4 Multi-modal ASR Architecture\n\nFig. 2 is our multi-modal architecture. To effectively utilize multi-modal data, we integrate the IMU data and audio data to bring improvements to the audio-only ASR model. The IMU unit, positioned on the glasses, can effectively capture the movements and speech-related vocalizations of the SELF speaker, thereby aiding the model’s inference when combined with audio data. Given the IMU unit’s sensitivity to different frequencies, we apply high-pass filtering to its data, removing components below 20 Hz, which typically contain high noise interference [27]. This preprocessing step helps to eliminate irrelevant noise and retain useful motion information. We then use a 1D version of ResNet18 architecture to encode the IMU data [28].\n\nThe encoded IMU representations were then concatenated with downsampled audio features and fed into the Fast-Conformer encoder for learning. Meanwhile, the rest of the multi-modal ASR structure remains consistent with the single-audio model. This fusion allows the model to leverage both the motion data from the IMU and the audio data, potentially enhancing its overall performance. We conducted separate experiments with accelerometer and gyroscope data to determine the auxiliary performance of each modality in conjunction with audio. These experiments aimed to identify the effective way to integrate multi-modal data to support audio-based tasks.\n\n### 2.5 Optimization and Loss\n\nAll models are optimized using Adam with , , and an initial learning rate of . The learning rate is warmed up linearly in the first 5000 steps and decreases proportionally to the inverse square root of the step number. And we only use RNN-T loss during training steps.\n\n## 3 Experiments\n\n### 3.1 Experimental Setups\n\nThe MMCSG dataset is a multi-modal dataset of in-room dialog scenes recorded using Project Aria glasses. The dataset consists of 172 recordings for training, 169 recordings for development, and 189 recordings for evaluation. Each recording contains a conversation between two participants with optional background noise. Both conversation participants wore Aria glasses to record the conversation. The wearer of the glasses is referred to as SELF and the conversation partner is referred to as OTHER. the room was also interrupted by the moderator, who appeared in some of the video recordings but did not speak. Each recording in the dataset includes the following modalities: seven channels of audio recorded at 48 kHz, video with facial blurring recorded at 15 fps, 720x720 resolution, and 8 bpp, and accelerometer and gyroscope signals recorded at a sampling rate of 1 kHz using a BMI085 IMU device. In addition to using data from the MMCSG dataset, we simulated 2000 hours of data for model training using all 960 hours of data from the Librispeech dataset as the audio of the conversation between SELF and OTHER and selecting the DNS noise dataset as the noise data. All the simulated data are as allowed by the rules and in both the audio-only and multi-modal systems, we utilize a Fast-Conformer pre-trained model [29] to initialize the network.\n\nWe train the streaming models at delay thresholds of 1000 ms, 350 ms, and 150 ms by calculating the average delay time for each system to correctly recognize words according to the task evaluation rules, and use the average multi-speaker WER of SELF and OTHER speakers to select the models on the dev dataset, where the multi-speaker WER includes errors in recognizing speakers in addition to the standard insertion, deletion, and substitution errors.\n\n### 3.2 Audio-only Experiments and Analysis\n\n|  |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| Dataset | Latency | SELF | OTHER | OVERALL |\n| Duration | Mean [s] | WER [] | WER [] | WER [] |\n| Real Data (7h) | 0.150 | 17.9 | 24.4 | 21.15 |\n| 0.340 | 15.0 | 21.4 | 18.20 |\n| 0.620 | 14.3 | 20.3 | 17.30 |\n| + Speed Perturb Data (14h) | 0.124 | 18.3 | 23.3 | 20.80 |\n| 0.329 | 15.1 | 20.4 | 17.75 |\n| 0.619 | 14.1 | 19.6 | 16.85 |\n| + Simulated Data (1200h) | 0.136 | 14.6 | 22.0 | 18.30 |\n| 0.332 | 12.4 | 19.7 | 16.05 |\n| 0.619 | 11.7 | 18.9 | 15.30 |\n| + Multi-overlap Simulated Data (1911h) | 0.144 | 13.7 | 21.5 | 17.60 |\n| 0.332 | 11.4 | 19.2 | 15.30 |\n| 0.619 | 10.8 | 18.4 | 14.60 |\n\n|  |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| Dataset | Latency | SELF | OTHER | OVERALL |\n| Duration | Mean [s] | WER [] | WER [] | WER [] |\n| 1 fold Real + simulated data (14h) | 0.160 | 16.1 | 23.7 | 19.90 |\n| 0.351 | 13.7 | 20.9 | 17.30 |\n| 0.635 | 12.9 | 20.0 | 16.45 |\n| 80 folds Real + simulated data (1120h) | 0.181 | 12.5 | 19.6 | 16.05 |\n| 0.362 | 11.3 | 18.2 | 14.75 |\n| 0.645 | 10.9 | 17.7 | 14.30 |\n\n|  |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| Attention Context Size | Latency | SELF | OTHER | OVERALL |\n| Mean [s] | WER [] | WER [] | WER [] |\n| 84, 20 | 0.871 | 10.3 | 17.7 | 14.00 |\n\nWe conducted ablation experiments with augmented multi-channel data. We first applied data augmentation (e.g., speed perturb) to increase the diversity of real data, depicted as ‘+ Speed Perturb Data’ in Table 1. Using the RTTM files in the training set, we computed and found that the overlap rate is as high as 11 or more in the two-person conversation scenario of the MMCSG dataset. Therefore, we adjusted the overlap rate of the simulation data to be higher and generated simulation data with multiple overlap rates with pluralistic overlap rates from 5 to 30 to cope with the realistic situation. Mixing real audio data, real audio data after perturbation enhancement, and these simulation data with multiple overlap rates, we conducted experiments as shown in the table, and the increase in the amount of simulation data brought optimization to the WER metrics. However, when the simulation data reaches a certain amount of data, the real audio will be submerged in the simulation data, and the performance of the system is no longer improved. Therefore, we adopt the simulation training strategy as described in Section 2.3 for further experiments in Table 2. It can be seen that the latter approach leads to a greater performance improvement for a close amount of training data. However, it exceeds the specified low-latency threshold under the same inference conditions for the same visible future context.\n\nAs shown in Table 3, we adjust the mask for the attention module in the Fast-Conformer model so that the attention module of the model has a longer visible context to get better recognition performance at higher latency.\n\n### 3.3 Multi-modal Experiments and Analysis\n\n|  |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| Dataset | Latency | SELF | OTHER | OVERALL |\n| Modality | Mean [s] | WER [] | WER [] | WER [] |\n| Audio-only Baseline | 0.150 | 17.9 | 24.4 | 21.15 |\n| 0.340 | 15.0 | 21.4 | 18.20 |\n| 0.620 | 14.3 | 20.3 | 17.30 |\n| Audio + Accelerometer | 0.125 | 18.8 | 22.9 | 20.85 |\n| 0.331 | 15.5 | 19.9 | 17.50 |\n| 0.617 | 14.0 | 19.1 | 16.55 |\n| Audio + Gyroscope | 0.136 | 18.1 | 22.8 | 20.45 |\n| 0.342 | 15.1 | 20.1 | 17.60 |\n| 0.620 | 14.1 | 19.2 | 16.65 |\n| Audio + 6-axis IMU | 0.139 | 17.6 | 23.2 | 20.40 |\n| 0.347 | 14.6 | 19.9 | 17.25 |\n| 0.658 | 13.8 | 19.1 | 16.45 |\n| Audio + 6-axis IMU + w/o Filter | 0.144 | 17.9 | 24.3 | 21.10 |\n| 0.350 | 15.1 | 21.1 | 18.10 |\n| 0.628 | 14.1 | 20.1 | 17.10 |\n\nThe multi-modal system was not submitted since the experimental results were not excellent but we still show some exploratory experiments we did in the multi-modal system. According to [30, 31], sound vibrations can affect the accelerometer and gyroscope, allowing the IMU device to capture the acoustic fundamental frequency information of the wearer. This can provide more information to help the model in the MMCSG task to supplement the information of the SELF speaker during the overlap segment, distinguish between the SELF and OTHER speakers, and improve the performance of the model. We applied high-pass filtering to the IMU data to remove components below 20 Hz. This is because the wearer’s head movements and body posture introduce interference to the IMU recordings, with most of this interference occurring below 20 Hz. The filtered data was then fed into a ResNet18-1D and performed early fusion with audio features extracted through a downsampling network. As shown in Tabel 4, the results of our system using all six-axis data from the IMU are slightly better than the baseline, while the network becomes less effective if only accelerometer or gyroscope data are used. This indicates that valuable information is contained in both the accelerometer and gyroscope. For unfiltered IMU data, the result is almost the same as the baseline, indicating that the original IMU data is noisy and difficult for the network to learn.\n\n### 3.4 The Latency and Wer in Final Submission Systems\n\n|  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n| System | Latency | Attention | SELF | OTHER | OVERALL |\n| Number | Mean [s] | Context Size | WER [] | WER [] | WER [] |\n| 1 | 0.130 | 70, 1 | 14.0 | 21.3 | 17.65 |\n| 2 | 0.126 | 70, 1 | 13.6 | 21.7 | 17.65 |\n| 3 | 0.144 | 70, 1 | 13.7 | 21.5 | 17.60 |\n| 4 | 0.254 | 70, 4 | 11.8 | 19.9 | 15.85 |\n| 5 | 0.323 | 70, 6 | 11.4 | 19.3 | 15.35 |\n| 6 | 0.332 | 70, 6 | 11.4 | 19.2 | 15.30 |\n| 7 | 0.645 | 70, 13 | 10.9 | 17.7 | 14.30 |\n| 8 | 0.964 | 88, 21 | 10.4 | 18.1 | 14.25 |\n| 9 | 0.871 | 84, 20 | 10.3 | 17.7 | 14.00 |\n| 10 | - | - | 9.9 | 15.4 | 12.65 |\n| 11 | - | - | 8.6 | 15.7 | 12.15 |\n\n|  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n| System | Latency | Attention | SELF | OTHER | OVERALL |\n| Number | Mean [s] | Context Size | WER [] | WER [] | WER [] |\n| 1 | 0.137 | 70, 1 | 13.6 | 22.6 | 18.10 |\n| 2 | 0.126 | 70, 1 | 13.0 | 22.9 | 17.95 |\n| 3 | 0.142 | 70, 1 | 13.4 | 23.0 | 18.20 |\n| 4 | 0.257 | 70, 4 | 11.5 | 21.1 | 16.30 |\n| 5 | 0.317 | 70, 6 | 11.1 | 20.5 | 15.80 |\n| 6 | 0.332 | 70, 6 | 11.2 | 20.3 | 15.75 |\n| 7 | 0.637 | 70, 13 | 10.7 | 19.0 | 14.85 |\n| 8 | 0.977 | 88, 21 | 10.2 | 19.1 | 14.65 |\n| 9 | 0.879 | 84, 20 | 9.9 | 18.9 | 14.40 |\n| 10 | - | - | 9.7 | 16.1 | 12.90 |\n| 11 | - | - | 8.4 | 16.7 | 12.55 |\n\nWe submitted 11 systems spread over a range of latency thresholds of 150ms, 150350ms, 350ms1000ms, and 1000ms. We tested their performance of average system latency and wer on the dev dataset as listed in Table 5. In terms of latency, the system only changes the att\\_context\\_size settings, all the rest of the configuration is the same as the baseline, and the specific changes are shown in Table 5. Systems 1-3 are in the below 150ms latency category, systems 4-6 are in the 150350ms latency category, and systems 7-9 are in the 3501000ms latency category. The systems 10 and 11 are the non-streaming systems by replacing the context-aware attention mask in the ASR encoder module with the global-aware attention mask, thus we did not report the latency on the non-streaming systems.\n\nIn Table 6, we show the results of our submission system on the final eval test set, where system 10 came in first place in the track with a latency of 1000ms.\n\n## References\n\n* [1] J. Li et al., “Recent advances in end-to-end automatic speech recognition,” APSIPA Transactions on Signal and Information Processing, vol. 11, no. 1, 2022.\n* [2] A. Graves, S. Fernández, F. Gomez, and J. Schmidhuber, “Connectionist temporal classification: labelling unsegmented sequence data with recurrent neural networks,” in Proceedings of the 23rd international conference on Machine learning, 2006, pp. 369–376.\n* [3] A. Graves, “Sequence transduction with recurrent neural networks,” arXiv preprint arXiv:1211.3711, 2012.\n* [4] J. K. Chorowski, D. Bahdanau, D. Serdyuk, K. Cho, and Y. Bengio, “Attention-based models for speech recognition,” Advances in neural information processing systems, vol. 28, 2015.\n* [5] D. Bahdanau, J. Chorowski, D. Serdyuk, P. Brakel, and Y. Bengio, “End-to-end attention-based large vocabulary speech recognition,” in 2016 IEEE international conference on acoustics, speech and signal processing (ICASSP). IEEE, 2016, pp. 4945–4949.\n* [6] W. Chan, N. Jaitly, Q. Le, and O. Vinyals, “Listen, attend and spell: A neural network for large vocabulary conversational speech recognition,” in 2016 IEEE international conference on acoustics, speech and signal processing (ICASSP). IEEE, 2016, pp. 4960–4964.\n* [7] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, “Attention is all you need,” Advances in neural information processing systems, vol. 30, 2017.\n* [8] J. Li, R. Zhao, H. Hu, and Y. Gong, “Improving rnn transducer modeling for end-to-end speech recognition,” in 2019 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU). IEEE, 2019, pp. 114–121.\n* [9] C.-C. Chiu\\* and C. Raffel\\*, “Monotonic chunkwise attention,” in International Conference on Learning Representations, 2018. [Online]. Available: https://openreview.net/forum?id=Hko85plCW\n* [10] A. Merboldt, A. Zeyer, R. Schlüter, and H. Ney, “An analysis of local monotonic attention variants,” in Interspeech, 2019. [Online]. Available: https://api.semanticscholar.org/CorpusID:203144513\n* [11] H. Inaguma, M. Mimura, and T. Kawahara, “Enhancing monotonic multihead attention for streaming asr,” in Interspeech, 2020. [Online]. Available: https://api.semanticscholar.org/CorpusID:218684429\n* [12] E. Tsunoo, Y. Kashiwagi, and S. Watanabe, “Streaming transformer asr with blockwise synchronous beam search,” in 2021 IEEE Spoken Language Technology Workshop (SLT). IEEE, 2021, pp. 22–29.\n* [13] Z. Tian, J. Yi, Y. Bai, J. Tao, S. Zhang, and Z. Wen, “Synchronous transformers for end-to-end speech recognition,” in ICASSP 2020-2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2020, pp. 7884–7888.\n* [14] M. Li, C. Zorilă, and R. Doddipatla, “Transformer-based online speech recognition with decoder-end adaptive computation steps,” in 2021 IEEE Spoken Language Technology Workshop (SLT), 2021, pp. 1–7.\n* [15] N. Moritz, T. Hori, and J. Le Roux, “Triggered attention for end-to-end speech recognition,” in ICASSP 2019-2019 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2019, pp. 5666–5670.\n* [16] N. Moritz, T. Hori, and J. Le, “Streaming automatic speech recognition with the transformer model,” in ICASSP 2020-2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2020, pp. 6074–6078.\n* [17] K. Somasundaram, J. Dong, H. Tang, J. Straub, M. Yan, M. Goesele, J. J. Engel, R. De Nardi, and R. Newcombe, “Project aria: A new tool for egocentric multi-modal ai research,” arXiv preprint arXiv:2308.13561, 2023.\n* [18] D. Rekesh, N. R. Koluguri, S. Kriman, S. Majumdar, V. Noroozi, H. Huang, O. Hrinchuk, K. Puvvada, A. Kumar, J. Balam et al., “Fast conformer with linearly scalable attention for efficient speech recognition,” in 2023 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU). IEEE, 2023, pp. 1–8.\n* [19] T. Feng, J. Lin, Y. Huang, W. He, K. Kalgaonkar, N. Moritz, L. Wan, X. Lei, M. Sun, and F. Seide, “Directional source separation for robust speech recognition on smart glasses,” arXiv preprint arXiv:2309.10993, 2023.\n* [20] N. Kanda, J. Wu, Y. Wu, X. Xiao, Z. Meng, X. Wang, Y. Gaur, Z. Chen, J. Li, and T. Yoshioka, “Streaming Speaker-Attributed ASR with Token-Level Speaker Embeddings,” in Proc. Interspeech 2022, 2022, pp. 521–525.\n* [21] S. Ioffe and C. Szegedy, “Batch normalization: Accelerating deep network training by reducing internal covariate shift,” in International conference on machine learning. pmlr, 2015, pp. 448–456.\n* [22] J. L. Ba, J. R. Kiros, and G. E. Hinton, “Layer normalization,” arXiv preprint arXiv:1607.06450, 2016.\n* [23] V. Noroozi, S. Majumdar, A. Kumar, J. Balam, and B. Ginsburg, “Stateful conformer with cache-based inference for streaming automatic speech recognition,” in ICASSP 2024-2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2024, pp. 12 041–12 045.\n* [24] K. Žmolíková, S. Merello, K. Kalgaonkar, J. Lin, N. Moritz, P. Ma, M. Sun, H. Chen, A. Saliou, S. Petridis, C. Fuegen, and M. Mandel, “The chime-8 mmcsg challenge: Multi-modal conversations in smart glasses,” in CHiME Workshop on Speech Processing in Everyday Environments, 2024.\n* [25] V. Panayotov, G. Chen, D. Povey, and S. Khudanpur, “Librispeech: an asr corpus based on public domain audio books,” in 2015 IEEE international conference on acoustics, speech and signal processing (ICASSP). IEEE, 2015, pp. 5206–5210.\n* [26] H. Dubey, A. Aazami, V. Gopal, B. Naderi, S. Braun, R. Cutler, H. Gamper, M. Golestaneh, and R. Aichner, “Icassp 2023 deep noise suppression challenge,” in ICASSP, 2023.\n* [27] M. Gao, Y. Liu, Y. Chen, Y. Li, Z. Ba, X. Xu, and J. Han, “Inertiear: Automatic and device-independent imu-based eavesdropping on smartphones,” in IEEE INFOCOM 2022-IEEE Conference on Computer Communications. IEEE, 2022, pp. 1129–1138.\n* [28] S. Herath, H. Yan, and Y. Furukawa, “Ronin: Robust neural inertial navigation in the wild: Benchmark, evaluations, & new methods,” in 2020 IEEE International Conference on Robotics and Automation (ICRA), 2020, pp. 3146–3152.\n* [29] NVIDIA-NeMo, “FastConformer Hybrid Large Streaming Multi (en-US),” 2023, https://huggingface.co/nvidia/stt\\_en\\_fastconformer\\_hybrid\\_large\\_streaming\\_multi.\n* [30] L. Zhang, P. H. Pathak, M. Wu, Y. Zhao, and P. Mohapatra, “Accelword: Energy efficient hotword detection through accelerometer,” in Proceedings of the 13th Annual International Conference on Mobile Systems, Applications, and Services, 2015, pp. 301–315.\n* [31] Y. Michalevsky, D. Boneh, and G. Nakibly, “Gyrophone: Recognizing speech from gyroscope signals,” in 23rd USENIX Security Symposium (USENIX Security 14), 2014, pp. 1053–1067.",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://chimechallenge.org/challenges/chime8/task1/results",
+        "canonical_url": "https://chimechallenge.org/challenges/chime8/task1/results",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://chimechallenge.org/challenges/chime8/task1/results#group-0",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://chimechallenge.org/challenges/chime8/task1/results",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "chimechallenge.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 1,
+        "url": "https://arxiv.org/html/2410.05986v1",
+        "canonical_url": "https://arxiv.org/html/2410.05986v1",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "arxiv:2410.05986#group-1",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2410.05986v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 2,
+        "url": "https://isca-archive.org/chime_2024/zmolikova24_chime.html",
+        "canonical_url": "https://isca-archive.org/chime_2024/zmolikova24_chime.html",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://isca-archive.org/chime_2024/zmolikova24_chime.html#group-2",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://isca-archive.org/chime_2024/zmolikova24_chime.html",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "isca-archive.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 3,
+        "url": "https://www.chimechallenge.org/challenges/chime8/task3/results",
+        "canonical_url": "https://chimechallenge.org/challenges/chime8/task3/results",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://chimechallenge.org/challenges/chime8/task3/results#group-3",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.chimechallenge.org/challenges/chime8/task3/results",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "chimechallenge.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 4,
+        "url": "https://chimechallenge.org/challenges/chime8/task3/index",
+        "canonical_url": "https://chimechallenge.org/challenges/chime8/task3/index",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://chimechallenge.org/challenges/chime8/task3/index#group-4",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://chimechallenge.org/challenges/chime8/task3/index",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "chimechallenge.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 5,
+        "url": "https://ieeexplore.ieee.org/abstract/document/10889243",
+        "canonical_url": "https://ieeexplore.ieee.org/abstract/document/10889243",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://ieeexplore.ieee.org/abstract/document/10889243#group-5",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://ieeexplore.ieee.org/abstract/document/10889243",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 7,
+        "domain": "ieeexplore.ieee.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 6,
+        "url": "https://chimechallenge.org/workshops/chime2024/papers/5_poster.pdf",
+        "canonical_url": "https://chimechallenge.org/workshops/chime2024/papers/5_poster.pdf",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://chimechallenge.org/workshops/chime2024/papers/5_poster.pdf#group-6",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://chimechallenge.org/workshops/chime2024/papers/5_poster.pdf",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "chimechallenge.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 7,
+        "url": "https://github.com/facebookresearch/MMCSG",
+        "canonical_url": "https://github.com/facebookresearch/MMCSG",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/facebookresearch/MMCSG#group-7",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/facebookresearch/MMCSG",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 8,
+        "url": "https://doi.org/10.48550/arxiv.2609.39344",
+        "canonical_url": "https://doi.org/10.48550/arxiv.2609.39344",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2609.39344#group-8",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://doi.org/10.48550/arxiv.2609.39344",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "doi.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 9,
+        "url": "https://github.com/facebookresearch/MMCSG/blob/main/README.md",
+        "canonical_url": "https://github.com/facebookresearch/MMCSG/blob/main/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/facebookresearch/MMCSG/blob/main/README.md#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/facebookresearch/MMCSG/blob/main/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      }
+    ],
+    "selected": [
+      "https://ieeexplore.ieee.org/abstract/document/10889243",
+      "https://arxiv.org/html/2410.05986v1"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 27,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://ieeexplore.ieee.org/abstract/document/10889243",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://arxiv.org/html/2410.05986v1",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://ieeexplore.ieee.org/abstract/document/10889243",
+        "https://arxiv.org/html/2410.05986v1"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://ieeexplore.ieee.org/abstract/document/10889243",
+        "https://arxiv.org/html/2410.05986v1"
+      ],
+      "outcome": "available",
+      "error_codes": []
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [],
+  "error_codes": [],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}

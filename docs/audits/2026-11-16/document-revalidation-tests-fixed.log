@@ -1,0 +1,18 @@
+normal: rc= 0 | normal ok
+timeout path: rc=-1 за 6.2s | grandchild pid=16992
+stdout tail: 8 / �⢥� �� 127.0.0.1: �᫮ ����=32 �६�<1�� TTL=128 / �⢥� �� 127.0.0.1: �᫮ ����=32 �६�<1�� TTL=128 /  / [TIMEOUT 6s — дерево убито]
+внук после таймаута: DEAD
+TREE-KILL OK: дерево процессов умирает по таймауту
+C:\Users\Yurgirus\AppData\Local\Temp\tmpykw43cz1\request\recovery-collection\attempt-001
+V7_REPLAY {"characters": 182942, "system": 2612, "user": 180330}
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpcc2ynnm3\source.md (ссылок: 1)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmp11jy21rb\source.md (ссылок: 1)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpzczt7xpg\source.md (ссылок: 0)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmp_ag65jmt\source.md (ссылок: 2)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmp7ebur1jy\note.md (ссылок: 1)
+
+STDERR
+----------------------------------------------------------------------
+Ran 588 tests in 33.037s
+
+OK (skipped=3)

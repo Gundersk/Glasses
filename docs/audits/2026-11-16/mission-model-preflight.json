@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-16T09:55:48.408232+05:00",
+  "closes": "LG-2026-11-16-02",
+  "configured_mentor": "kimi-code-plan-global/k3.1-pro#high",
+  "enabled": true,
+  "reported_pricing_metadata": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "method": "GET /api/model via managed authenticated opencode api; selected safe fields only",
+  "limitation": "metadata is not proof of remaining subscription quota or an absolute billing cap; no generation in this preflight"
+}

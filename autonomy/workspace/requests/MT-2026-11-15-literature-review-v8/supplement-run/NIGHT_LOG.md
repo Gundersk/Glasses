@@ -1,0 +1,3 @@
+- `2026-11-17 16:57:52` ⚠ executor: deepseek1017 -> deepseek1017: request_failed (provider)
+- `2026-11-17 17:06:09` ⚠ executor: chatgpt -> chatgpt: request_failed (provider)
+- `2026-11-17 17:06:09` ⚠ провайдер chatgpt отключён до утра: chatgpt: request_failed (provider)

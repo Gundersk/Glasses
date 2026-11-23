@@ -1,0 +1,255 @@
+{
+  "query": "augmented reality smart glasses live captions deaf hard of hearing speaker identification user study research paper",
+  "accessed": "2026-11-15T19:03:43Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=TXH_JzxV7xw",
+      "content": "About\nPress\nCopyright\nContact us\nCreators\nAdvertise\nDevelopers\nTerms\nPrivacy\nPolicy & Safety\nHow YouTube works\nTest new features\nNFL Sunday Ticket\n© 2026 Google LLC",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    },
+    {
+      "url": "https://arxiv.org/pdf/2504.17171",
+      "content": "AUGMENTING CAPTIONS WITH EMOTIONAL CUES : A N AR\nINTERFACE FOR REAL -T IME ACCESSIBLE COMMUNICATION\nSunday David Ubur\nDepartment of Computer Science\nVirginia Tech\nBlacksburg, V A, USA\nuburs@vt.edu\nABSTRACT\nThis paper introduces an augmented reality (AR) captioning framework designed to support Deaf\nand Hard of Hearing (DHH) learners in STEM classrooms by integrating non-verbal emotional\ncues into live transcriptions. Unlike conventional captioning systems that offer only plain text, our\nsystem fuses real-time speech recognition with affective and visual signal interpretation—including\nfacial movements, gestures, and vocal tone—to produce emotionally enriched captions. These\nenhanced captions are rendered in an AR interface developed with Unity, and provide contextual\nannotations such as speaker tone markers (e.g., \"[concerned]\") and gesture indicators (e.g., \"[nods]\").\nThe system leverages live camera and microphone input, processed through AI models to detect\nmultimodal cues. Findings from preliminary evaluations suggest that this AR-based captioning can\nsignificantly enhances comprehension and reduces cognitive effort compared to standard captions. Our\nwork emphasizes the potential of immersive environments for inclusive, emotion-aware educational\naccessibility.\nKeywords Artificial Intelligence · Augmented Reality · Automatic Speech Recognition · Emotion Recognition ·\nReal-Time Captioning · Accessibility · Multimodal Communication · Deaf and Hard of Hearing · STEM Education ·\nHuman-Computer Interaction\n1 Introduction\nEnsuring equitable access to STEM education for Deaf and Hard of Hearing (DHH) learners requires more than textual\ntranscription—it demands solutions that reflect the full richness of human communication. While automatic speech\nrecognition (ASR) and Communication Access Realtime Translation (CART) have enabled real-time captioning for\nclassroom content, they often omit vital non-verbal and emotional cues that shape meaning and comprehension [1, 2, 3].\nEmotional indicators—such as vocal tone, facial expressions, and gestures—help convey speaker intent, stress, urgency,\nand attitude [2, 4]. In cognitively demanding fields like STEM, these cues can guide attention to complex ideas, signal\ntransitions, or alert students to safety protocols [5, 6]. However, mainstream captioning tools remain largely text-centric,\npresenting challenges for learners who rely on visual-spatial information processing or who have diverse sensory or\ncognitive preferences [7, 8].\nWhile prior research has explored web-based and video-captioning enhancements that include affective features—such\nas dynamic text styling, emojis, or embedded prosody [9, 10]—most implementations are designed for entertainment-\nbased subtitled videos. Limited work has extended these ideas into real-time, classroom-based educational environments.\nFurthermore, the visual layout of caption displays remains a barrier: learners must frequently shift their attention\nbetween speakers and captions, increasing cognitive load [11]. Also, these studies fall short in exploring how such\nenhancements influence cognitive processing in educational contexts, where understanding and engagement are crucial\nfor effective learning [12].\nIn this paper, we introduce a novel captioning approach that leverages augmented reality (AR) to integrate emotional and\nmultimodal cues into live transcriptions. Built using Unity and deployed through an AR headset interface, our system\narXiv:2504.17171v2  [cs.HC]  28 Apr 2025\n\nAR Captioning with Emotional Cues\ncaptures vocal and visual inputs to generate real-time captions enriched with affective annotations (e.g., “[confused\ntone]”, “[shrug gesture]”). By anchoring captions within the learner’s visual field, our system minimizes attentional\nshifts and delivers affect-rich content in context.\nThis work builds upon recent efforts in emotion-enhanced captioning systems [13, 14], while expanding the modality\nand spatial delivery mechanism through immersive AR. We evaluate the cognitive and perceptual benefits of our\napproach through a preliminary user study and propose new directions for adaptive, real-time captioning in accessible\neducation.\n2 Related Work\nRecent efforts to enhance captioning accessibility have explored multimodal strategies for enriching real-time speech\ntranscriptions with emotional and contextual cues [15]. These studies stem from a growing recognition that effective\ncommunication—especially in educational settings—requires more than text alone [1, 2].\nEarly investigations emphasized the role of prosodic and affective signals in improving message clarity and user\nengagement. For instance, it has been shown that visualizing variations in vocal pitch, rhythm, and intensity can help\nviewers track speech emphasis and emotion [10, 16]. These techniques are particularly beneficial for DHH users who\nrely on visual information to infer speaker intent or urgency.\nWork on expressive avatar and captioning systems has also examined the integration of gesture synthesis and visual\noverlays. Facial and head gestures have been synthesized to mirror affective states in virtual agents [17], while sign\nlanguage translation models have incorporated sign gestures and facial expressions to emphasize emotional clarity [18].\nDespite these advances, many captioning solutions remain optimized for asynchronous content—such as videos or\nsocial media—rather than live instructional contexts. Emotional captioning in entertainment domains using animated\ntypography and stylistic enhancements has increased emotional salience [1, 19], though such designs may introduce\nvisual overload when applied in real-time. Further work has explored color-coded captions and dynamic prosodic\nvisualizations, with a primary focus on virtual or pre-recorded formats [9, 13].\nIn educational contexts, especially within STEM domains, cognitive load is a central concern. Studies grounded\nin cognitive load theory have suggested that integrating non-verbal signals into captioning can reduce extraneous\nprocessing and improve learner focus [20, 6]. However, empirical investigations into such integrations under real-time\nclassroom conditions are limited. While group-based captioning systems have been proposed [ 21], the individual\ncognitive impact of emotional cues in such settings remains underexplored.\nAnother key limitation in current captioning tools is the lack of personalization. Existing research highlights how\nfixed-format captions often fail to accommodate neurodiverse attention patterns or sensory preferences. Although\nkeyword highlighting and gesture icons may enhance understanding for some users, others find these features distracting\n[14, 22].\nThe approach presented in this paper addresses these challenges through an immersive AR design that supports\nspatially embedded captioning with real-time emotional cues. Unlike prior work focused on flat-screen interfaces, our\nAR prototype integrates emotion recognition and multimodal annotation into a wearable system, aiming to improve\naccessibility and comprehension in live, visually dynamic STEM classrooms.\nWhile earlier research has looked into adding nonverbal cues like prosody [10], emotional expressions [9], and body\ngestures to captioning systems, these initiatives encounter several challenges. Issues such as heightened cognitive\nload, interpretive complexity, and the potentially overwhelming effect of visual markers like font variations and emojis\nare significant hurdles. These shortcomings show the necessity for AI-driven methods to interpret nonverbal cues in\nreal-time ASR captions, aiming to enhance cognitive load management, engagement, and understanding, especially for\nDHH and neurodiverse students, while also enriching their learning experience. One related work that aligns with ours\nis [23].\n3 Design Motivation and AR System Overview\nOur design for an AR captioning system is grounded in prior work involving the development and evaluation of a\nbrowser-based prototype that introduced emotion-enhanced captioning for STEM educational content. This earlier\ntool featured multiple visualization styles, incorporating affective and contextual cues such as tone tags, emojis, and\ndiscipline-specific illustrations to supplement real-time transcriptions. Four distinct versions of the captioning interface\nwere tested, each tailored to a specific STEM domain and designed to explore how different multimodal signals—facial\nexpressions, gestures, and vocal intonation—could be represented in caption text.\n2\n\nAR Captioning with Emotional Cues\nFigure 1: Proposed System: An AR real-time captioning system that uses AI to detect multimodal cues and interpret\nthem in real time.\nInsights from this formative study helped shape the transition toward AR. Key challenges identified included limitations\nof flat-screen interfaces in managing visual attention and the difficulty users faced in simultaneously processing captions,\nspeaker visuals, and instructional content. These findings underscored the need for a more immersive and spatially\nflexible solution, motivating the creation of an AR-based system capable of integrating multimodal cues directly into a\nuser’s field of view.\nThe current system advances the earlier prototype by embedding caption streams in a Unity-powered AR application.\nLive inputs are captured via a camera and microphone, enabling real-time detection of both verbal and non-verbal signals.\nSpeech transcriptions are generated using a lightweight ASR engine, while a machine learning model concurrently\nanalyzes facial movements, gestures, and vocal tone to extract emotional metadata. These data streams are then merged\nand rendered in an AR interface, where captions can be dynamically annotated with emotion tags (e.g., \"[confused]\") or\ngesture indicators (e.g., \"[shrugs]\").\nDeveloped using Unity 2021 and the Mixed Reality Toolkit 3, the system emphasizes readability, spatial organization,\nand visual accessibility. Users can adjust features such as caption size, contrast, and placement. Figure 2 illustrates the\ntechnical architecture of this integrated workflow.\nThe output is directed to an AR application, built in Unity 2021 using URP and Mixed Reality Toolkit 3, to generate\nenhanced captions (initial prototype is shown in Figure 1). These captions feature standard speech transcription\nalong with annotations like tone tags (e.g., “[excited]”) or gesture descriptions (e.g., “[pointing gesture]”), and can\nbe customized for visual accessibility. Our emotional enhancements align with findings from XR-based captioning\ninvestigations, which emphasize visual clarity and personalization to avoid user fatigue and overload [24].\n4 Insights from Prior Evaluation and Motivation for AR Integration\nIn a preliminary study conducted prior to this work, we explored how real-time captions could be enhanced through\nemotional and multimodal cues. A set of four prototype designs were evaluated in an online study with 24 participants,\nincluding Deaf, Hard of Hearing, and neurodiverse individuals. Each prototype varied in its inclusion of visual-\nemotional elements such as facial expression overlays, keyword highlighting, emojis, or discipline-specific visualizations.\nQuantitative results showed statistically significant reductions in cognitive load—particularly for a minimalist design\nusing text highlighting—while comprehension scores improved compared to a baseline ASR condition. However,\ndesigns that incorporated emoji or overlaid captions elicited mixed responses, highlighting the tradeoff between\nexpressiveness and distraction.\nThese findings, while promising, underscored challenges with flat-screen captioning systems. Participants reported\ndifficulty maintaining attention across multiple screen elements—particularly when captions occluded the speaker’s\nface or were spatially decoupled from lecture content. Feedback emphasized a strong demand for personalization, with\nusers desiring control over emotive features like emoji and animation. Moreover, caption effectiveness was influenced\nby user profile (e.g., Deaf vs. ADHD), reinforcing the need for adaptive systems that support diverse accessibility needs.\n3\n\nAR Captioning with Emotional Cues\nFigure 2: Proposed Prototype Workflow Integration\nBuilding on these insights, our current work transitions from 2D web interfaces to an AR environment, aiming to\ndeliver spatially embedded, emotionally enriched captions that integrate more seamlessly into users’ visual fields. This\nAR-based approach seeks to reduce the visual fragmentation experienced in prior prototypes by aligning captions\nwith speaker gestures and contextual visuals in real-time, while also offering customizable controls to suit individual\npreferences.\n5 Discussion\nReducing Cognitive Load and Enhancing Comprehension Findings from the preliminary evaluation of emotion-\nenhanced captioning interfaces revealed that incorporating affective cues—such as tone tags, visual highlights, and\ngesture-based annotations—contributed to reduced cognitive load and improved comprehension. These results support\nfoundational principles in Cognitive Load Theory [25], suggesting that reducing split-attention effects and clarifying\nspeaker intent can enhance learning outcomes. When captions offer cues that help interpret emotional tone or emphasis,\nlearners are less burdened with mentally reconstructing context, which is particularly beneficial in STEM domains\nwhere content density is high [6, 8].\nBalancing Expressiveness with Readability Participants expressed a strong appreciation for emotionally expressive\ncaptions, particularly those that provided affective context without overwhelming the screen. However, designs that\nrelied on heavy visual embellishments—such as animated emojis or large overlays—were seen as distracting by\nsome users. These findings echo broader concerns in accessibility literature regarding the visual demands of caption\npresentation, especially for users with ADHD or sensory sensitivities [ 14, 1]. This highlights the need for flexible\ncaptioning systems that support personalization and adjustable visual density.\nAdvantages of AR-Based Delivery The transition to an AR interface addresses several shortcomings identified in\ntraditional captioning tools [26]. Most notably, AR allows captions to be spatially embedded within the user’s visual\nfield, reducing the need for rapid gaze switching between captions and lecture materials. This spatial integration is\nsupported by prior research in multimedia learning, which emphasizes the importance of visual coherence in reducing\nextraneous cognitive load [11, 27]. In addition, the AR system supports real-time multimodal processing, aligning\nemotional annotations (e.g., \"[urgent]\", \"[sarcastic]\") with corresponding visual cues such as facial expressions or\ngestures—an approach that may enhance meaningful construction for both DHH and neurodiverse users [2].\nDesign Implications and Accessibility in STEM Our results reinforce the need for captioning systems that go\nbeyond literal text transcription to convey emotion, context, and intent. Emotionally enriched captions can help DHH\nstudents and others who rely on visual information better interpret speaker affect, follow emphasis cues, and engage\nwith emotionally nuanced academic discourse. These findings are especially relevant in STEM education, where\ninstructors frequently use vocal inflection and gesture to emphasize critical points or signal conceptual transitions [3, 5].\n4\n\nAR Captioning with Emotional Cues\nAs multimodal XR tools mature, embedding these cues contextually through AR represents a promising path toward\ninclusive pedagogy.\nLimitations and Future Work Although promising, this study is limited in several ways. The evaluation involved a\nsmall participant pool and simulated AR outputs, meaning the cognitive and perceptual impacts of full AR deployment\nremain to be validated in live classroom settings. Furthermore, participants had varying sensory and cognitive profiles,\nbut the system did not yet adapt dynamically to user preferences or neurodiverse needs.\n• Future work will involve deploying the emotive-aware system in real-time AR environment, with particular\nfocus on Personalization features,\n• Cross-cultural interpretations of emotion tags, and\n• Integration with classroom slide content and instructor gestures.\n6 Conclusion\nThis paper presents an AR captioning system that enriches real-time speech-to-text output with emotional and multi-\nmodal cues. Informed by insights from prior evaluations, the AR interface addresses longstanding challenges in caption\nreadability, cognitive load, and affective interpretation. By spatially anchoring context-aware captions in the user’s\nfield of view and enabling visual customization, this system advances the design of inclusive, emotionally expressive\ncommunication tools for education. As captioning systems evolve toward more adaptive and multimodal formats,\napproaches like our AR captioning could set the stage for the next generation of accessible learning technologies in\nSTEM and beyond.\n5\n\nAR Captioning with Emotional Cues\nReferences\n[1] Raisa Rashid. Representing emotions with animated text. collectionscanada, 1(1):1–121, 2008.\n[2] Paul Ekman. An argument for basic emotions. Cognition & emotion, 6(3-4):169–200, 1992.\n[3] Hio Tong Pang, Xiaolin Zhou, and Mingyuan Chu. Cross-cultural differences in using nonverbal behaviors to\nidentify indirect replies. Journal of Nonverbal Behavior, 48:323–344, 2024.\n[4] Joshua J Guyer, Pablo Briñol, Thomas I Vaughan-Johnston, Leandre R Fabrigar, Lorena Moreno, and Richard E\nPetty. Paralinguistic features communicated through voice can affect appraisals of confidence and evaluative\njudgments. Journal of nonverbal behavior, 45:479–504, 2021.\n[5] Hyisung C Hwang and David Matsumoto. Facial expressions. APA PsycNet, 25:257—-287, 2016.\n[6] Sara West Bechtold. The cognitive theory of multimedia learning: The impact of social cues. In Learning,\nDesign, and Technology: An International Compendium of Theory, Research, Practice, and Policy , pages 561–574.\nSpringer, Pima Community College, Tucson, AZ, USA, 2023.\n[7] Chris Tisdell and Birgit Loch. How useful are closed captions for learning mathematics via online video?\nInternational journal of mathematical education in science and technology , 48(2):229–243, 2017.\n[8] Rana Abu-Zhaya, Maria V . Kondaurova, Derek Houston, and Amanda Seidl. V ocal and tactile input to children\nwho are deaf or hard of hearing. Journal of Speech, Language, and Hearing Research , 62(7):2372–2385, 2019.\n[9] Caluã de Lacerda Pataca, Saad Hassan, Nathan Tinker, Roshan Lalintha Peiris, and Matt Huenerfauth. Caption\nroyale: Exploring the design space of affective captions from the perspective of deaf and hard-of-hearing\nindividuals. In Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems , CHI ’24, New\nYork, NY , USA, 2024. Association for Computing Machinery.\n[10] Caluã de Lacerda Pataca, Matthew Watkins, Roshan Peiris, Sooyeon Lee, and Matt Huenerfauth. Visualization\nof speech prosody and emotion in captions: Accessibility for deaf and hard-of-hearing users. In Proceedings\nof the 2023 CHI Conference on Human Factors in Computing Systems , CHI ’23, New York, NY , USA, 2023.\nAssociation for Computing Machinery.\n[11] Richard E. Mayer and Roxana Moreno. Nine ways to reduce cognitive load in multimedia learning. Educational\nPsychologist, 38(1):43–52, 2003.\n[12] Sunday David Ubur, Sarah Over, Denis Gracanin, and C. Cozette Comer. Advancing accessibility: Leveraging\ntechnology to empower deaf and hard of hearing students in stem higher education. In2025 Collaborative Network\nfor Engineering & Computing Diversity (CoNECD) , San Antonio, Texas, February 2025. ASEE Conferences.\nAvailable: https://peer.asee.org/54067.\n[13] Ari Hautasaari, Minami Aramaki, Rintaro Chujo, and Takeshi Naemura. Emoscribe camera: A virtual camera\nsystem to enliven online conferencing with automatically generated emotional text captions. InExtended Abstracts\nof the CHI Conference on Human Factors in Computing Systems , CHI EA ’24, New York, NY , USA, 2024.\nAssociation for Computing Machinery.\n[14] Lloyd May, Keita Ohshiro, Khang Dang, Sripathi Sridhar, Jhanvi Pai, Magdalena Fuentes, Sooyeon Lee, and Mark\nCartwright. Unspoken sound: Identifying trends in non-speech audio captioning on youtube. In Proceedings\nof the 2024 CHI Conference on Human Factors in Computing Systems , CHI ’24, New York, NY , USA, 2024.\nAssociation for Computing Machinery.\n[15] Sunday David Ubur and Denis Gracanin. Narrative review of support for emotional expressions in virtual reality:\nPsychophysiology of speech-to-text interfaces. arXiv preprint arXiv:2405.13924, 2024.\n[16] JooYeong Kim, SooYeon Ahn, and Jin-Hyuk Hong. Visible nuances: A caption system to visualize paralinguistic\nspeech cues for deaf and hard-of-hearing individuals. In Proceedings of the 2023 CHI Conference on Human\nFactors in Computing Systems, CHI ’23, New York, NY , USA, 2023. Association for Computing Machinery.\n[17] Jia Jia, Zhiyong Wu, Shen Zhang, Helen M Meng, and Lianhong Cai. Head and facial gestures synthesis using\npad model for an expressive talking avatar. Multimedia Tools and Applications, 73:439–461, 2014.\n[18] Carla Viegas, Mert Inan, Lorna Quandt, and Malihe Alikhani. Including facial expressions in contextual\nembeddings for sign language generation. arXiv preprint arXiv:2202.05383, 0:1–10, 2022.\n[19] DANIEL G. LEE, DEBORAH I. FELS, and JOHN PATRICK UDO. Emotive captioning. Comput. Entertain.,\n5(2), April 2007.\n[20] John Sweller. Cognitive load theory, learning difficulty, and instructional design. Learning and instruction ,\n4(4):295–312, 1994.\n6\n\nAR Captioning with Emotional Cues\n[21] Emma J. McDonnell. Understanding, Designing, and Theorizing Collective Access Approaches to Captioning-\nMediated Communication. PhD thesis, University of Washington, 2024. Copyright - Database copyright ProQuest\nLLC; ProQuest does not claim copyright in the individual underlying works; Last updated - 2024-10-09.\n[22] Larwan Berke, Khaled Albusays, Matthew Seita, and Matt Huenerfauth. Preferred appearance of captions\ngenerated by automatic speech recognition for deaf and hard-of-hearing viewers. In Extended Abstracts of the\n2019 CHI Conference on Human Factors in Computing Systems , CHI EA ’19, page 1–6, New York, NY , USA,\n2019. Association for Computing Machinery.\n[23] Ali Mohammed Ridha and Wessam Shehieb. Assistive technology for hearing-impaired and deaf students utilizing\naugmented reality. In 2021 IEEE Canadian Conference on Electrical and Computer Engineering (CCECE) , pages\n1–5, 2021.\n[24] Sunday D. Ubur, Naome A. Etori, Shiva Ghasemi, Kenneth King, Denis Graˇcanin, and Maria Gini. Easycaption:\nInvestigating the impact of prolonged exposure to captioning on vr hmd on general population. In Margherita\nAntona and Constantine Stephanidis, editors, Universal Access in Human-Computer Interaction , pages 382–403,\nCham, 2024. Springer Nature Switzerland.\n[25] John Sweller. Cognitive load theory. In Jose P. Mestre and Brian H. Ross, editors, Psychology of Learning and\nMotivation, volume 55 of Psychology of Learning and Motivation , chapter 2, pages 37–76. Academic Press,\nCambridge, MA, 2011.\n[26] Sunday D. Ubur. [DC] Enhancing Accessibility and Emotional Expression in Educational Extended Reality for\nDeaf and Hard of Hearing: A User-Centric Investigation. In 2024 IEEE Conference on Virtual Reality and 3D\nUser Interfaces Abstracts and Workshops (VRW), pages 1136–1137, 2024.\n[27] Shiva Ghasemi, Majid Behravan, Sunday D. Ubur, and Denis Gra ˇcanin. Attention and sensory processing in\naugmented reality: Empowering adhd population. In Margherita Antona and Constantine Stephanidis, editors,\nUniversal Access in Human-Computer Interaction , pages 301–320, Cham, 2024. Springer Nature Switzerland.\n7",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://arxiv.org/pdf/2504.17171",
+        "canonical_url": "https://arxiv.org/pdf/2504.17171",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "arxiv:2504.17171#group-0",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2504.17171",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 7,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 1,
+        "url": "https://www.hearingtracker.com/hearing-glasses/hear-with-your-eyes-five-ar-live-captioning-glasses",
+        "canonical_url": "https://hearingtracker.com/hearing-glasses/hear-with-your-eyes-five-ar-live-captioning-glasses",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://hearingtracker.com/hearing-glasses/hear-with-your-eyes-five-ar-live-captioning-glasses#group-1",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.hearingtracker.com/hearing-glasses/hear-with-your-eyes-five-ar-live-captioning-glasses",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "hearingtracker.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 2,
+        "url": "https://ieeexplore.ieee.org/document/11005714",
+        "canonical_url": "https://ieeexplore.ieee.org/document/11005714",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://ieeexplore.ieee.org/document/11005714#group-2",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://ieeexplore.ieee.org/document/11005714",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "ieeexplore.ieee.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 3,
+        "url": "https://www.youtube.com/watch?v=TXH_JzxV7xw",
+        "canonical_url": "https://youtube.com/watch?v=TXH_JzxV7xw",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://youtube.com/watch?v=TXH_JzxV7xw#group-3",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.youtube.com/watch?v=TXH_JzxV7xw",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 8,
+        "domain": "youtube.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 4,
+        "url": "https://www.reddit.com/r/augmentedreality/comments/1iivztu/could_ar_glasses_offer_a_practical_solution_for/",
+        "canonical_url": "https://reddit.com/r/augmentedreality/comments/1iivztu/could_ar_glasses_offer_a_practical_solution_for",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://reddit.com/r/augmentedreality/comments/1iivztu/could_ar_glasses_offer_a_practical_solution_for#group-4",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.reddit.com/r/augmentedreality/comments/1iivztu/could_ar_glasses_offer_a_practical_solution_for/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "reddit.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 5,
+        "url": "https://dl.acm.org/doi/10.1145/3800424.3800450",
+        "canonical_url": "https://dl.acm.org/doi/10.1145/3800424.3800450",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://dl.acm.org/doi/10.1145/3800424.3800450#group-5",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://dl.acm.org/doi/10.1145/3800424.3800450",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "dl.acm.org",
+        "primary_source_hints": [
+          "publisher"
+        ]
+      },
+      {
+        "index": 6,
+        "url": "https://www.reddit.com/r/nextfuckinglevel/comments/zirzg5/livecaption_glasses_lets_deaf_people_read/",
+        "canonical_url": "https://reddit.com/r/nextfuckinglevel/comments/zirzg5/livecaption_glasses_lets_deaf_people_read",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://reddit.com/r/nextfuckinglevel/comments/zirzg5/livecaption_glasses_lets_deaf_people_read#group-6",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.reddit.com/r/nextfuckinglevel/comments/zirzg5/livecaption_glasses_lets_deaf_people_read/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "reddit.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 7,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7676615/",
+        "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7676615",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://pmc.ncbi.nlm.nih.gov/articles/PMC7676615#group-7",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7676615/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "pmc.ncbi.nlm.nih.gov",
+        "primary_source_hints": []
+      },
+      {
+        "index": 8,
+        "url": "https://openaccess.city.ac.uk/id/eprint/35412/1/3706598.3713678.pdf",
+        "canonical_url": "https://openaccess.city.ac.uk/id/eprint/35412/1/3706598.3713678.pdf",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://openaccess.city.ac.uk/id/eprint/35412/1/3706598.3713678.pdf#group-8",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://openaccess.city.ac.uk/id/eprint/35412/1/3706598.3713678.pdf",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "openaccess.city.ac.uk",
+        "primary_source_hints": []
+      },
+      {
+        "index": 9,
+        "url": "https://yihaopeng.tw/pdf/CHI18_SpeechBubbles.pdf",
+        "canonical_url": "https://yihaopeng.tw/pdf/CHI18_SpeechBubbles.pdf",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://yihaopeng.tw/pdf/CHI18_SpeechBubbles.pdf#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://yihaopeng.tw/pdf/CHI18_SpeechBubbles.pdf",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "yihaopeng.tw",
+        "primary_source_hints": []
+      }
+    ],
+    "selected": [
+      "https://www.youtube.com/watch?v=TXH_JzxV7xw",
+      "https://arxiv.org/pdf/2504.17171"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 35,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://www.youtube.com/watch?v=TXH_JzxV7xw",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://arxiv.org/pdf/2504.17171",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://www.youtube.com/watch?v=TXH_JzxV7xw",
+        "https://arxiv.org/pdf/2504.17171"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://www.youtube.com/watch?v=TXH_JzxV7xw",
+        "https://arxiv.org/pdf/2504.17171"
+      ],
+      "outcome": "available",
+      "error_codes": []
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [],
+  "error_codes": [],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}

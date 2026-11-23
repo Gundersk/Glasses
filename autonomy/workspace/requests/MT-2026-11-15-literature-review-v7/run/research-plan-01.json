@@ -1,0 +1,13 @@
+{
+  "request_sha256": "9cb0ac979ec5f33d25047a281ccc85cfee9722ada10ca482330f5de5a6c11133",
+  "previous_sha256": null,
+  "queries": [
+    "smart glasses live captions deaf hard of hearing speaker identification research study accessibility products official",
+    "CHiME-8 MMCSG speaker attributed ASR online offline diarization cpWER WDER DER audio visual active speaker detection benchmark papers",
+    "Russian streaming speech recognition ASR benchmark WER latency dataset Vosk sherpa-onnx model code weights data licenses hardware official documentation"
+  ],
+  "reason": "Запросы охватывают исследования и продуктовые аналоги, атрибуцию говорящего и аудиовизуальный ASD, а также русский потоковый ASR; первичные публикации, документацию и маркетинговые материалы нужно различать.",
+  "kind": "plan",
+  "author_model": "gpt-6.1-terra",
+  "sha256": "0e5090aa468e0116acf1c13df900c51a5e68d903ba79c84e2549d99625d9dfde"
+}

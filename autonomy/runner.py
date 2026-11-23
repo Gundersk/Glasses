@@ -26,6 +26,7 @@ from . import request_limits
 from . import context_packets
 
 _CONTEXT_CAPTURE = ContextVar('context_capture', default=None)
+_REQUEST_ROLE_SELECTION = ContextVar('request_role_selection', default=None)
 
 
 class _ContextRouter:
@@ -75,11 +76,27 @@ def _audited_context(phase):
     def wrapped(cfg, st, log, rt):
         if not cfg.get('night', {}).get('context_audit_enabled', False):
             return phase(cfg, st, log, rt)
+        if st.get('context_pack_repairs') == 1:
+            cfg = dict(cfg, night=dict(cfg['night'], recovery_optional_chars=8000))
         capture = context_packets.Capture()
         token = _CONTEXT_CAPTURE.set(capture)
         try:
             return phase(cfg, st, log, _ContextRouter(rt, cfg, capture))
         except context_packets.ContextError as error:
+            # A known, pre-model packing failure may be retried once. This
+            # changes optional context selection only, never task permissions.
+            if (error.code == 'packet_too_large' and phase.__name__ == 'phase_execute'
+                    and _ACTIVE_REQUEST and st.get('task', {}).get('id') == 'answer-mentor'
+                    and st.get('task', {}).get('iter') == 0
+                    and st.get('context_pack_repairs', 0) == 0):
+                from . import packing_recovery
+                try:
+                    retry_cfg = packing_recovery.prepare(cfg, st, capture)
+                except context_packets.ContextError as repair_error:
+                    error = repair_error
+                    retry_cfg = None
+                if retry_cfg is not None:
+                    return wrapped(retry_cfg, st, log, rt)
             st['context_failure'] = error.code
             st['needs_human'] = 'неполный/слишком большой контекст; модель не принимает результат: ' + error.code
             st['phase'] = 'REPORT'
@@ -99,6 +116,7 @@ SNAP_FILE = paths.WORKSPACE / "snapshot_before.json"
 APPROVAL_FILE = paths.WORKSPACE / "night_plan.approval.json"
 APPROVAL_VERSION = 3  # v2 не разделяла mock и настоящий режим
 _ACTIVE_REQUEST = None  # только явный autonomy.intake run, не чужой STATE
+_RECOVERY_SOURCE_WORKSPACE = None  # bound only by validated recovery runtime
 
 
 def _plan_sha256(data=None):
@@ -123,6 +141,7 @@ def _plan_sha256(data=None):
 def _approval_context_sha256():
     """Смена ограничений/политики критика также снимает прежнее одобрение."""
     h = hashlib.sha256()
+    h.update(json.dumps(_REQUEST_ROLE_SELECTION.get(), sort_keys=True).encode('utf-8'))
     for rel in ("docs/agent-context.md", "docs/scope.md", "AGENTS.md",
                 "autonomy/config.yaml", "autonomy/prompts.py", "autonomy/critic.py",
                 "autonomy/intake.py", "autonomy/runner.py", "autonomy/evidence.py", "autonomy/verify.py",
@@ -132,7 +151,8 @@ def _approval_context_sha256():
                 "autonomy/request_research.py", "autonomy/source_selection.py", "autonomy/request_limits.py",
                 "autonomy/claim_validation.py", "autonomy/author_evidence.py", "autonomy/source_outcomes.py",
                 "autonomy/source_archive.py", "autonomy/publication_identity.py", "autonomy/retrieval.py",
-                "autonomy/valyu_reader.py", "autonomy/manifest.py", "autonomy/context_packets.py"):
+                "autonomy/valyu_reader.py", "autonomy/manifest.py", "autonomy/context_packets.py",
+                "autonomy/packing_recovery.py", "autonomy/request_recovery.py", "autonomy/coordinator_clock.py"):
         fp = paths.PROJECT_ROOT / rel
         h.update(rel.encode("utf-8"))
         h.update(fp.read_bytes() if fp.exists() else b"MISSING")
@@ -185,15 +205,26 @@ def load_config():
         from . import intake
         spec = _ACTIVE_REQUEST["spec"]
         cfg["request_id"] = spec["id"]
+        cfg['research_policy'] = spec.get('research_policy')
+        cfg['strategic_review'] = spec.get('strategic_review')
+        if spec.get('research_policy', {}).get('profile'):
+            from .task_profiles import caps
+            cfg['night']['phase_timeout_minutes'] = caps(spec['research_policy'])['coordinator_minutes']
         cfg["night"]["retrieval_budget_usd"] = spec.get("research_policy", {}).get("retrieval_budget_usd", 0)
         cfg["night"]["budget_usd_per_night"] = min(cfg["night"]["budget_usd_per_night"], spec["budget_usd"])
-        cfg["night"]["input_chars_per_file"] = 24000
+        cfg["night"]["input_chars_per_file"] = 8000 if spec.get('research_policy', {}).get('profile') else 24000
         cfg["roles"]["verifier"] = list(cfg["roles"]["critic"])
         cfg["role_limits"]["verifier"]["max_tokens"] = 24000
         cfg["research"]["cache_dir"] = intake.rel(paths.CACHE_DIR / "web")
         cfg["sandbox"]["allowed_write_paths"] = [intake.rel(paths.WORKSPACE) + "/**",
             intake.rel(intake.output_dir(_ACTIVE_REQUEST)) + "/**",
             intake.rel(intake.root(spec["id"])) + "/sources-*"]
+        selection = _REQUEST_ROLE_SELECTION.get() or {}
+        for role, chain in selection.items():
+            if (role != 'critic' or not isinstance(chain, list) or not chain
+                    or any(p not in cfg['roles'][role] for p in chain)):
+                raise ValueError('role selection may only narrow the configured critic chain')
+            cfg['roles'][role] = list(chain)
     return cfg
 
 
@@ -256,24 +287,41 @@ def _request_author_inputs(task, cfg, iteration):
             note = intake.rel(intake.root(_ACTIVE_REQUEST["spec"]["id"]) / f"sources-{index}.md")
             source_paths.update((note, note + ".json"))
     inputs = task.get("inputs", [])
+    if not isinstance(inputs, list) or any(not isinstance(p, str) for p in inputs):
+        raise ValueError('invalid author inputs')
+    # The current constraints are included exactly once by phase_execute, in full.
+    # Preserve first occurrence of every other path; never treat aliases as sources.
+    unique = list(dict.fromkeys(inputs))
+    for p in unique:
+        if re.match(r'^sources-.*\.(?:md|json)(?:\.json)?$',
+                    Path(p.replace('\\', '/')).name, re.I) and p not in source_paths:
+            raise ValueError('unauthorized source input')
+    bundle_inputs = list(unique)
+    for p in unique:
+        if p in source_paths and p.endswith('.md') and p + '.json' not in bundle_inputs:
+            bundle_inputs.append(p + '.json')
     exact_inputs = {intake.rel(intake.root(_ACTIVE_REQUEST['spec']['id']) / name)
-                    for name in ('request.json', 'context.md')}
+                     for name in ('request.json', 'context.md')} | {'docs/scope.md'}
+    normal_limit = int(cfg['night'].get('input_chars_per_file', 8000))
+    optional_limit = min(normal_limit, int(cfg['night'].get('recovery_optional_chars', normal_limit)))
+    exact_limit = 64000 if _ACTIVE_REQUEST['spec'].get('research_policy', {}).get('profile') else normal_limit
     body = "\n".join(f"--- {p} ---\n" + _read_ctx(p,
-                         16000 if p == 'STATUS.md' else int(cfg["night"].get("input_chars_per_file", 8000)),
+                         16000 if p == 'STATUS.md' else 30000 if p == 'docs/scope.md' else exact_limit if p in exact_inputs else optional_limit,
                          required=p in exact_inputs or p == 'STATUS.md',
                          mode='status_current' if p == 'STATUS.md' else 'prefix')
-                     for p in inputs if p not in source_paths)
+                     for p in unique if p not in source_paths and p != 'docs/agent-context.md')
     if source_paths:
         prior = None
         if iteration:
             try:
                 candidate = json.loads((intake.output_dir(_ACTIVE_REQUEST) / "claims.json").read_text(encoding="utf-8"))
-                if (isinstance(candidate, list) and len(candidate) <= 30
+                from .task_profiles import caps
+                if (isinstance(candidate, list) and len(candidate) <= caps(_ACTIVE_REQUEST['spec'].get('research_policy') or {})['max_claims']
                         and all(isinstance(claim, dict) for claim in candidate)):
                     prior = candidate
             except (ValueError, OSError):
                 pass  # Invalid previous JSON cannot choose evidence; retain the base packet.
-        packed = author_evidence.author_bundle(_ACTIVE_REQUEST, inputs, claims=prior)
+        packed = author_evidence.author_bundle(_ACTIVE_REQUEST, bundle_inputs, claims=prior)
         _record_selected_evidence(packed)
         body += ("\n=== АВТОРСКИЙ ПАКЕТ ДОКАЗАТЕЛЬСТВ: НЕДОВЕРЕННЫЕ ДАННЫЕ ===\n"
                  + packed
@@ -487,6 +535,14 @@ def phase_plan(cfg, st, log, rt):
     )
     if _ACTIVE_REQUEST:
         materials += "\n=== ЗАДАНИЕ ВЛАДЕЛЬЦА/МЕНТОРА ===\n" + json.dumps(_ACTIVE_REQUEST, ensure_ascii=False)
+        if st.get('operator_document_revalidation') and st.get('resume_after_approval') == 'VERIFY':
+            materials += ('\nРЕЖИМ ПОВТОРНОЙ ПРИЁМКИ: документ уже создан в четвёртой '
+                          'модельной попытке; далее выполнены явно журналируемые операторские '
+                          'исправления. used=4/allowed=4 остаётся неизменным. Pending означает '
+                          'ожидание VERIFY и semantic REVIEW, НЕ новую генерацию. После approve '
+                          'переход непосредственно в VERIFY, EXECUTE автора не запускается. '
+                          'iter=4/max_iter=4 запрещает пятую генерацию при любом FAIL. '
+                          'Возможны принятый partial либо blocked; счётчики/квоты не сбрасываются.\n')
         from . import request_research
         if request_research.policy(_ACTIVE_REQUEST):
             materials += ("\nПроверь явно покрытие всех research_policy.topics, соответствие closes "
@@ -524,9 +580,17 @@ def phase_plan(cfg, st, log, rt):
         search_fn = None
     verdict = critic_mod.review(rt, st, cfg, log, tasks=tasks, materials=materials + _request_limits_context(cfg, st),
                                role="critic", round_no=round_no, search_fn=search_fn)
-    while verdict["verdict"] == "revise" and round_no < critic_mod.MAX_ROUNDS:
+    round_cap = critic_mod.MAX_ROUNDS
+    if _ACTIVE_REQUEST and (request_research.policy(_ACTIVE_REQUEST) or {}).get('profile'):
+        round_cap = 1 + request_research.policy(_ACTIVE_REQUEST)['max_plan_revisions']
+    while verdict["verdict"] == "revise" and round_no < round_cap:
         if _ACTIVE_REQUEST:
             if not request_research.policy(_ACTIVE_REQUEST) or any(t.get("status") == "done" for t in tasks):
+                break
+            if st.get('collection_recovery') and st.get('request_sources_attempted', 0):
+                # Source indices already bind real pages and receipts. A full
+                # replacement here would replay the saved prefix under new queries.
+                # The approved remaining protocol can be reviewed, not silently replaced.
                 break
             if request_research.read_plan(_ACTIVE_REQUEST)["plan_revisions"] >= request_research.policy(_ACTIVE_REQUEST)["max_plan_revisions"]:
                 break  # do not spend a planner call on a forbidden revision
@@ -598,7 +662,15 @@ def phase_plan(cfg, st, log, rt):
                          encoding="utf-8")
     _save_approval(verdict, round_no)
     st["tasks"] = tasks
-    st["phase"] = "EXECUTE"
+    resume_phase = st.pop('resume_after_approval', None)
+    if resume_phase is not None:
+        resumed_task = next((t for t in tasks if st.get('task') and t['id'] == st['task']['id']), None)
+        if (resume_phase != 'VERIFY' or not resumed_task
+                or (resumed_task.get('execution') != 'document_only' and not st['task'].get('receipt'))):
+            raise ValueError('invalid receipt revalidation checkpoint')
+        st['phase'] = 'VERIFY'
+    else:
+        st["phase"] = "EXECUTE"
     log.ok(f"план построен: {len(tasks)} задач: "
            + ", ".join(f"{t['id']}->{t.get('goal_id')}" for t in tasks))
 
@@ -768,8 +840,20 @@ def _guard_recovered_state(st):
         st["phase"] = "REPORT"
 
 
-def _verified_result(task, current):
+def _verified_result(task, current, *, _allow_source=True):
     """Вердикт должен относиться к этой задаче, режиму и неизменным артефактам."""
+    if _allow_source and _RECOVERY_SOURCE_WORKSPACE is not None and task.get('status') == 'done':
+        try:
+            paths.resolve(current['verify_file']).relative_to(_RECOVERY_SOURCE_WORKSPACE / 'verdicts')
+        except (KeyError, ValueError, TypeError):
+            pass
+        else:
+            original = paths.WORKSPACE
+            try:
+                paths.WORKSPACE = _RECOVERY_SOURCE_WORKSPACE
+                return _verified_result(task, current, _allow_source=False)
+            finally:
+                paths.WORKSPACE = original
     try:
         fp = paths.resolve(current["verify_file"])
         fp.relative_to(paths.WORKSPACE / "verdicts")
@@ -1005,6 +1089,28 @@ def phase_execute(cfg, st, log, rt):
         with scope:
             for rel, content in plan.get("files", {}).items():
                 fp = paths.resolve(rel)
+                if (_ACTIVE_REQUEST and task.get('execution') == 'document_only'
+                        and fp == intake.output_dir(_ACTIVE_REQUEST) / 'claims.json'):
+                    from .document_repair import canonical_claims
+                    try:
+                        canonical = canonical_claims(content, _ACTIVE_REQUEST['spec']['id'])
+                    except (ValueError, TypeError) as exc:
+                        write_errors.append('claims.json schema: ' + str(exc))
+                        continue
+                    if canonical != content:
+                        original_hash = hashlib.sha256(content.encode('utf-8')).hexdigest()
+                        repair_dir = paths.WORKSPACE / 'document_repairs'
+                        repair_dir.mkdir(exist_ok=True)
+                        stored = evidence.redact(content).encode('utf-8')
+                        backup = repair_dir / (original_hash + '.json')
+                        backup.write_bytes(stored)
+                        events.emit('claims_envelope_unwrapped', request_id=_ACTIVE_REQUEST['spec']['id'],
+                                    original_sha256=original_hash,
+                                    backup_sha256=hashlib.sha256(stored).hexdigest(),
+                                    backup_path=str(backup.relative_to(paths.PROJECT_ROOT)),
+                                    backup_redacted=stored != content.encode('utf-8'),
+                                    canonical_sha256=hashlib.sha256(canonical.encode('utf-8')).hexdigest())
+                        content = canonical
                 if fp.is_dir():
                     write_errors.append(f"файл не может быть директорией: {rel}")
                     continue
@@ -1332,6 +1438,16 @@ def phase_review(cfg, st, log, rt):
             context += ('\n=== ПРОЧИТАННЫЕ СТРАНИЦЫ: ЯВНЫЕ ВЫДЕРЖКИ И ПРОПУСКИ ===\n' + packed
                         + '\nЭто обзор доступности/покрытия, не научная приёмка непоказанных частей источника.')
         if full_task["id"] == "answer-mentor":
+            if 'strategic_review' in _ACTIVE_REQUEST['spec']:
+                context += ('\nСТРАТЕГИЧЕСКАЯ ПРИЁМКА: проверь decision.strategic_assessment не по наличию '
+                            'полей, а по смыслу. Сопоставлены ли готовая альтернатива и собственная работа; '
+                            'обоснованы ли ценность, достижимость и проверяемость кандидатного вклада; '
+                            'есть ли минимальный тест с критерием отказа и основание пересмотра. '
+                            'Нельзя выдавать гипотезу о вкладе за доказанную новизну. '
+                            'insufficient_evidence допустим при честном изложении причин; это не выбор '
+                            'направления. Для completion_status=complete он не должен маскировать '
+                            'невыполненный обзор. Изменение карты — только предложение. '
+                            'Обнаружив неподтверждённую стратегическую рекомендацию, не выдавай PASS.\n')
             context += ("\nПроверь все requirements, контекст русского CPU-проекта, смысл цитат, "
                         "переносимость измерений, отсутствие безусловных первых/единственных. "
                         "Наличие цитаты не доказывает вывод. Карта меняется только предложением; "
@@ -1363,7 +1479,7 @@ def phase_review(cfg, st, log, rt):
         from . import request_research
         adaptive = bool(_ACTIVE_REQUEST and request_research.policy(_ACTIVE_REQUEST))
         raw = json.loads(res.text) if adaptive else extract_json(res.text)
-        out = request_research.review_output(raw, adaptive)
+        out = request_research.review_output(raw, adaptive, _ACTIVE_REQUEST['spec'].get('research_policy') if _ACTIVE_REQUEST else None)
         verdict = out["verdict"]
     except (ValueError, KeyError, TypeError, AttributeError):
         verdict, out = "ESCALATE", {"reason": "контролёр вернул невалидную схему JSON"}
@@ -1372,6 +1488,12 @@ def phase_review(cfg, st, log, rt):
         st["needs_human"] = "артефакты/вердикт изменились во время REVIEW; приёмка запрещена"
         st["phase"] = "REPORT"
         return
+    events.emit('semantic_review', task_id=task['id'], verdict=verdict,
+                verify_pass=v.get('pass') is True, model=res.model,
+                verify_file=task.get('verify_file'),
+                verify_sha256=(task.get('verify_fingerprint') or {}).get('sha256'),
+                task_sha256=v.get('task_sha256'),
+                artifact_sha256={p['path']: p.get('sha256') for p in v.get('artifacts', [])})
     if _ACTIVE_REQUEST and verdict == "SEARCH":
         if _request_followup(st, full_task, out, res.model, log):
             return
@@ -1689,7 +1811,11 @@ def tick():
     _guard_recovered_state(st)
     rt = _make_router(cfg, log)
     try:
-        deadline = time.time() + cfg["night"].get("phase_timeout_minutes", 50) * 60
+        from . import coordinator_clock
+        used = coordinator_clock.used(st) if _ACTIVE_REQUEST else 0
+        coordinator_start = time.monotonic()
+        allowance = cfg["night"].get("phase_timeout_minutes", 50) * 60
+        deadline = time.time() + max(0, allowance - used)
         _DEADLINE = deadline
         guard = 0
         while st["phase"] not in ("DONE", "FAILED") and time.time() < _DEADLINE and guard < 200:
@@ -1717,6 +1843,8 @@ def tick():
                     st["phase"] = "REPORT"
                 else:
                     st["phase"] = "REPAIR" if phase != "REPAIR" else "FAILED"
+            if _ACTIVE_REQUEST:
+                st['request_coordinator_seconds'] = used + max(0, time.monotonic() - coordinator_start - max(0, _DEADLINE - deadline))
             if st["phase"] != phase:
                 events.emit("phase_change", frm=phase, to=st["phase"])
             state_mod.save(st)
@@ -1726,6 +1854,8 @@ def tick():
     except WaitStopped:
         log.warn("ожидание квоты остановлено владельцем; продолжение только вручную")
     finally:
+        if _ACTIVE_REQUEST and 'coordinator_start' in locals():
+            st['request_coordinator_seconds'] = used + max(0, time.monotonic() - coordinator_start - max(0, _DEADLINE - deadline))
         state_mod.save(st)
         lock.release(_H)
     return 0

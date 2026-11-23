@@ -1,0 +1,8 @@
+02:11:34 [+   0.0s] STEP  PLAN
+02:11:34 [+   0.0s] INFO  план с диска: перегенерация не нужна, проверяю критиком
+02:12:57 [+  82.8s] INFO  critic: kimi_pro ok in=26786 out=6198 reasoning=3542 cost=$0.0000 lat=82.8s
+02:12:57 [+  82.8s] INFO  критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\critique.md
+02:12:57 [+  82.8s] ERROR план не получил валидное одобрение критика
+02:12:57 [+  82.8s] STEP  REPORT
+02:12:57 [+  82.8s] OK    отчёт: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\reports\20261116.md (и report.md)
+02:12:57 [+  82.8s] OK    ночь завершена: бюджет $0.049, задачи: collect-sources=done, answer-mentor=pending

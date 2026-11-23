@@ -4,6 +4,7 @@
 import hashlib
 import json
 import math
+import os
 import re
 import time
 from pathlib import Path
@@ -212,6 +213,17 @@ def _slug(text, limit=40):
     return out.strip("-")[:limit] or "query"
 
 
+def _request_cache_dir(out_path):
+    override = os.environ.get('GLASSES_ACTIVE_REQUEST_CACHE')
+    if not override:
+        return out_path.parent / 'run/cache/web'
+    candidate = Path(override).absolute()
+    expected = out_path.parent / 'recovery-collection/attempt-001/cache/web'
+    if candidate != expected or candidate.resolve() != candidate:
+        raise ValueError('unauthorized request cache override')
+    return candidate
+
+
 def refresh(query, purpose, max_pages=2, dry_run=False, out=None, fresh=False, allow_unavailable=False,
             reuse_archive=False, reader_budget_usd=0, reader_max_calls=0, reader_scope=None):
     """Найти внешние ориентиры и сложить их в заметку.
@@ -242,7 +254,7 @@ def refresh(query, purpose, max_pages=2, dry_run=False, out=None, fresh=False, a
     cfg = yaml.safe_load((paths.AUTONOMY_DIR / "config.yaml").read_text(encoding="utf-8"))
     if out and out_path.parent.parent == paths.resolve("autonomy/workspace/requests"):
         # subprocess не наследует переназначенные Python globals родителя.
-        cfg["research"]["cache_dir"] = str(out_path.parent / "run/cache/web")
+        cfg['research']['cache_dir'] = str(_request_cache_dir(out_path))
     tf = TinyFish(cfg, _PrintLog())
     from .retrieval import acquire
     scope = reader_scope or (out_path.parent.name if out_path.parent.name.startswith('MT-') else None)

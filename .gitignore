@@ -69,6 +69,11 @@ desktop.ini
 # Runtime cache of the night system and plan approval sidecar
 autonomy/workspace/cache/
 autonomy/workspace/requests/**/run/cache/
+autonomy/workspace/requests/**/recovery-collection/**/cache/
+autonomy/workspace/requests/**/supplement-run/cache/
+autonomy/workspace/requests/**/supervisor/
+autonomy/workspace/requests/**/.supervisor*.log
+experiments/mission_watchdog/runtime/
 autonomy/workspace/subscription.sqlite3*
 autonomy/workspace/browser_gateway.sqlite3*
 autonomy/workspace/valyu.sqlite3*

@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "request_id": "MT-2026-11-15-literature-review-v8",
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "AirCaps заявляет на своём сайте точность субтитров 97% и задержку 300 мс для очков с живыми субтитрами.",
+      "status": "supported",
+      "source_url": "https://aircaps.com",
+      "quote": "## Real-Time Captions 97% accuracy, even in noisy restaurants, parties, and crowded spaces. 300ms latency — captions faster than you can blink.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json"
+    },
+    {
+      "id": "C02",
+      "claim": "AirCaps упоминает speaker identification как функцию AI-встреч, но не описывает методику атрибуции говорящего.",
+      "status": "supported",
+      "source_url": "https://aircaps.com",
+      "quote": "Get real-time insights, automatic meeting notes with action items, MEDDIC tracking, speaker identification, and searchable conversation history.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json"
+    },
+    {
+      "id": "C03",
+      "claim": "Статья об AR-субтитрах с эмоциональными подсказками для глухих и слабослышащих использует Unity и добавляет маркеры тона и жестов в реальном времени.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/pdf/2504.17171",
+      "quote": "These enhanced captions are rendered in an AR interface developed with Unity, and provide contextual annotations such as speaker tone markers (e.g., \"[concerned]\") and gesture indicators (e.g., \"[nods]\").",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json"
+    },
+    {
+      "id": "C04",
+      "claim": "Корпус Golos содержит около 1240 часов русской речи с ручной аннотацией и опубликован свободно.",
+      "status": "supported",
+      "source_url": "https://www.isca-archive.org/interspeech_2021/karpov21_interspeech.pdf",
+      "quote": "The total duration of the audio is about 1240 hours. We have made the corpus freely avail- able to download, along with the acoustic model with CTC loss prepared on this corpus.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json"
+    },
+    {
+      "id": "C05",
+      "claim": "Инструмент asr_eval предлагает алгоритмы и инструменты для оценки потокового распознавания речи и набор DiverseSpeech-Ru.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/pdf/2601.20992",
+      "quote": "asr_eval: algorithms and tools for multi-reference and streaming speech recognition evaluation",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json"
+    },
+    {
+      "id": "C06",
+      "claim": "sherpa-onnx поддерживает потоковую модель Nemotron с размерами чанка 80, 160, 560 и 1120 мс.",
+      "status": "supported",
+      "source_url": "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+      "quote": "The model supports 4 different chunk sizes: 80ms, 160ms, 560ms, and 1120ms.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json"
+    },
+    {
+      "id": "C07",
+      "claim": "Пакет onnx-asr поддерживает модели GigaAM v2 (Ru) и Parakeet, работает на CPU и не требует PyTorch.",
+      "status": "supported",
+      "source_url": "https://pypi.org/project/onnx-asr/0.7.0/",
+      "quote": "The package is written in pure Python with minimal dependencies (no `pytorch` or `transformers`): Supports **Parakeet TDT 0.6B V2 (En)**, **Parakeet TDT 0.6B V3 (Multilingual)** and **GigaAM v2 (Ru)** models!",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json"
+    },
+    {
+      "id": "C08",
+      "claim": "t-SOT — потоковый multi-talker ASR с одним выходным слоем, генерирующим токены нескольких говорящих в хронологическом порядке.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/pdf/2202.00842v2",
+      "quote": "the t-SOT model has only a single output layer that generates recognition tokens (e.g., words, subwords) of multiple speakers in chrono- logical order based on their emission times.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json"
+    },
+    {
+      "id": "C09",
+      "claim": "Streaming Sortformer использует Arrival-Order Speaker Cache для хранения эмбеддингов ранее наблюдавшихся говорящих.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/html/2507.18446v1",
+      "quote": "The proposed approach employs an Arrival-Order Speaker Cache (AOSC) to store frame-level acoustic embeddings of previously observed speakers.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json"
+    },
+    {
+      "id": "C10",
+      "claim": "Streaming Sortformer позиционируется как основа для real-time multi-speaker tracking и потоковой обработки многоспикерной речи.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/html/2507.18446v1",
+      "quote": "These results establish Streaming Sortformer as a robust solution for real-time multi-speaker tracking and a foundation for streaming multi-talker speech processing.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json"
+    },
+    {
+      "id": "C11",
+      "claim": "Nexdata предлагает русский корпус спонтанных телефонных диалогов (93 часа) с транскриптами и speaker ID по коммерческой лицензии.",
+      "status": "supported",
+      "source_url": "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+      "quote": "Russian(Russia) Spontaneous Dialogue Telephony speech dataset, collected from dialogues based on given topics, covering 20+ domains. Transcribed with text content, speaker's ID, gender, age and other attributes.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json"
+    },
+    {
+      "id": "C12",
+      "claim": "Nexdata предлагает русский корпус диалогов по мобильному телефону (107 часов) с ручной транскрипцией и speaker identification по коммерческой лицензии.",
+      "status": "supported",
+      "source_url": "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone",
+      "quote": "All the speech audio was manually transcribed with text content, the start and end time of each effective sentence, and speaker identification.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json"
+    },
+    {
+      "id": "C13",
+      "claim": "TalkNet — модель активного говорящего (ASD) из статьи ACM MM 2021, определяющая, говорит ли лицо на экране.",
+      "status": "supported",
+      "source_url": "https://github.com/TaoRuijie/TalkNet-ASD/tree/main",
+      "quote": "This repository contains the code for our ACM MM 2021 paper (oral), TalkNet, an active speaker detection model to detect 'whether the face in the screen is speaking or not?'.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json"
+    },
+    {
+      "id": "C14",
+      "claim": "Предобученная модель TalkNet показывает mAP 92.3 на валидации и 90.8 на тесте AVA.",
+      "status": "supported",
+      "source_url": "https://github.com/TaoRuijie/TalkNet-ASD/tree/main",
+      "quote": "Our pretrained model performs `mAP: 92.3` in validation set, you can check it by using: ... It performs `mAP: 90.8` in the testing set.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json"
+    },
+    {
+      "id": "C15",
+      "claim": "Статья об ансамбле ASD для egocentric записей отмечает, что в очках синхронизационные методы ASD деградируют из-за окклюзий, размытия и перекрытия речи.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/html/2508.10580",
+      "quote": "In egocentric recordings, e.g. captured by head-worn recording devices, such as smart or AR (AR) glasses, synchronisation-based ASD performance deteriorates significantly when compared to their performance on exocentric benchmarks",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json"
+    },
+    {
+      "id": "C16",
+      "claim": "MeetEval — открытый инструмент для вычисления cpWER, ORC-WER, MIMO-WER и других метрик WER для систем транскрипции встреч.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/html/2307.11394v3",
+      "quote": "MeetEval is an open-source toolkit to evaluate all kinds of meeting transcription systems. It provides a unified interface for the computation of commonly used Word Error Rates (WERs), specifically cpWER, ORC-WER and MIMO-WER along other WER definitions.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json"
+    },
+    {
+      "id": "C17",
+      "claim": "MeetEval реализует tcpWER с временным ограничением (collar) и DER через обёртку над dscore/mdeval.",
+      "status": "supported",
+      "source_url": "https://github.com/fgnt/meeteval",
+      "quote": "**Time-Constrained minimum-Permutation Word Error Rate (tcpWER)** `meeteval-wer tcpwer -r ref.stm -h hyp.stm --collar 5`",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json"
+    },
+    {
+      "id": "C18",
+      "claim": "Пользователь с нарушением слуха на Reddit предпочитает точность 85–90% при синхронности субтитров, а не задержку в 5 секунд.",
+      "status": "supported",
+      "source_url": "https://www.reddit.com/r/hardofhearing/comments/viosgh/goodbad_live_captioning_need_your_insight/",
+      "quote": "Opinions may vary here, but I would rather have 85-90% accuracy if it means those live captions are in time with the actual audio.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json"
+    },
+    {
+      "id": "C19",
+      "claim": "Picovoice Cheetah заявляет 7.7% WER в английском против 9.0% у Google Streaming STT и модель 34 МБ.",
+      "status": "supported",
+      "source_url": "https://picovoice.ai/products/voice/streaming-speech-to-text/",
+      "quote": "14% fewer word errors than Google Streaming STT in English (7.7% vs 9.0% WER)",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json"
+    },
+    {
+      "id": "C20",
+      "claim": "Applied Brain Research заявляет, что их потоковый ASR выдаёт текст через 120 мс от начала аудио, а не от конца высказывания.",
+      "status": "supported",
+      "source_url": "https://www.appliedbrainresearch.com/speech-to-text",
+      "quote": "The lightest weight, most accurate speech recognition models that are truly streaming — producing text just 120ms from the start of audio input, while competing systems measure latency from the end of a spoken utterance that may take several seconds.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json"
+    },
+    {
+      "id": "C21",
+      "claim": "DASHA — модульный каскад диаризации, speaker-attributed ASR и LLM-извлечения для медицинских диалогов на хинглише.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/html/2603.06373v2",
+      "quote": "we propose DASHA, a modular cascade of diarization, speaker-attributed ASR (SA-ASR) and LLM-based extraction.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json"
+    },
+    {
+      "id": "C22",
+      "claim": "pyannote/speaker-diarization требует принятия условий на Hugging Face для доступа к файлам модели.",
+      "status": "supported",
+      "source_url": "https://huggingface.co/pyannote/speaker-diarization",
+      "quote": "This repository is publicly accessible, but you have to accept the conditions to access its files and content.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json"
+    },
+    {
+      "id": "C23",
+      "claim": "pyannote/speaker-diarization сообщает real-time factor около 2.5% на GPU Tesla V100.",
+      "status": "supported",
+      "source_url": "https://huggingface.co/pyannote/speaker-diarization",
+      "quote": "Real-time factor is around 2.5% using one Nvidia Tesla V100 SXM2 GPU (for the neural inference part) and one Intel Cascade Lake 6248 CPU",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json"
+    }
+  ]
+}

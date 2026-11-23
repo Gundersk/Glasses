@@ -41,6 +41,12 @@ def snapshot(cfg):
                 # The orchestrator updates this exact heartbeat independently of executor output.
                 if Path(dirpath) / fn == paths.PROJECT_ROOT / "autonomy" / "workspace" / ".lock":
                     continue
+                # Exact controller files for an isolated request. Never ignore
+                # arbitrary files in supervisor/ or elsewhere in the request.
+                parent = Path(dirpath)
+                if (parent.name == 'supervisor' and parent.parent.parent == paths.PROJECT_ROOT / 'autonomy/workspace/requests'
+                        and fn in {'lease.json', 'reclaim.lock', 'lifecycle.json', 'lifecycle.tmp'}):
+                    continue
                 # Account quota bookkeeping is orchestration, not executor output.
                 if (Path(dirpath) == paths.AUTONOMY_DIR / "workspace"
                         and fn in {"subscription.sqlite3", "subscription.sqlite3-journal",

@@ -1,0 +1,267 @@
+{
+  "query": "streaming ASR sherpa-onnx Vosk NVIDIA NeMo official documentation hardware requirements code model license",
+  "accessed": "2026-11-15T19:28:51Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+      "content": "# Nemotron ASR Streaming\n\nThis page describes how to use the nemotron-speech-streaming-en-0.6b\nin sherpa-onnx.\n\nThe model supports 4 different chunk sizes: 80ms, 160ms, 560ms, and 1120ms.\nFor each chunk size, there is a corresponding ONNX model. The following table\nlists the model for each chunk size:\n\n|  |  |  |\n| --- | --- | --- |\n| Model | Chunk size | URL |\n| `sherpa-onnx-nemotron-speech-streaming-en-0.6b-80ms-int8-2026-04-25.tar.bz2` | 80 ms | Download address |\n| `sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25.tar.bz2` | 160 ms | Download address |\n| `sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25.tar.bz2` | 560 ms | Download address |\n| `sherpa-onnx-nemotron-speech-streaming-en-0.6b-1120ms-int8-2026-04-25.tar.bz2` | 1120 ms | Download address |\n\nHint\n\nThe larger the chunk size, the higher the accuracy.\n\nThe following figure is from https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b.\n\nThe following shows how to use the model with chunk size `560ms`\n\n## sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25 (English)\n\n### Export to ONNX\n\nIn case you want to export the model by yourself, please see the export script at\n\nFor normal users, you don’t need to care about the export step. Just use the pre-exported model from us.\n\n### Pre-built Android APK for real-time speech recognition\n\nPlease visit https://k2-fsa.github.io/sherpa/onnx/android/apk.html\nand search for nemotron-speech-streaming-en-0.6b.\n\nFor instance, you can select sherpa-onnx-1.12.40-arm64-v8a-asr-en-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25.apk\nfor Android ABI `arm64-v8a`.\n\nHint\n\nPlease always use the latest version.\n\n### Download the model\n\nPlease use the following command to download the model:\n\n```\nwget https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25.tar.bz2\ntar xvf sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25.tar.bz2\nrm sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25.tar.bz2\n\nls -lh sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25\n```\n\nYou should see the following output:\n\n```\nls -lh sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25\n\ntotal 1296904\n-rw-r--r--@ 1 fangjun  staff   6.9M 25 Apr 18:33 decoder.int8.onnx\n-rw-r--r--@ 1 fangjun  staff   623M 25 Apr 18:33 encoder.int8.onnx\n-rw-r--r--@ 1 fangjun  staff   1.7M 25 Apr 18:33 joiner.int8.onnx\n-rw-r--r--@ 1 fangjun  staff   159B 25 Apr 18:34 README.md\ndrwxr-xr-x@ 6 fangjun  staff   192B 25 Apr 18:34 test_wavs\n-rw-r--r--@ 1 fangjun  staff   8.7K 25 Apr 18:25 tokens.txt\n```\n\n### Decode a wave file\n\nPlease use the following command to decode a wave file:\n\n```\nbuild/bin/sherpa-onnx \\\n  --encoder=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/encoder.int8.onnx \\\n  --decoder=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/decoder.int8.onnx \\\n  --joiner=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/joiner.int8.onnx \\\n  --tokens=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/tokens.txt \\\n  ./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/test_wavs/0.wav\n```\n\nThe output of the above command is given below:\n\n```\n/Users/fangjun/open-source/sherpa-onnx/sherpa-onnx/csrc/parse-options.cc:Read:373 build/bin/sherpa-onnx --encoder=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/encoder.int8.onnx --decoder=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/decoder.int8.onnx --joiner=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/joiner.int8.onnx --tokens=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/tokens.txt ./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/test_wavs/0.wav \n\nOnlineRecognizerConfig(feat_config=FeatureExtractorConfig(sampling_rate=16000, feature_dim=80, low_freq=20, high_freq=-400, dither=0, normalize_samples=True, snip_edges=False), model_config=OnlineModelConfig(transducer=OnlineTransducerModelConfig(encoder=\"./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/encoder.int8.onnx\", decoder=\"./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/decoder.int8.onnx\", joiner=\"./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/joiner.int8.onnx\"), paraformer=OnlineParaformerModelConfig(encoder=\"\", decoder=\"\"), wenet_ctc=OnlineWenetCtcModelConfig(model=\"\", chunk_size=16, num_left_chunks=4), zipformer2_ctc=OnlineZipformer2CtcModelConfig(model=\"\"), nemo_ctc=OnlineNeMoCtcModelConfig(model=\"\"), t_one_ctc=OnlineToneCtcModelConfig(model=\"\"), provider_config=ProviderConfig(device=0, provider=\"cpu\", cuda_config=CudaConfig(cudnn_conv_algo_search=1), trt_config=TensorrtConfig(trt_max_workspace_size=2147483647, trt_max_partition_iterations=10, trt_min_subgraph_size=5, trt_fp16_enable=\"True\", trt_detailed_build_log=\"False\", trt_engine_cache_enable=\"True\", trt_engine_cache_path=\".\", trt_timing_cache_enable=\"True\", trt_timing_cache_path=\".\",trt_dump_subgraphs=\"False\" )), tokens=\"./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/tokens.txt\", num_threads=1, warm_up=0, debug=False, model_type=\"\", modeling_unit=\"cjkchar\", bpe_vocab=\"\"), lm_config=OnlineLMConfig(model=\"\", scale=0.5, lodr_scale=0.01, lodr_fst=\"\", lodr_backoff_id=-1, shallow_fusion=True), endpoint_config=EndpointConfig(rule1=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=2.4, min_utterance_length=0), rule2=EndpointRule(must_contain_nonsilence=True, min_trailing_silence=1.2, min_utterance_length=0), rule3=EndpointRule(must_contain_nonsilence=False, min_trailing_silence=0, min_utterance_length=20)), ctc_fst_decoder_config=OnlineCtcFstDecoderConfig(graph=\"\", max_active=3000), enable_endpoint=True, max_active_paths=4, hotwords_score=1.5, hotwords_file=\"\", decoding_method=\"greedy_search\", blank_penalty=0, temperature_scale=2, rule_fsts=\"\", rule_fars=\"\", reset_encoder=False, hr=HomophoneReplacerConfig(lexicon=\"\", rule_fsts=\"\"))\nStart to create recognizer\nRecognizer created in 0.87634 s\n./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/test_wavs/0.wav\nNumber of threads: 1, Elapsed seconds: 1.1, Audio duration (s): 6.6, Real time factor (RTF) = 1.1/6.6 = 0.16\n After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels\n{ \"text\": \" After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels\", \"tokens\": [\" A\", \"fter\", \" ear\", \"ly\", \" n\", \"ight\", \"f\", \"all\", \" the\", \" y\", \"e\", \"llow\", \" l\", \"am\", \"ps\", \" w\", \"ould\", \" l\", \"ight\", \" up\", \" he\", \"re\", \" and\", \" the\", \"re\", \" the\", \" s\", \"qu\", \"al\", \"id\", \" qu\", \"ar\", \"ter\", \" of\", \" the\", \" br\", \"oth\", \"els\"], \"timestamps\": [0.56, 0.56, 0.72, 1.12, 1.20, 1.20, 1.52, 1.52, 1.92, 2.24, 2.24, 2.24, 2.32, 2.32, 2.32, 2.56, 2.56, 2.88, 2.88, 2.96, 3.36, 3.36, 3.44, 3.68, 3.68, 4.48, 4.56, 4.56, 4.64, 4.80, 5.04, 5.04, 5.12, 5.20, 5.28, 5.60, 5.60, 5.84], \"ys_probs\": [], \"lm_probs\": [], \"context_scores\": [], \"segment\": 0, \"words\": [], \"start_time\": 0.00, \"is_final\": false, \"is_eof\": false}\n```\n\n### Real-time speech recognition from a microphone\n\nPlease use the following command for real-time speech recognition with a microphone:\n\n```\nbuild/bin/sherpa-onnx-microphone \\\n  --encoder=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/encoder.int8.onnx \\\n  --decoder=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/decoder.int8.onnx \\\n  --joiner=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/joiner.int8.onnx \\\n  --tokens=./sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/tokens.txt\n```\n\n## sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11 (Multilingual)\n\nThis section describes how to use the multilingual model\nnemotron-3.5-asr-streaming-0.6b\nin sherpa-onnx.\n\nUnlike the English-only model above, a single model supports 40 language-locales\nfrom one checkpoint. The language is selected per-stream as a string\n(e.g. `en`, `ja`, `hi`); an empty string or `auto` lets the model\ndetect the language automatically.\n\nThe 19 transcription-ready locales work out of the box:\n\n> English (en-US, en-GB), Spanish (es-US, es-ES), French (fr-FR, fr-CA)\n>\n> Italian (it-IT), Portuguese (pt-BR, pt-PT), Dutch (nl-NL), German (de-DE)\n>\n> Turkish (tr-TR), Russian (ru-RU), Arabic (ar-AR), Hindi (hi-IN)\n>\n> Japanese (ja-JP), Korean (ko-KR), Vietnamese (vi-VN), Ukrainian (uk-UA)\n\nIt also covers 13 broad-coverage locales (usable, but with higher error rates):\n\n> Polish (pl-PL), Swedish (sv-SE), Czech (cs-CZ), Norwegian Bokmål (nb-NO)\n>\n> Danish (da-DK), Bulgarian (bg-BG), Finnish (fi-FI), Croatian (hr-HR)\n>\n> Slovak (sk-SK), Mandarin (zh-CN), Hungarian (hu-HU), Romanian (ro-RO)\n>\n> Estonian (et-EE)\n\nA further 8 adaptation-ready locales require fine-tuning before they can transcribe:\n\n> Greek (el-GR), Lithuanian (lt-LT), Latvian (lv-LV), Maltese (mt-MT)\n>\n> Slovenian (sl-SI), Hebrew (he-IL), Thai (th-TH), Norwegian Nynorsk (nn-NO)\n\nHint\n\nIn `auto` mode the model detects the language and emits a tag such as\n`<en-US>` in the output. sherpa-onnx strips these language tags so the\nreturned transcript stays clean.\n\nIt also supports the same 4 chunk sizes: 80ms, 160ms, 560ms, and 1120ms.\nThe following table lists the model for each chunk size:\n\n|  |  |  |\n| --- | --- | --- |\n| Model | Chunk size | URL |\n| `sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-80ms-int8-2026-06-11.tar.bz2` | 80 ms | Download address |\n| `sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-160ms-int8-2026-06-11.tar.bz2` | 160 ms | Download address |\n| `sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2` | 560 ms | Download address |\n| `sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-1120ms-int8-2026-06-11.tar.bz2` | 1120 ms | Download address |\n\nHint\n\nThe larger the chunk size, the higher the accuracy.\n\nThe following shows how to use the model with chunk size `560ms`.\n\n### Export to ONNX\n\nIn case you want to export the model by yourself, please see the export script at\n\nFor normal users, you don’t need to care about the export step. Just use the pre-exported model from us.\n\n### Download the model\n\nPlease use the following command to download the model:\n\n```\nwget https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2\ntar xvf sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2\nrm sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2\n\nls -lh sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11\n```\n\nYou should see the following output:\n\n```\nls -lh sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11\n\ntotal 1359632\n-rw-r--r--@ 1 rpwr021  wheel    14M Jun 11 19:41 decoder.int8.onnx\n-rw-r--r--@ 1 rpwr021  wheel   627M Jun 11 19:41 encoder.int8.onnx\n-rw-r--r--@ 1 rpwr021  wheel   9.1M Jun 11 19:41 joiner.int8.onnx\n-rw-r--r--@ 1 rpwr021  wheel   222B Jun 11 19:43 README.md\ndrwxr-xr-x@ 4 rpwr021  wheel   128B Jun 11 19:44 test_wavs\n-rw-r--r--@ 1 rpwr021  wheel   128K Jun 11 19:33 tokens.txt\n```\n\n### Decode a wave file\n\nTo force a specific language, pass `--language` with a language string,\nfor example `--language=ja` for Japanese:\n\n```\nbuild/bin/sherpa-onnx \\\n  --encoder=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/encoder.int8.onnx \\\n  --decoder=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/decoder.int8.onnx \\\n  --joiner=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/joiner.int8.onnx \\\n  --tokens=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/tokens.txt \\\n  --language=ja \\\n  ./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/test_wavs/ja.wav\n```\n\nTo let the model detect the language automatically, use `--language=auto`\n(this is also the behavior when `--language` is omitted):\n\n```\nbuild/bin/sherpa-onnx \\\n  --encoder=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/encoder.int8.onnx \\\n  --decoder=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/decoder.int8.onnx \\\n  --joiner=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/joiner.int8.onnx \\\n  --tokens=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/tokens.txt \\\n  --language=auto \\\n  ./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/test_wavs/en.wav\n```\n\nHint\n\nThe `--language` value is set per-stream. When using the C/C++/Python/Swift\nAPIs, set it on the stream with `SetOption(\"language\", \"<lang>\")` before\nfeeding waveform samples.\n\n### Real-time speech recognition from a microphone\n\nPlease use the following command for real-time speech recognition with a microphone:\n\n```\nbuild/bin/sherpa-onnx-microphone \\\n  --encoder=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/encoder.int8.onnx \\\n  --decoder=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/decoder.int8.onnx \\\n  --joiner=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/joiner.int8.onnx \\\n  --tokens=./sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/tokens.txt \\\n  --language=auto\n```",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    },
+    {
+      "url": "https://pypi.org/project/onnx-asr/0.7.0/",
+      "content": "# onnx-asr 0.7.0\n\nAutomatic Speech Recognition in Python using ONNX models\n\npip install onnx-asr==0.7.0\n\n# ONNX ASR\n\n**onnx-asr** is a Python package for Automatic Speech Recognition using ONNX models. The package is written in pure Python with minimal dependencies (no `pytorch` or `transformers`):\n\n> [!TIP]\n> Supports **Parakeet TDT 0.6B V2 (En)**, **Parakeet TDT 0.6B V3 (Multilingual)** and **GigaAM v2 (Ru)** models!\n\nThe **onnx-asr** package supports many modern ASR models and the following features:\n\n* Works on a variety of devices, from IoT with Arm CPUs to servers with Nvidia GPUs (benchmarks).\n* Loading models from hugging face or local folders (including quantized versions)\n* Accepts wav files or NumPy arrays (built-in support for file reading and resampling)\n* Batch processing\n* (experimental) Longform recognition with VAD (Voice Activity Detection)\n* (experimental) Returns token timestamps\n* Simple CLI\n* Online demo in HF Spaces\n\n## Supported models architectures\n\nThe package supports the following modern ASR model architectures (comparison with original implementations):\n\n* Nvidia NeMo Conformer/FastConformer/Parakeet (with CTC, RNN-T and TDT decoders)\n* Kaldi Icefall Zipformer (with stateless RNN-T decoder) including Alpha Cephei Vosk 0.52+\n* Sber GigaAM v2 (with CTC and RNN-T decoders)\n* OpenAI Whisper\n\nWhen saving these models in onnx format, usually only the encoder and decoder are saved. To run them, the corresponding preprocessor and decoding must be implemented. Therefore, the package contains these implementations for all supported models:\n\n* Log-mel spectrogram preprocessors\n* Greedy search decoding\n\n## Installation\n\nThe package can be installed from PyPI:\n\n1. With CPU `onnxruntime` and `huggingface-hub`\n\n```\npip install onnx-asr[cpu,hub]\n```\n\n2. With GPU `onnxruntime` and `huggingface-hub`\n\n> [!IMPORTANT]\n> First, you need to install the required version of CUDA.\n\n```\npip install onnx-asr[gpu,hub]\n```\n\n3. Without `onnxruntime` and `huggingface-hub` (if you already have some version of `onnxruntime` installed and prefer to download the models yourself)\n\n```\npip install onnx-asr\n```\n\n4. To build onnx-asr from source, you need to install pdm. Then you can build onnx-asr with command:\n\n```\npdm build\n```\n\n## Usage examples\n\n### Load ONNX model from Hugging Face\n\nLoad ONNX model from Hugging Face and recognize wav file:\n\n```\nimport onnx_asr\nmodel = onnx_asr.load_model(\"gigaam-v2-rnnt\")\nprint(model.recognize(\"test.wav\"))\n```\n\n> [!IMPORTANT]\n> Supported wav file formats: PCM\\_U8, PCM\\_16, PCM\\_24 and PCM\\_32 formats. For other formats, you either need to convert them first, or use a library that can read them into a numpy array.\n\n#### Supported model names:\n\n* `gigaam-v2-ctc` for Sber GigaAM v2 CTC (origin, onnx)\n* `gigaam-v2-rnnt` for Sber GigaAM v2 RNN-T (origin, onnx)\n* `nemo-fastconformer-ru-ctc` for Nvidia FastConformer-Hybrid Large (ru) with CTC decoder (origin, onnx)\n* `nemo-fastconformer-ru-rnnt` for Nvidia FastConformer-Hybrid Large (ru) with RNN-T decoder (origin, onnx)\n* `nemo-parakeet-ctc-0.6b` for Nvidia Parakeet CTC 0.6B (en) (origin, onnx)\n* `nemo-parakeet-rnnt-0.6b` for Nvidia Parakeet RNNT 0.6B (en) (origin, onnx)\n* `nemo-parakeet-tdt-0.6b-v2` for Nvidia Parakeet TDT 0.6B V2 (en) (origin, onnx)\n* `nemo-parakeet-tdt-0.6b-v3` for Nvidia Parakeet TDT 0.6B V3 (multilingual) (origin, onnx)\n* `whisper-base` for OpenAI Whisper Base exported with onnxruntime (origin, onnx)\n* `alphacep/vosk-model-ru` for Alpha Cephei Vosk 0.54-ru (origin)\n* `alphacep/vosk-model-small-ru` for Alpha Cephei Vosk 0.52-small-ru (origin)\n* `onnx-community/whisper-tiny`, `onnx-community/whisper-base`, `onnx-community/whisper-small`, `onnx-community/whisper-large-v3-turbo`, etc. for OpenAI Whisper exported with Hugging Face optimum (onnx-community)\n\n> [!IMPORTANT]\n> Some long-ago converted `onnx-community` models have a broken `fp16` precision version.\n\nExample with `soundfile`:\n\n```\nimport onnx_asr\nimport soundfile as sf\n\nmodel = onnx_asr.load_model(\"whisper-base\")\n\nwaveform, sample_rate = sf.read(\"test.wav\", dtype=\"float32\")\nmodel.recognize(waveform)\n```\n\nBatch processing is also supported:\n\n```\nimport onnx_asr\nmodel = onnx_asr.load_model(\"nemo-fastconformer-ru-ctc\")\nprint(model.recognize([\"test1.wav\", \"test2.wav\", \"test3.wav\", \"test4.wav\"]))\n```\n\nSome models have a quantized versions:\n\n```\nimport onnx_asr\nmodel = onnx_asr.load_model(\"alphacep/vosk-model-ru\", quantization=\"int8\")\nprint(model.recognize(\"test.wav\"))\n```\n\nReturn tokens and timestamps:\n\n```\nimport onnx_asr\nmodel = onnx_asr.load_model(\"alphacep/vosk-model-ru\").with_timestamps()\nprint(model.recognize(\"test1.wav\"))\n```\n\n### VAD\n\nLoad VAD ONNX model from Hugging Face and recognize wav file:\n\n```\nimport onnx_asr\nvad = onnx_asr.load_vad(\"silero\")\nmodel = onnx_asr.load_model(\"gigaam-v2-rnnt\").with_vad(vad)\nfor res in model.recognize(\"test.wav\"):\n    print(res)\n```\n\n> [!NOTE]  \n> You will most likely need to adjust VAD parameters to get the correct results.\n\n#### Supported VAD names:\n\n* `silero` for Silero VAD (origin, onnx)\n\n### CLI\n\nPackage has simple CLI interface\n\n```\nonnx-asr nemo-fastconformer-ru-ctc test.wav\n```\n\nFor full usage parameters, see help:\n\n```\nonnx-asr -h\n```\n\n### Gradio\n\nCreate simple web interface with Gradio:\n\n```\nimport onnx_asr\nimport gradio as gr\n\nmodel = onnx_asr.load_model(\"gigaam-v2-rnnt\")\n\ndef recognize(audio):\n    if audio:\n        sample_rate, waveform = audio\n        waveform = waveform / 2**15\n        if waveform.ndim == 2:\n            waveform = waveform.mean(axis=1)\n        return model.recognize(waveform, sample_rate=sample_rate)\n\ndemo = gr.Interface(fn=recognize, inputs=gr.Audio(min_length=1, max_length=30), outputs=\"text\")\ndemo.launch()\n```\n\n### Load ONNX model from local directory\n\nLoad ONNX model from local directory and recognize wav file:\n\n```\nimport onnx_asr\nmodel = onnx_asr.load_model(\"gigaam-v2-ctc\", \"models/gigaam-onnx\")\nprint(model.recognize(\"test.wav\"))\n```\n\n#### Supported model types:\n\n* All models from supported model names\n* `nemo-conformer-ctc` for NeMo Conformer/FastConformer/Parakeet with CTC decoder\n* `nemo-conformer-rnnt` for NeMo Conformer/FastConformer/Parakeet with RNN-T decoder\n* `nemo-conformer-tdt` for NeMo Conformer/FastConformer/Parakeet with TDT decoder\n* `kaldi-rnnt` or `vosk` for Kaldi Icefall Zipformer with stateless RNN-T decoder\n* `whisper-ort` for Whisper (exported with onnxruntime)\n* `whisper` for Whisper (exported with optimum)\n\n## Comparison with original implementations\n\nPackages with original implementations:\n\n* `gigaam` for GigaAM models (github)\n* `nemo-toolkit` for NeMo models (github)\n* `openai-whisper` for Whisper models (github)\n* `sherpa-onnx` for Vosk models (github, docs)\n\nHardware:\n\n1. CPU tests were run on a laptop with an Intel i7-7700HQ processor.\n2. GPU tests were run in Google Colab on Nvidia T4\n\nTests of Russian ASR models were performed on a *test* subset of the Russian LibriSpeech dataset.\n\n| Model | Package / decoding | CER | WER | RTFx (CPU) | RTFx (GPU) |\n| --- | --- | --- | --- | --- | --- |\n| GigaAM v2 CTC | default | 1.06% | 5.23% | 7.2 | 44.2 |\n| GigaAM v2 CTC | onnx-asr | 1.06% | 5.23% | 11.6 | 64.3 |\n| GigaAM v2 RNN-T | default | 1.10% | 5.22% | 5.5 | 23.3 |\n| GigaAM v2 RNN-T | onnx-asr | 1.10% | 5.22% | 10.7 | 38.7 |\n| Nemo FastConformer CTC | default | 3.11% | 13.12% | 29.1 | 143.0 |\n| Nemo FastConformer CTC | onnx-asr | 3.11% | 13.12% | 45.8 | 103.3 |\n| Nemo FastConformer RNN-T | default | 2.63% | 11.62% | 17.4 | 111.6 |\n| Nemo FastConformer RNN-T | onnx-asr | 2.63% | 11.62% | 27.2 | 53.4 |\n| Vosk 0.52 small | greedy\\_search | 3.64% | 14.53% | 48.2 | 71.4 |\n| Vosk 0.52 small | modified\\_beam\\_search | 3.50% | 14.25% | 29.0 | 24.7 |\n| Vosk 0.52 small | onnx-asr | 3.64% | 14.53% | 45.5 | 75.2 |\n| Vosk 0.54 | greedy\\_search | 2.21% | 9.89% | 34.8 | 64.2 |\n| Vosk 0.54 | modified\\_beam\\_search | 2.21% | 9.85% | 23.9 | 24 |\n| Vosk 0.54 | onnx-asr | 2.21% | 9.89% | 33.6 | 69.6 |\n| Whisper base | default | 10.61% | 38.89% | 5.4 | 17.3 |\n| Whisper base | onnx-asr\\* | 10.64% | 38.33% | 6.6 | 20.1 |\n| Whisper large-v3-turbo | default | 2.96% | 10.27% | N/A | 13.6 |\n| Whisper large-v3-turbo | onnx-asr\\*\\* | 2.63% | 10.13% | N/A | 12.4 |\n\nTests of English ASR models were performed on a *test* subset of the Voxpopuli dataset.\n\n| Model | Package / decoding | CER | WER | RTFx (CPU) | RTFx (GPU) |\n| --- | --- | --- | --- | --- | --- |\n| Nemo Parakeet CTC 0.6B | default | 4.09% | 7.20% | 8.3 | 107.7 |\n| Nemo Parakeet CTC 0.6B | onnx-asr | 4.09% | 7.20% | 11.5 | 89.0 |\n| Nemo Parakeet RNN-T 0.6B | default | 3.64% | 6.32% | 6.7 | 85.0 |\n| Nemo Parakeet RNN-T 0.6B | onnx-asr | 3.64% | 6.32% | 8.7 | 48.0 |\n| Nemo Parakeet TDT 0.6B V2 | default | 3.88% | 6.52% | 6.5 | 87.6 |\n| Nemo Parakeet TDT 0.6B V2 | onnx-asr | 3.88% | 6.52% | 10.5 | 70.1 |\n| Whisper base | default | 7.81% | 13.24% | 8.4 | 27.7 |\n| Whisper base | onnx-asr\\* | 7.52% | 12.76% | 9.2 | 28.9 |\n| Whisper large-v3-turbo | default | 6.85% | 11.16% | N/A | 20.4 |\n| Whisper large-v3-turbo | onnx-asr\\*\\* | 10.31% | 14.65% | N/A | 17.9 |\n\n> [!NOTE]\n>\n> 1. \\* `whisper-ort` model (model types).\n> 2. \\*\\* `whisper` model (model types) with `fp16` precision.\n> 3. All other models were run with the default precision - `fp32` on CPU and `fp32` or `fp16` (some of the original models) on GPU.\n\n## Benchmarks\n\nHardware:\n\n1. Arm tests were run on an Orange Pi Zero 3 with a Cortex-A53 processor.\n2. x64 tests were run on a laptop with an Intel i7-7700HQ processor.\n3. T4 tests were run in Google Colab on Nvidia T4\n\n### Russian ASR models\n\nNotebook with benchmark code - benchmark-ru\n\n| Model | RTFx (Arm) | RTFx (x64) | RTFx (T4) |\n| --- | --- | --- | --- |\n| GigaAM v2 CTC | 0.8 | 11.6 | 64.3 |\n| GigaAM v2 RNN-T | 0.8 | 10.7 | 38.7 |\n| Nemo FastConformer CTC | 4.0 | 45.8 | 103.3 |\n| Nemo FastConformer RNN-T | 3.2 | 27.2 | 53.4 |\n| Vosk 0.52 small | 5.1 | 45.5 | 75.2 |\n| Vosk 0.54 | 3.8 | 33.6 | 69.6 |\n| Whisper base | 0.8 | 6.6 | 20.1 |\n| Whisper large-v3-turbo | N/A | N/A | 12.4 |\n\n### English ASR models\n\nNotebook with benchmark code - benchmark-en\n\n| Model | RTFx (Arm) | RTFx (x64) | RTFx (T4) |\n| --- | --- | --- | --- |\n| Nemo Parakeet CTC 0.6B | 1.1 | 11.5 | 89.0 |\n| Nemo Parakeet RNN-T 0.6B | 1.0 | 8.7 | 48.0 |\n| Nemo Parakeet TDT 0.6B V2 | 1.1 | 10.5 | 70.1 |\n| Whisper base | 1.2 | 9.2 | 28.9 |\n| Whisper large-v3-turbo | N/A | N/A | 17.9 |\n\n## Convert model to ONNX\n\nSave the model according to the instructions below and add config.json:\n\n```\n{\n    \"model_type\": \"nemo-conformer-rnnt\", // See \"Supported model types\"\n    \"features_size\": 80, // Size of preprocessor features for Whisper or Nemo models, supported 80 and 128\n    \"subsampling_factor\": 8, // Subsampling factor - 4 for conformer models and 8 for fastconformer and parakeet models\n    \"max_tokens_per_step\": 10 // Max tokens per step for RNN-T decoder\n}\n```\n\nThen you can upload the model into Hugging Face and use `load_model` to download it.\n\n### Nvidia NeMo Conformer/FastConformer/Parakeet\n\nInstall **NeMo Toolkit**\n\n```\npip install nemo_toolkit['asr']\n```\n\nDownload model and export to ONNX format\n\n```\nimport nemo.collections.asr as nemo_asr\nfrom pathlib import Path\n\nmodel = nemo_asr.models.ASRModel.from_pretrained(\"nvidia/stt_ru_fastconformer_hybrid_large_pc\")\n\n# For export Hybrid models with CTC decoder\n# model.set_export_config({\"decoder_type\": \"ctc\"})\n\nonnx_dir = Path(\"nemo-onnx\")\nonnx_dir.mkdir(exist_ok=True)\nmodel.export(str(Path(onnx_dir, \"model.onnx\")))\n\nwith Path(onnx_dir, \"vocab.txt\").open(\"wt\") as f:\n    for i, token in enumerate([*model.tokenizer.vocab, \"<blk>\"]):\n        f.write(f\"{token} {i}\\n\")\n```\n\n### Sber GigaAM v2\n\nInstall **GigaAM**\n\n```\ngit clone https://github.com/salute-developers/GigaAM.git\npip install ./GigaAM --extra-index-url https://download.pytorch.org/whl/cpu\n```\n\nDownload model and export to ONNX format\n\n```\nimport gigaam\nfrom pathlib import Path\n\nonnx_dir = \"gigaam-onnx\"\nmodel_type = \"rnnt\"  # or \"ctc\"\n\nmodel = gigaam.load_model(\n    model_type,\n    fp16_encoder=False,  # only fp32 tensors\n    use_flash=False,  # disable flash attention\n)\nmodel.to_onnx(dir_path=onnx_dir)\n\nwith Path(onnx_dir, \"v2_vocab.txt\").open(\"wt\") as f:\n    for i, token in enumerate([\"\\u2581\", *(chr(ord(\"а\") + i) for i in range(32)), \"<blk>\"]):\n        f.write(f\"{token} {i}\\n\")\n```\n\n### OpenAI Whisper (with `onnxruntime` export)\n\nRead onnxruntime instruction for convert Whisper to ONNX.\n\nDownload model and export with *Beam Search* and *Forced Decoder Input Ids*:\n\n```\npython3 -m onnxruntime.transformers.models.whisper.convert_to_onnx -m openai/whisper-base --output ./whisper-onnx --use_forced_decoder_ids --optimize_onnx --precision fp32\n```\n\nSave tokenizer config\n\n```\nfrom transformers import WhisperTokenizer\n\nprocessor = WhisperTokenizer.from_pretrained(\"openai/whisper-base\")\nprocessor.save_pretrained(\"whisper-onnx\")\n```\n\n### OpenAI Whisper (with `optimum` export)\n\nExport model to ONNX with Hugging Face `optimum-cli`\n\n```\noptimum-cli export onnx --model openai/whisper-base ./whisper-onnx\n```\n\n## Project links\n\nData verified by PyPI on Aug 16, 2025 \n\nData provided by the project maintainers, verified at the time the release was uploaded to PyPI.\n\n* Documentation\n* Issues\n* Release notes\n* Source\n\n## Key dates\n\nPyPI data\n\nData sourced directly from PyPI's database.\n\n* **Released:** \n  Aug 16, 2025\n\nNewer release available (0.12.0)\n\n## 1 maintainer\n\nPyPI data\n\nData sourced directly from PyPI's database.\n\nistupakov\n\n## Credits\n\n**Author:** \nIlya Stupakov\n\n## GitHub Statistics\n\nData verified by PyPI on Aug 16, 2025\n\nThe GitHub source repository was provided by the project maintainers and verified by PyPI at the time of upload. Stars, forks, and open issues/PRs are derived from that repository and have not been independently verified.\n\n## Requires\n\n**Python** >=3.10\n\n## Tags\n\n`asr`\n`speech recognition`\n`onnx`\n`stt`\n\n## Classifiers\n\n* Development Status\n  + 4 - Beta\n* Intended Audience\n* Operating System\n* Typing\n  + Typed\n\n## Metadata\n\n## Project links\n\nData verified by PyPI on Aug 16, 2025 \n\nData provided by the project maintainers, verified at the time the release was uploaded to PyPI.\n\n* Documentation\n* Issues\n* Release notes\n* Source\n\n## Key dates\n\nPyPI data\n\nData sourced directly from PyPI's database.\n\n* **Released:** \n  Aug 16, 2025\n\nNewer release available (0.12.0)\n\n## 1 maintainer\n\nPyPI data\n\nData sourced directly from PyPI's database.\n\nistupakov\n\n## Credits\n\n**Author:** \nIlya Stupakov\n\n## GitHub Statistics\n\nData verified by PyPI on Aug 16, 2025\n\nThe GitHub source repository was provided by the project maintainers and verified by PyPI at the time of upload. Stars, forks, and open issues/PRs are derived from that repository and have not been independently verified.\n\n## Requires\n\n**Python** >=3.10\n\n## Tags\n\n`asr`\n`speech recognition`\n`onnx`\n`stt`\n\n## Classifiers\n\n* Development Status\n  + 4 - Beta\n* Intended Audience\n* Operating System\n* Typing\n  + Typed\n\n## Release files for onnx-asr 0.7.0\n\nFor a detailed explanation of source distributions (sdists) and built distributions (wheels), please see the package formats documentation.\n\n### Source distribution (sdist)\n\nSource distribution for onnx-asr 0.7.0\n\n| File | Size | Uploaded | Provenance | Actions |\n| --- | --- | --- | --- | --- |\n| onnx\\_asr-0.7.0.tar.gz | 121.6 kB | Aug 16, 2025 | Without provenance | Details for onnx\\_asr-0.7.0.tar.gz |\n\n---\n\n### Built distribution (wheel)\n\nTable of built distributions (wheels) for onnx-asr 0.7.0\n\n| File | Interpreter | ABI | Platform | Actions Reset |\n| --- | --- | --- | --- | --- |\n| onnx\\_asr-0.7.0-py3-none-any.whl  119.1 kB   Aug 16, 2025  Without provenance | Python 3 | none | any | Details for onnx\\_asr-0.7.0-py3-none-any.whl |\n\n---\n\n**Total release size:** 240.7 kB\n\n## Release files / onnx\\_asr-0.7.0.tar.gz\n\n|  |  |\n| --- | --- |\n| Download URL | onnx\\_asr-0.7.0.tar.gz |\n| Size | 121.6 kB |\n| Tags | Source |\n| SHA-256 checksum   How to use checksums | `89646c1f88a4d8c09d6319af13dc6f2c3f85906d1083b027a90b23b4d3953142` |\n| BLAKE2b-256 checksum   How to use checksums | `3d275374180a246bab5fdc4de4ebeea12d8a29b89e1d3374a1945d37c155f1ac` |\n| Upload date | Aug 16, 2025 |\n| Uploaded using Trusted Publishing?   What is trusted publishing? | Yes |\n| Uploaded via | `pdm/2.25.6 CPython/3.12.11 Linux/6.11.0-1018-azure` |\n\n## Release files / onnx\\_asr-0.7.0-py3-none-any.whl\n\n|  |  |\n| --- | --- |\n| Download URL | onnx\\_asr-0.7.0-py3-none-any.whl |\n| Size | 119.1 kB |\n| Tags | Python 3 |\n| SHA-256 checksum   How to use checksums | `a9cbbdc3529d373b54880c5e960c10e22ccc7d8acce724e596803b63b34a475d` |\n| BLAKE2b-256 checksum   How to use checksums | `099a15531c21b54a2e05066443830917e7f77e5237e4ac8772b50d2d1115c25b` |\n| Upload date | Aug 16, 2025 |\n| Uploaded using Trusted Publishing?   What is trusted publishing? | Yes |\n| Uploaded via | `pdm/2.25.6 CPython/3.12.11 Linux/6.11.0-1018-azure` |\n\n## Security for onnx-asr 0.7.0\n\nReport project as malware\n\n### Provenance\n\n**Provenance** describes where a file came from. On PyPI, provenance is shared via **attestations**, which provide a verifiable record of the build or publishing details. View details, limitations and caveats.\n\n#### No provenance found\n\nNone of the files in this release were uploaded with provenance metadata.\n\n### A note on package security\n\nPyPI is a repository for distributing packages, not a service for auditing them. While third-party security researchers and our staff do their best to detect and remove malicious packages, PyPI cannot guarantee the quality, security or suitability of any given package.\n\nTo learn more about protecting yourself from malicious actors, visit our package security documentation.\n\n## Release history Release notifications | RSS feed\n\n### 0.12.0\n\nJul 15, 2026\n2 release files\n\nNo provenance\n\n### 0.11.0\n\nMar 23, 2026\n2 release files\n\nNo provenance\n\n### 0.10.2\n\nJan 18, 2026\n2 release files\n\nNo provenance\n\n### 0.10.1\n\nDec 30, 2025\n2 release files\n\nNo provenance\n\n### 0.10.0\n\nDec 26, 2025\n2 release files\n\nNo provenance\n\n### 0.9.1\n\nDec 8, 2025\n2 release files\n\nNo provenance\n\n### 0.9.0\n\nDec 4, 2025\n2 release files\n\nNo provenance\n\n### 0.8.0\n\nNov 27, 2025\n2 release files\n\nNo provenance\n\nThis release\n\n### 0.7.0 This release\n\nAug 16, 2025\n2 release files\n\nNo provenance\n\n### 0.6.1\n\nMay 24, 2025\n2 release files\n\nNo provenance\n\n### 0.6.0\n\nMay 10, 2025\n2 release files\n\nNo provenance\n\n### 0.5.0\n\nMay 6, 2025\n2 release files\n\nNo provenance\n\n### 0.4.2\n\nMay 1, 2025\n2 release files\n\nNo provenance\n\n### 0.4.1\n\nApr 30, 2025\n2 release files\n\nNo provenance\n\n### 0.4.0\n\nApr 30, 2025\n2 release files\n\nNo provenance\n\n### 0.3.3\n\nApr 29, 2025\n2 release files\n\nNo provenance\n\n### 0.3.2\n\nApr 27, 2025\n2 release files\n\nNo provenance\n\n### 0.3.1\n\nApr 24, 2025\n2 release files\n\nNo provenance\n\n### 0.3.0\n\nApr 24, 2025\n2 release files\n\nNo provenance\n\n### 0.2.0\n\nApr 22, 2025\n2 release files\n\nNo provenance\n\n### 0.1.0\n\nApr 21, 2025\n2 release files\n\nNo provenance",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://github.com/k2-fsa/sherpa-onnx/blob/32fa69e52bffe6c8b1e8c2285dc8150a614eb1fd/scripts/nemo/nemotron-3.5-asr-streaming-0.6b/README.md",
+        "canonical_url": "https://github.com/k2-fsa/sherpa-onnx/blob/32fa69e52bffe6c8b1e8c2285dc8150a614eb1fd/scripts/nemo/nemotron-3.5-asr-streaming-0.6b/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/k2-fsa/sherpa-onnx/blob/32fa69e52bffe6c8b1e8c2285dc8150a614eb1fd/scripts/nemo/nemotron-3.5-asr-streaming-0.6b/README.md#group-0",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/k2-fsa/sherpa-onnx/blob/32fa69e52bffe6c8b1e8c2285dc8150a614eb1fd/scripts/nemo/nemotron-3.5-asr-streaming-0.6b/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 1,
+        "url": "https://github.com/k2-fsa/sherpa-onnx/blob/116a44e72c5bb631dcdbdb9c176f0304f5fc6fb0/scripts/nemo/nemotron-3.5-asr-streaming-0.6b/README.md",
+        "canonical_url": "https://github.com/k2-fsa/sherpa-onnx/blob/116a44e72c5bb631dcdbdb9c176f0304f5fc6fb0/scripts/nemo/nemotron-3.5-asr-streaming-0.6b/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/k2-fsa/sherpa-onnx/blob/116a44e72c5bb631dcdbdb9c176f0304f5fc6fb0/scripts/nemo/nemotron-3.5-asr-streaming-0.6b/README.md#group-1",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/k2-fsa/sherpa-onnx/blob/116a44e72c5bb631dcdbdb9c176f0304f5fc6fb0/scripts/nemo/nemotron-3.5-asr-streaming-0.6b/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 2,
+        "url": "https://arxiv.org/html/2604.14493v1",
+        "canonical_url": "https://arxiv.org/html/2604.14493v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2604.14493#group-2",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2604.14493v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 3,
+        "url": "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+        "canonical_url": "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html#group-3",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 7,
+        "domain": "k2-fsa.github.io",
+        "primary_source_hints": []
+      },
+      {
+        "index": 4,
+        "url": "https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/intro.html",
+        "canonical_url": "https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/intro.html",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/intro.html#group-4",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/intro.html",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "docs.nvidia.com",
+        "primary_source_hints": [
+          "documentation"
+        ]
+      },
+      {
+        "index": 5,
+        "url": "https://open-llm-vtuber.github.io/en/docs/user-guide/backend/asr/",
+        "canonical_url": "https://open-llm-vtuber.github.io/en/docs/user-guide/backend/asr",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://open-llm-vtuber.github.io/en/docs/user-guide/backend/asr#group-5",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://open-llm-vtuber.github.io/en/docs/user-guide/backend/asr/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "open-llm-vtuber.github.io",
+        "primary_source_hints": [
+          "documentation"
+        ]
+      },
+      {
+        "index": 6,
+        "url": "https://pypi.org/project/onnx-asr/0.7.0/",
+        "canonical_url": "https://pypi.org/project/onnx-asr/0.7.0",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://pypi.org/project/onnx-asr/0.7.0#group-6",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://pypi.org/project/onnx-asr/0.7.0/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 7,
+        "domain": "pypi.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 7,
+        "url": "https://github.com/k2-fsa/sherpa-onnx",
+        "canonical_url": "https://github.com/k2-fsa/sherpa-onnx",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/k2-fsa/sherpa-onnx#group-7",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/k2-fsa/sherpa-onnx",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 8,
+        "url": "https://huggingface.co/hudaiapa88/sherpa-stt-onnx/blob/main/README.md?code=true",
+        "canonical_url": "https://huggingface.co/hudaiapa88/sherpa-stt-onnx/blob/main/README.md?code=true",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/hudaiapa88/sherpa-stt-onnx/blob/main/README.md?code=true#group-8",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/hudaiapa88/sherpa-stt-onnx/blob/main/README.md?code=true",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 9,
+        "url": "https://github.com/k2-fsa/sherpa-onnx/issues/3572",
+        "canonical_url": "https://github.com/k2-fsa/sherpa-onnx/issues/3572",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/k2-fsa/sherpa-onnx/issues/3572#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/k2-fsa/sherpa-onnx/issues/3572",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      }
+    ],
+    "selected": [
+      "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+      "https://pypi.org/project/onnx-asr/0.7.0/"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 35,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://pypi.org/project/onnx-asr/0.7.0/",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+        "https://pypi.org/project/onnx-asr/0.7.0/"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+        "https://pypi.org/project/onnx-asr/0.7.0/"
+      ],
+      "outcome": "available",
+      "error_codes": []
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [],
+  "error_codes": [],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 from .source_selection import canonical_url
 
 RESOURCE_ERRORS = frozenset({'bot_blocked', 'robots_denied', 'access_denied',
-                             'not_found', 'http_403', 'http_404', 'http_410', 'gone', 'resource_unavailable'})
+                             'not_found', 'page_not_found', 'http_403', 'http_404', 'http_410', 'gone', 'resource_unavailable'})
 
 
 def inspect_document(doc):
@@ -69,7 +69,8 @@ def validate_collection(card):
     if type(cap) is not int or not 1 <= cap <= 3:
         raise ValueError('invalid page cap')
     queries = plan['queries']
-    if not isinstance(queries, list) or not 1 <= len(queries) <= 6:
+    from .task_profiles import caps
+    if not isinstance(queries, list) or not 1 <= len(queries) <= caps(policy or {})['max_queries']:
         raise ValueError('invalid authorized queries')
     base = intake.root(card['spec']['id'])
     root = paths.PROJECT_ROOT.resolve()

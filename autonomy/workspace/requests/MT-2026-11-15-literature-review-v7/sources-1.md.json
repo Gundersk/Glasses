@@ -1,0 +1,271 @@
+{
+  "query": "CHiME-8 MMCSG speaker attributed ASR online offline diarization cpWER WDER DER audio visual active speaker detection benchmark papers",
+  "accessed": "2026-11-15T16:57:21Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://mispchallenge.github.io/mispchallenge2022/papers/task1/Track1_WHU-ALIBABA.pdf",
+      "content": "THEWHU-ALIBABAAUDIO-VISUALSPEAKERDIARIZATIONSYSTEMFORTHEMISP\n2022CHALLENGE\nMingCheng1,3,HaoxuWang1,3,ZitengWang2,QiangFu2,MingLi1,3†\n1SchoolofComputerScience,WuhanUniversity,Wuhan,China2AlibabaGroup,China3DataScienceResearchCenter,DukeKunshanUniversity,Kunshan,China\nABSTRACT\nThispaperdescribesthesystemdevelopedbytheWHU-Alibaba\nteamfortheMulti-modalInformationBasedSpeechProcessing\n(MISP)2022Challenge.WeextendtheSequence-to-Sequence\nTarget-SpeakerVoiceActivityDetectionframeworktodetectmul-\ntiplespeakers’voiceactivitiesfromaudio-visualsignalssimulta-\nneously.Theﬁnalsystemachievesadiarizationerrorrate(DER)\nof8.82%ontheevaluationsetofthecompetitiondatabase,which\nranks1stinthespeakerdiarizationtrackoftheMISP2022,ICASSP\nSignalProcessingGrandChallenge.\nIndexTerms—MISPChallenge,Audio-visualSpeakerDi-\narization\n1.INTRODUCTION\nSpeakerdiarizationistheprocessofdetectingspeakers’voiceactiv-\nitiesinconversationaldata.Manyclassicalmethodsareproposed,\nincludingclustering-based,end-to-endneuraldiarization,target-\nspeakervoiceactivitydetectionmethodsandfollowingmodiﬁca-\ntions[1].Also,audio-visualmethodsareexploredtotakeadvantage\nofdifferentmodalities(e.g.,AVSD[2]).\nThispaperextendstheSeq2Seq-TSVAD[3]frameworktoan\naudio-visualsystem,whichcanhandleaudioandvisuallip-motion\ninformationtodetectmultiplespeakers’voiceactivities.Ourpro-\nposedsystemobtainsaDERof8.82%onthecompetitionevaluation\nsettowinﬁrstplaceinthespeakerdiarizationtrackoftheMISP\n2022,ICASSPSignalProcessingGrandChallenge.\n2.SYSTEMDESCRIPTION\nFig.1depictsthedesignedAudio-VisualSeq2Seq-TSVADframe-\nwork.Theaudiofront-endmodel,Conformer,andSpeaker-wise\nDecoder(SW-Decoder)arethesameastheoriginalwork[3].The\ndifferencesaredescribedasfollows.\nWeintroducetheResNet18-3Dasthevisualfront-endmodelto\nprocesseachspeaker’slipvideo.Basedonitsstandardimplemen-\ntationinPytorch,therearethreemodiﬁcations:theconvolutional\nkernelsize,strideandoutputchannelsoftheﬁrststemlayerareset\nto7,2,and32withoutmaxpooling;Outputchannelsoftheresidual\nblocksaresetto{32,64,128,256};Alltemporaldownsamplingop-\nerations(pooling/stride)inresidualblocksareremoved.Byadding\nthelastspatialglobalaveragepoolinglayer,thisfront-endextractor\nﬁnallytransformsasequenceoflipimagesintoasequenceoffeature\nembeddings.\n†CorrespondingAuthor,E-mail:ming.li369@dukekunshan.edu.cn\nConformer\nEnc. Embeddings \nSW-Decoder\nVisual\nFront-end\n1 N\nPos. \n1\nAudio\nFront-end\nk-th Target-Speaker   \nVoice Activities\n2 N\nVisual\nFront-end\nMulti-Speakers' Lips in One Recoding  \n(1 to N)\nAcoustic Features\nmodal-type\nembeddings\nk-th target-lip\nembeddingsk\nsinusoidal positional\nembeddings\ndecoder embeddings\n）\nFig.1.TheFrameworkofAudio-VisualSequence-to-Sequence\nTarget-SpeakerVoiceActivityDetection.Forclarity,modality-\ndependentlinearlayersareomittedfromtheplot.\nTheinputsofTSVAD-basedmethodsusuallyconsistofacous-\nticfeaturesandspeakerenrollments(e.g.,x-vectors).Theorder\nofspeakerenrollmentsdeterminesthecorrespondingtarget-speaker\nvoiceactivities.Asthereisnooff-screenspeakerinthecompetition\ndatabase,wedirectlyutilizelipvideosasvisualfeaturesaswellas\nenrollments.Asetoflearnableembeddingsrepresentstherelative\nidentitiesofinputlipsandrelatedvoiceactivities,namelytarget-lip\nembeddings.Meanwhile,learnablemodality-typeembeddingsare\ninitializedtodifferentiateencodedacousticandvisualfeatures.\nTarget-lipembeddings,modality-typeembeddingsandsinu-\nsoidalpositionalembeddingsareaddedtoconstructthenewposi-\ntionalembeddings.Afterfront-endmodels,twomodality-dependent\nlinearlayersmaptheaudio-visualfeaturestotheexactdimension\nofpositionalembeddings.Then,theConformermoduletakesthe\nsumofalignedfeaturesequencesandpositionalembeddingsasthe\ninputs.Onthedecoderside,target-speakerembeddingsintheorigi-\nnalSeq2Seq-TSVADmodelarereplacedwiththenewlyintroduced\ntarget-lipembeddings.Decoderembeddingsaresettozeros.\nLetNandDdenotethespeakernumberandfeaturedimen-\nsion.Elip=[e1...eN]T∈RN×DandEmod∈R1×Ddenotethe\nlearnabletarget-lipandmodality-typeembeddings.Givenatraining\nsample,theoutputsfromaudioandvisualextractorscanbedenoted\nasFA∈RT2×Dand󰀋FVn∈RT1×D|1≤n≤N󰀌,respectively.\nForeachFVn,thecorrespondinglip-embeddingen∈R1×Disre-\npeatedtothelengthofT1,thenaddedwithsinusoidalpositionalem-\nbeddingstobecomepartoftheﬁnalpositionalembeddingswiththe\nlengthofT1×N+T2.Therestdimensioncomputationsarethe\nsameastheoriginalSeq2Seq-TSVAD.\n\n3.EXPERIMENTS\n3.1.Data\nThetrainingdataisfromtheMISP2022Challenge,includingmulti-\nchannelaudioandvideodatainnear,middle,andfarﬁelds.We\nutilizetheNARA-WPE1andSETK2toolkitsfordereverberation\nandbeamformingtoextendavailableaudiochannels.\n1)BasicAugmentation:MusanandRIRscorporaareappliedas\ntheaudioaugmentation.Furthermore,inputvideosundergoeach\nitemofthefollowingprocedureswithaprobabilityof0.5:rotation\nwithananglerange[5,20];horizontalﬂipping;croppingwiththe\nscalerange[0.8,1];transformationofcontrast,brightness,andsatu-\nrationintherange[−25,25].\n2)ExtraAugmentation:Whenlipvideosinarecordingarenot\nenoughtoﬁtthepre-setspeakernumber,eachemptyinputhasa\nprobabilityof0.5tobepaddedbynon-spokenlipvideosrandomly\nextractedfromthetrainingdata.Thiswayforcesthemodeltodis-\ntinguishvalidandinvalidinputs,namelyNegativeSampling.Inad-\ndition,weadopttheMixUp[4]method.Letxandydenotethelip\nvideoandvoiceactivitiesthatshouldbepredicted,respectively.In\neachmixup,werandomlyselectthei-thandj-thspeakerswithina\nrecordingtoconstructthenewtrainingsampleasfollows:\nˆx=λxi+(1−λ)xj, ˆy=λyi+(1−λ)yj, (1)\nwhereλ∈[0,1]issampledfromtheBeta(α,α)distribution.In\npractice,wesetα=0.2andperformthemixupbetweenallwithin-\nrecordingspeakersduringmodeltraining.\n3.2.Training\nThemodelissettothemaximumspeakercapacityof6andtempo-\nralresolutionof10ms.Theacousticinputstake80-dimlogMel-\nlterbankenergieswithaframelengthof25msandframeshiftof\n10ms.Theextractionoflipregionsisthesameasourprevious\nwork[5],andgrayscalevideoswitharesolutionof88×88andFPS\nof25areadoptedasvisualinputs.Alltrainingsamplesaresplitinto\n8-secaudioandvideochunkswithastrideof4seconds.Then,they\narenormalizedwithameanof0andastandarddeviationof1.\nTheBCElossandAdamoptimizerareemployedtotrainthe\nneuralnetwork.First,weextractspeakers’speakingandnon-\nspeakingaudiovisualcorpusfromallavailabletrainingdatatoper-\nformonlinedatasimulation.Theaudiofront-endmoduleisfrozen\nandinitializedbyitspre-trainedspeakerembeddingmodel.With\nalearningrateof1e-4andawarmupof2000iterations,thewhole\nmodelistrainedbyfullysimulateddatafor50epochsuntilback-\nendconvergence.Second,allmodelparametersareunfrozento\ntrainaround50epochsontherealfar-ﬁelddatawithoutsimulation.\nFinally,themodelisﬁne-tunedaround10epochsbydecreasingthe\nlearningrateto1e-5.\n3.3.Inference\nWeutilizefar-ﬁelddereverberationaudioandrelatedvideosasthe\ntestdata.Alltestsamplesaresplitinto8-secchunkswitha1-sec\nstride.Predictedresultsarestitchedchunkbychunk.Asascore-\nlevelfusion,multiplepredictionsfromdifferentaudiochannelsand\noverlappedchunksareaveragedatidenticaltimestamps.\nLastly,weadopttheOracleVADprovidedbythecompetition\ntorevisethediarizationresultsaspost-processing.Thetimestamps\n1https://github.com/fgnt/nara_wpe\n2https://github.com/funcwj/setk\nTable1.DERs(%)ofdifferentsystemsontheMISP2022Database.\nThesymbol+denotesthecumulativeadditionofthecurrentmethod\nbasedontheprecedingones.\nSystem DevSetEvalSet\nOfﬁcialBaseline[2] 13.09 13.88\nOurswithBasicAugmentation 9.07 11.01\n+NegativeSampling 8.41 9.81\n+MixUp 7.84 8.82\nmarkedtheVADasactivespeechwilldirectlyassignapositivelabel\ntothespeakerwiththehighestpredictedscore.Predictionsatthe\ntimestampsmarkedasnon-speechwillbezeroed.\n3.4.Evaluation\nTable1illustratesthecomparisonsbetweenourproposedsystemand\ntheofﬁcialbaseline[2].AblationexperimentsshowthattheNega-\ntiveSamplingandMixUpmethodscaneffectivelyimprovethepri-\nmarysystem.Theﬁnalsystemoutperformstheoriginalbaseline\nsigniﬁcantlyandobtainsDERsof7.84%and8.82%onthedevelop-\nmentandevaluationsetsoftheMISP2022database,respectively.\n4.CONCLUSIONS\nThispaperpresentsanAudio-VisualSeq2Seq-TSVADframework\nforspeakerdiarization.Bytheabilityofcross-speakerandcross-\nmodalvoiceactivitydetection,ourproposedmethodachievesthe\nDERof8.82%onthecompetitionevaluationset,whichranksﬁrst\nplaceinthespeakerdiarizationtrackoftheMISP2022Challenge.\n5.ACKNOWLEDGMENTS\nThisresearchisfundedinpartbytheNationalNaturalScienceFoun-\ndationofChina(62171207),ScienceandTechnologyProgramof\nGuangzhouCity(202007030011),ScienceandTechnologyProgram\nofSuzhouCity(SYC2022051),andAlibabaAirFund.Manythanks\nforthecomputationalresourceprovidedbytheAdvancedComput-\ningEastChinaSub-Center.\n6.REFERENCES\n[1]TaeJinPark,NaoyukiKanda,DimitriosDimitriadis,KyuJ.\nHan,ShinjiWatanabe,andShrikanthNarayanan,“Areviewof\nspeakerdiarization:Recentadvanceswithdeeplearning,”Com-\nputerSpeech&Language,vol.72,pp.101317,2022.\n[2]Mao-KuiHe,JunDu,andChin-HuiLee,“End-to-EndAudio-\nVisualNeuralSpeakerDiarization,”inProc.Interspeech,2022,\npp.1461–1465.\n[3]MingCheng,WeiqingWang,YucongZhang,XiaoyiQin,and\nMingLi,“Target-speakervoiceactivitydetectionviasequence-\nto-sequenceprediction,” arXivpreprintarXiv:2210.16127,\n2022.\n[4]HongyiZhang,MoustaphaCisse,YannN.Dauphin,andDavid\nLopez-Paz,“mixup:Beyondempiricalriskminimization,”in\nProc.ICLR,2018.\n[5]MingCheng,HaoxuWang,YechenWang,andMingLi,“The\ndkuaudio-visualwakewordspottingsystemforthe2021misp\nchallenge,”inProc.ICASSP,2022,pp.9256–9260.",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9",
+        "canonical_url": "https://semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9#group-0",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "semanticscholar.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 1,
+        "url": "https://arxiv.org/html/2410.05986v1",
+        "canonical_url": "https://arxiv.org/html/2410.05986v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2410.05986#group-1",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2410.05986v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 2,
+        "url": "https://www.chimechallenge.org/challenges/chime8/task2/baseline",
+        "canonical_url": "https://chimechallenge.org/challenges/chime8/task2/baseline",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://chimechallenge.org/challenges/chime8/task2/baseline#group-2",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.chimechallenge.org/challenges/chime8/task2/baseline",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "chimechallenge.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 3,
+        "url": "https://www.researchgate.net/publication/385154413_The_CHiME-8_MMCSG_Challenge_Multi-modal_conversations_in_smart_glasses",
+        "canonical_url": "https://researchgate.net/publication/385154413_The_CHiME-8_MMCSG_Challenge_Multi-modal_conversations_in_smart_glasses",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://researchgate.net/publication/385154413_The_CHiME-8_MMCSG_Challenge_Multi-modal_conversations_in_smart_glasses#group-3",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.researchgate.net/publication/385154413_The_CHiME-8_MMCSG_Challenge_Multi-modal_conversations_in_smart_glasses",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "researchgate.net",
+        "primary_source_hints": []
+      },
+      {
+        "index": 4,
+        "url": "https://chimechallenge.org/workshops/chime2024/papers/19_poster.pdf",
+        "canonical_url": "https://chimechallenge.org/workshops/chime2024/papers/19_poster.pdf",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://chimechallenge.org/workshops/chime2024/papers/19_poster.pdf#group-4",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://chimechallenge.org/workshops/chime2024/papers/19_poster.pdf",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "chimechallenge.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 5,
+        "url": "https://arxiv.org/html/2410.13411",
+        "canonical_url": "https://arxiv.org/html/2410.13411",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2410.13411#group-5",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2410.13411",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 6,
+        "url": "https://mispchallenge.github.io/mispchallenge2022/papers/task1/Track1_WHU-ALIBABA.pdf",
+        "canonical_url": "https://mispchallenge.github.io/mispchallenge2022/papers/task1/Track1_WHU-ALIBABA.pdf",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://mispchallenge.github.io/mispchallenge2022/papers/task1/Track1_WHU-ALIBABA.pdf#group-6",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://mispchallenge.github.io/mispchallenge2022/papers/task1/Track1_WHU-ALIBABA.pdf",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 7,
+        "domain": "mispchallenge.github.io",
+        "primary_source_hints": []
+      },
+      {
+        "index": 7,
+        "url": "https://www.isca-archive.org/chime_2024/huang24c_chime.html",
+        "canonical_url": "https://isca-archive.org/chime_2024/huang24c_chime.html",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://isca-archive.org/chime_2024/huang24c_chime.html#group-7",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.isca-archive.org/chime_2024/huang24c_chime.html",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "isca-archive.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 8,
+        "url": "https://arxiv.org/pdf/2410.13411",
+        "canonical_url": "https://arxiv.org/pdf/2410.13411",
+        "status": "rejected",
+        "reason": "publication_duplicate",
+        "publication_key": "arxiv:2410.13411#group-5",
+        "dedup_basis": "explicit",
+        "mirror_of": "https://arxiv.org/html/2410.13411",
+        "selected_group": "https://arxiv.org/html/2410.13411",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 0,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 9,
+        "url": "https://chimechallenge.org/challenges/chime8/task3/index",
+        "canonical_url": "https://chimechallenge.org/challenges/chime8/task3/index",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://chimechallenge.org/challenges/chime8/task3/index#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://chimechallenge.org/challenges/chime8/task3/index",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "chimechallenge.org",
+        "primary_source_hints": []
+      }
+    ],
+    "selected": [
+      "https://mispchallenge.github.io/mispchallenge2022/papers/task1/Track1_WHU-ALIBABA.pdf",
+      "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 27,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://mispchallenge.github.io/mispchallenge2022/papers/task1/Track1_WHU-ALIBABA.pdf",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://mispchallenge.github.io/mispchallenge2022/papers/task1/Track1_WHU-ALIBABA.pdf",
+        "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://mispchallenge.github.io/mispchallenge2022/papers/task1/Track1_WHU-ALIBABA.pdf",
+        "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9"
+      ],
+      "outcome": "incomplete",
+      "error_codes": [
+        "bot_blocked"
+      ]
+    },
+    {
+      "provider": "valyu",
+      "operation": "read",
+      "requested_url": "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9",
+      "outcome": "started"
+    },
+    {
+      "provider": "valyu",
+      "operation": "read",
+      "requested_url": "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9",
+      "outcome": "not_called",
+      "error_code": "missing_key",
+      "reserved_usd": 0
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [
+    "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9"
+  ],
+  "error_codes": [
+    "resource_unavailable"
+  ],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}

@@ -1,0 +1,251 @@
+{
+  "task_id": "collect-sources",
+  "pass": true,
+  "checks": [
+    {
+      "check": {
+        "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md"
+      },
+      "ok": true,
+      "detail": "exists=True"
+    },
+    {
+      "check": {
+        "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.json"
+      },
+      "ok": true,
+      "detail": "exists=True"
+    },
+    {
+      "check": {
+        "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md"
+      },
+      "ok": true,
+      "detail": "exists=True"
+    },
+    {
+      "check": {
+        "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md.json"
+      },
+      "ok": true,
+      "detail": "exists=True"
+    },
+    {
+      "check": {
+        "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md"
+      },
+      "ok": true,
+      "detail": "exists=True"
+    },
+    {
+      "check": {
+        "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md.json"
+      },
+      "ok": true,
+      "detail": "exists=True"
+    },
+    {
+      "check": {
+        "research_collection": "MT-2026-11-15-literature-review-v7"
+      },
+      "ok": true,
+      "detail": {
+        "pass": true,
+        "read_pages": 4,
+        "unavailable_queries": 0,
+        "unavailable_urls": [
+          "https://ieeexplore.ieee.org/document/9672391",
+          "https://www.semanticscholar.org/paper/The-CHiME-8-MMCSG-Challenge%3A-Multi-modal-in-smart-%C5%BDmol%C3%ADkov%C3%A1-Merello/ab00cf924a3ad2c5aea4924830530568aefff4a9"
+        ],
+        "limitation": "collection not full scientific coverage"
+      }
+    },
+    {
+      "check": {
+        "execution_receipt": true
+      },
+      "ok": true,
+      "detail": "команды и свежие артефакты связаны протоколом; методика требует отдельного ревью"
+    }
+  ],
+  "ts": "2026-11-15 21:57:37",
+  "receipt": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/receipt.json",
+  "task_sha256": "1f00de9acc52fcc79f143384b76b8bdfa7043047b4eee098fd79d0cfb08815c0",
+  "mock": false,
+  "artifacts": [
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md",
+      "status": "file",
+      "sha256": "4f3a15089d967f2a1229ce51346fc73bb1ef2dd59d2658158b2ead256c20dbfc",
+      "size": 5697,
+      "mtime_ns": 1794761827825965100
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.json",
+      "status": "file",
+      "sha256": "56d77474ab70801e66adc6d6d1f9c70c2c15f886d6822aa1613c435b1f40e646",
+      "size": 18311,
+      "mtime_ns": 1794761827827642400
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md",
+      "status": "file",
+      "sha256": "83b3664aa68618b20986a2ac5235848c375ae60a47e8b9e17a680a55e6cf7dfc",
+      "size": 5308,
+      "mtime_ns": 1794761841820771200
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md.json",
+      "status": "file",
+      "sha256": "fdd01ecb810f252aedf40acb50616920640b7240796261d3888923f13eeecf62",
+      "size": 21107,
+      "mtime_ns": 1794761841827840900
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md",
+      "status": "file",
+      "sha256": "337b0850c9c855770f37528aa8a75d6fa0c0d4c30f54be19a77ff7b3c049ece7",
+      "size": 6665,
+      "mtime_ns": 1794761856929012100
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md.json",
+      "status": "file",
+      "sha256": "9dd809f1b6502dc1c1ac40db84dedf7b1285afa4cd99bef3aafa2ddaccad564a",
+      "size": 28364,
+      "mtime_ns": 1794761856930052800
+    }
+  ],
+  "input_artifacts": [
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/request.json",
+      "status": "file",
+      "sha256": "da1ca2735aa084bb2285811f9ebf57917fda81a79cdc9970d486955d0d45a865",
+      "size": 13588,
+      "mtime_ns": 1794761700533298600
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/context.md",
+      "status": "file",
+      "sha256": "c53438503c259f7c4e7572794ba2a6a07437e5fbd1c6b0369e9d875f2e0a2d94",
+      "size": 14094,
+      "mtime_ns": 1794761700533298600
+    },
+    {
+      "path": "docs/agent-context.md",
+      "status": "file",
+      "sha256": "28c829ef4d6e85d7b463aaf29f995d6ff7542a207c2666b791aba92905c0f0e8",
+      "size": 20293,
+      "mtime_ns": 1794760189974706600
+    },
+    {
+      "path": "docs/scope.md",
+      "status": "file",
+      "sha256": "59cbac7b085d460bdddc380e99d4b590b11266ef62269aeebba6ddb2eaaa946b",
+      "size": 19825,
+      "mtime_ns": 1794498249201621100
+    },
+    {
+      "path": "docs/benchmarks.md",
+      "status": "file",
+      "sha256": "3151ce1fdc6a26e542387fae27a197308d5742c257f938ede7b1fb7da18d23c5",
+      "size": 12991,
+      "mtime_ns": 1794758648979801700
+    },
+    {
+      "path": "docs/roadmap-changes.md",
+      "status": "file",
+      "sha256": "7680005c559882050a8b188e8958842efcb698602592528af5cdcb62141e3190",
+      "size": 11459,
+      "mtime_ns": 1793956454705395900
+    },
+    {
+      "path": "docs/environment.md",
+      "status": "file",
+      "sha256": "feb6c4e0091177c1c931b2da13c295f585085238460953dcdf6d92a47f6a58c7",
+      "size": 10370,
+      "mtime_ns": 1794568589096297600
+    },
+    {
+      "path": "STATUS.md",
+      "status": "file",
+      "sha256": "227b8157f782fb57399613367cb64b7a11495b92f4789948bf0748e35ad46e1f",
+      "size": 86992,
+      "mtime_ns": 1794760189967245400
+    },
+    {
+      "path": "docs/local-goals.md",
+      "status": "file",
+      "sha256": "32407d67450d0e7c7fac3e5bed85adc7eb391a7f89f43000812ae4801f7c4190",
+      "size": 48320,
+      "mtime_ns": 1794760371417527500
+    },
+    {
+      "path": "docs/literature-review-2026-11.md",
+      "status": "file",
+      "sha256": "c18c61aebf21eb7bdf204f6e253591b0649e4ee1c0824b53aedae4cf92b84022",
+      "size": 29544,
+      "mtime_ns": 1794568380777391100
+    },
+    {
+      "path": "docs/sources.md",
+      "status": "file",
+      "sha256": "a1e0e942c543f191e11ac213ad652016d14765cd7a9470c1a33e557e447c758b",
+      "size": 37147,
+      "mtime_ns": 1794759138779553000
+    },
+    {
+      "path": "experiments/engine_choice.md",
+      "status": "file",
+      "sha256": "f29186fdfaf92e970838b76c0d4630b295298a6af19ed927d39aa941c3e6d755",
+      "size": 5256,
+      "mtime_ns": 1794342607536728400
+    },
+    {
+      "path": "reports/analytics-note-2026-11.md",
+      "status": "file",
+      "sha256": "28ff44a27ff975ef923c58d95dce37b0f3b233c84e93e3605512dee7b92641b5",
+      "size": 16101,
+      "mtime_ns": 1794227546667681100
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/research-plan-01.json",
+      "status": "file",
+      "sha256": "51a62f438e365b1908872bb1832ea38331c66cde8a4daad83c6ce69a947d389d",
+      "size": 1104,
+      "mtime_ns": 1794761767356564200
+    }
+  ],
+  "diff": {
+    "added": [
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/command-000.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/command-000.stderr.txt",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/command-000.stdout.txt",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/command-001.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/command-001.stderr.txt",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/command-001.stdout.txt",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/command-002.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/command-002.stderr.txt",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/command-002.stdout.txt",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/receipt.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/start.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/snapshot_before.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.retrieval.jsonl",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md.retrieval.jsonl",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md.retrieval.jsonl"
+    ],
+    "modified": [
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/NIGHT_LOG.md",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/STATE.json",
+      "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/events.jsonl"
+    ],
+    "deleted": []
+  },
+  "changed_anything": true
+}

@@ -1,0 +1,267 @@
+{
+  "query": "on-device cloud edge hybrid speech recognition diarization real-time captions research latency privacy",
+  "accessed": "2026-11-15T19:30:10Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://picovoice.ai/products/voice/streaming-speech-to-text/",
+      "content": "Products\n\nTechnologies\n\nCookbook\n\nDocs\n\nLog inStart Building\n\nCheetah Streaming Speech-to-Text\n\n# Low-latency, highly accurate real-time transcription SDK\n\nBuild on-device voice AI agents, dictation apps, and conversational interfaces that run even on embedded. Customize with domain vocabulary for higher accuracy.\n\nStart Building\n\n14%\n\nfewer word errors than Google Streaming STT in English (7.7% vs 9.0% WER)\n\n4.6x\n\nfewer errors than Google Streaming STT in Korean (5.7% vs 26.4% CER)\n\n65x\n\nsmaller model than Nemotron 3.5 (34 MB vs 2.2 GB) with comparable accuracy\n\nLoved by developers, trusted by enterprises\n\nWhat is Cheetah Streaming Speech-to-Text?\n\n## Real-time on-device speech recognition that's accurate, fast and private\n\nCheetah is an enterprise-ready on-device streaming speech-to-text engine built for guaranteed low latency, domain-specific accuracy, and cross-platform production deployment. It transcribes speech in real time as it is spoken, runs entirely offline across platforms, and is private by architecture.\n\nCloud-based real-time transcription introduces network latency that makes response time unpredictable, introduces data privacy exposure, and unbounded costs at scale. On-device processing eliminates inherent cloud limitations. However, most local engines struggle to match cloud accuracy without sacrificing latency or compute efficiency.\n\nCheetah is the only on-device real-time transcription engine that matches cloud WER and runs on any device, requiring 1/28th of the compute of its closest local alternative at similar accuracy. No tradeoff on accuracy, latency, or privacy, and no minimum hardware requirements.\n\nGet Started\n\n## On-device real-time transcription SDK for any platform\n\nCheetah Streaming Speech-to-Text returns partial transcripts as the speakers utter words, with automatic punctuation and endpointing. Use it across platforms with native SDKs for Python, Node.js, Android, iOS, Java, .NET, React, Flutter, React Native, C, and Web.\n\nOpen-Source Real-Time Transcription Benchmark\n\n## Accuracy that rivals Amazon, Azure, and Google Streaming STT across languages\n\nCloud transcription APIs have one advantage over on-device alternatives: accuracy. Cheetah Streaming Speech-to-Text closes that gap with a 34 MB model, while Nemotron needs a model 65x larger to do the same. Cheetah beats every benchmarked engine in Korean, Google Streaming STT in all eight languages, and Nemotron in five of six.\n\nEnglish Word Error Rate\n\nLower is better\n\nAmazon Streaming5.3%\n\nAzure Real-time5.9%\n\nCheetah Streaming7.7%\n\nNemotron 3.5 ASR Streaming7.8%\n\nGoogle Streaming9.0%\n\nMoonshine Streaming Medium10.6%\n\nVosk Streaming Large11.5%\n\nWhisper.cpp Streaming Base19.8%\n\n\\* Average of 4 public datasets. The lowest-scoring (highest accuracy) model is shown for Moonshine, Vosk, and Whisper.cpp. See the benchmark for the full comparison.\n\nEnglish Punctuation Error Rate\n\nLower is better\n\nCheetah Streaming12.5%\n\nAzure Real-time18.8%\n\nAmazon Streaming19.7%\n\nNemotron 3.5 ASR Streaming24.9%\n\nGoogle Streaming36.3%\n\nMoonshine Streaming Medium44.6%\n\nWhisper.cpp Streaming Base54.1%\n\n\\* Average of 3 public datasets. Vosk excluded due to no punctuation support. See the benchmark for details.\n\nWord Emission Latency\n\nLower is better\n\nAmazon Streaming290 ms\n\nNemotron 3.5 ASR Streaming450 ms\n\nAzure Real-time520 ms\n\nCheetah Streaming560 ms\n\nMoonshine Streaming Medium640 ms\n\nGoogle Streaming830 ms\n\nWhisper.cpp Streaming Base1,240 ms\n\nVosk Streaming Large2,000 ms\n\n\\* Measured using 100 randomly selected files from LibriSpeech test-clean.\n\nCore Hour Ratio\n\nLower is better\n\nCheetah Streaming0.087x\n\nVosk Streaming Large0.34x\n\nWhisper.cpp Streaming Base1.67x\n\nNemotron 3.5 ASR Streaming2.43x\n\nMoonshine Streaming Medium3.36x\n\n\\* Measured on AMD Ryzen 9 5900X.\n\nFrench Word Error Rate\n\nLower is better\n\nAmazon Streaming9.4%\n\nCheetah Streaming9.7%\n\nNemotron 3.5 ASR Streaming10.2%\n\nAzure Real-time11.2%\n\nGoogle Streaming14.9%\n\n\\* Average of 3 public datasets. See the benchmark for details.\n\nSpanish Word Error Rate\n\nLower is better\n\nAmazon Streaming6.2%\n\nNemotron 3.5 ASR Streaming7.0%\n\nAzure Real-time7.3%\n\nCheetah Streaming7.6%\n\nGoogle Streaming9.1%\n\n\\* Average of 3 public datasets. See the benchmark for details.\n\nItalian Word Error Rate\n\nLower is better\n\nAmazon Streaming12.1%\n\nCheetah Streaming12.9%\n\nAzure Real-time13.2%\n\nGoogle Streaming14.9%\n\nNemotron 3.5 ASR Streaming16.8%\n\n\\* Average of 3 public datasets. See the benchmark for details.\n\nGerman Word Error Rate\n\nLower is better\n\nAmazon Streaming8.1%\n\nAzure Real-time8.3%\n\nCheetah Streaming9.4%\n\nNemotron 3.5 ASR Streaming11.2%\n\nGoogle Streaming13.6%\n\n\\* Average of 3 public datasets. See the benchmark for details.\n\nJapanese Character Error Rate\n\nLower is better\n\nAzure Real-time10.1%\n\nCheetah Streaming10.2%\n\nGoogle Streaming12.7%\n\nAmazon Streaming14.6%\n\nVosk Streaming Large16.1%\n\n\\* Average of 3 public datasets. See the benchmark for details.\n\nKorean Character Error Rate\n\nLower is better\n\nCheetah Streaming5.7%\n\nAzure Real-time7.3%\n\nAmazon Streaming13.4%\n\nGoogle Streaming26.4%\n\nVosk Streaming Small30.8%\n\n\\* Average of 3 public datasets. See the benchmark for details.\n\n**Ready to integrate?** Check our docs to start building or talk to the sales team about enterprise deployment.\n\nCapabilities\n\n## Why enterprises choose Cheetah Streaming Speech-to-Text\n\nCheetah is an enterprise-ready on-device streaming speech-to-text engine built for guaranteed low latency, domain-specific accuracy, and cross-platform production deployment. It transcribes in real time, processes audio data entirely offline, supports custom vocabulary and keyword boosting, and is private by design.\n\n01Real-time transcription with guaranteed response timeCloud APIs introduce unpredictable latency: network transmission, server load, and geographic distance from the inference cluster. Cheetah's response time is not limited by connectivity, giving a guaranteed latency whether it's used in a hospital corridor, a factory floor, or a subway tunnel.\n\n02Custom vocabularyA generic STT model cannot know your upcoming product or customer-specific jargon. Cheetah lets product teams add domain-specific vocabulary directly on the Picovoice Console, such as medical terms, industry-specific phrases, and proper nouns, so the transcription model knows the domain before it hears a single word. No ML expertise, no labelled audio, no retraining pipeline required. Learn how to add custom vocabulary.\n\n03Keyword boostingBeyond adding vocabulary, product teams increase the probability weight of specific keywords that appear frequently in conversations. Sales call analytics platform hears \"renewal\", \"proposal\", and \"churn\" frequently and doesn't want to miss them. Boosting them reduces misrecognition for exactly the terms that matter most. Learn how to boost keywords.\n\n04Programmatic custom vocabulary APIThe Cheetah Streaming Speech-to-Text Custom Model API lets both developers and end users add custom vocabulary and boost keywords from any device via cloud API, without visiting Picovoice Console.\n\n05Dedicated Model TrainingPicovoice researchers optimize real-time transcription models further for any domain, hardware, acoustic environment, speaker accent, or noise condition through Non-Recurring Engineering (NRE) engagements.\n\n06SOTA accuracy in French, Spanish, Italian, German, Japanese, Korean and PortugueseMost ASR providers have invested disproportionately in English. Without any cloud dependency, Cheetah's dedicated language models outperform every benchmarked alternative in Korean, Google Streaming STT in all eight languages, Nemotron in five of six, and Azure Real-Time Speech-to-Text in French, Italian, and Korean.\n\n07Tunable endpointingEndpointing determines when an ASR considers a sentence complete to emit the final transcript. Cheetah Streaming Speech-to-Text gives product teams direct control over endpointing duration: shorter for fast-response applications, longer for users who speak slowly or pause mid-sentence.\n\n08Automatic Punctuation and TruecasingCheetah Streaming Speech-to-Text automatically applies commas, periods, question marks, and proper capitalisation based on prosody and sentence structure without requiring post-processing or a separate punctuation model. Cheetah returns transcripts that are immediately readable and ingestible by downstream NLP and LLM pipelines, and suitable for human-facing displays. Cheetah achieves 12.5% PER in English — the best result of any engine in the benchmark, ahead of Azure (18.8%), Amazon (19.7%) and Google (36.3%).\n\n09NormalizationInverse Text Normalization (ITN), or Normalization for short, is a speech-to-text process that converts verbalized forms into their corresponding symbolic written forms. While end-users speak naturally, Cheetah Streaming Speech-to-Text formats cardinal numbers, decimal numbers, and math characters as expected\n\ni'll have two coffees please\n\nI'll have 2 coffees please.\n\nwe need twelve point three five grams of coffee\n\nWe need 12.35 grams of coffee.\n\nlet me do the math twenty six thousand divided by sixty five thousand equals forty percent\n\nLet me do the math. 26000 / 65000 = 40%.\n\n10Private by DesignCheetah Streaming Speech-to-Text processes audio entirely on-device. No audio data is transmitted to any server, no cloud logs are created, and no third-party data retention occurs, making Cheetah Streaming Speech-to-Text GDPR, HIPAA, and CCPA compliant by architecture — not policy.\n\n11Cross-PlatformCheetah Streaming Speech-to-Text runs on every platform your product ships — Android, Chrome, Edge, Firefox, iOS, Linux, macOS, Raspberry Pi, Safari, and Windows — across AMD, Intel, NVIDIA, and Qualcomm hardware.\n\n12Enterprise ReadyCheetah Streaming Speech-to-Text is production-grade and enterprise-ready. Picovoice offers flexible licensing, dedicated engineering support, NDA-protected custom model training, and SLA-backed response times for teams shipping at scale.\n\n13Only feasible on-device streaming ASR for productionEvery on-device alternative trades something. Nemotron achieves competitive accuracy, but its model is 65x larger, which makes it impractical for OTA delivery. Moonshine Streaming Medium needs roughly 40x Cheetah's compute. Vosk Streaming keeps compute reasonable but emits words too slowly for responsive applications and ships a 2.7 GB model. Whisper.cpp Streaming is mediocre across the board on accuracy, speed, and model size. Cheetah is the only on-device streaming ASR that delivers cloud-competitive accuracy, a small model (34 MB), high compute efficiency (0.087x core-hour ratio), and low word emission latency (560 ms) at the same time.\n\nCOOKBOOK\n\n## Build with On-device Streaming STT\n\nExplore ready-to-use streaming speech-to-text recipes for on-device AI applications. Each recipe pairs Cheetah Streaming Speech-to-Text with other Picovoice SDKs for production deployments: live captioning and translation, voice memo and meeting transcription, AI call screening, and hands-free field reporting. All run on-device with low-latency streaming across embedded, mobile, web, and desktop.\n\nSelect a recipe\n\n### Live Captioning and Translation\n\nStream real-time captions from live audio and translate them on the fly. Add multilingual subtitles to meetings, broadcasts, and accessibility applications entirely on-device.\n\nProducts used\n\nCheetah Streaming Speech-to-TextZebra Translate\n\nPlatforms supported\n\nAndroidiOSLinuxmacOSWindowsChromeEdgeFirefoxSafariRaspberry Pi\n\nView Live Captioning and Translation →\n\n## On-devicereal-time speech-to-text\n\nLow-latency streaming transcription that's accurate, fast, and private\n\nStart Building\n\nFAQ\n\n## Common questions about real-time transcription\n\n+\n\nWhat is a real-time transcription engine?\n\nReal-time transcription engine or streaming speech-to-text engine transcribes audio in real time as speech is spoken, emitting partial and final transcripts word by word rather than waiting for a complete utterance or audio file. Unlike batch transcription — which processes complete recordings after the fact — streaming ASR operates on continuous audio streams, making it suitable for live captioning, voice assistants, call analytics, and any application where immediate transcript feedback matters.\n\n+\n\nWhat are the use cases and applications of Streaming Speech-to-Text?\n\nStreaming Speech-to-Text is used in real-time captioning and meeting transcription, voice assistants and conversational AI agents, IVR and call centre analytics, healthcare documentation with hands-free clinical workflows, legal transcription, e-learning platforms, and any application where transcripts need to be available as speech is happening rather than after the fact.\n\n+\n\nHow does on-device real-time transcription differ from cloud-based real-time transcription APIs?\n\nCloud-based real-time transcription APIs record and send voice data to vendor servers where the transcription engine resides to convert voice into text. On-device real-time transcription brings the transcription engine where voice data is, offering guaranteed real-time experience by eliminating unpredictable delays.\n\n+\n\nCan I use Cheetah Streaming Speech-to-Text in the cloud?\n\nYes. You can run Cheetah Streaming Speech-to-Text in the cloud, whether private, public, or hybrid. Picovoice on-device voice recognition technology allows enterprises to decide where to run the transcription engine instead of making the Picovoice cloud mandatory for voice processing.\n\n+\n\nWhat are the key metrics for evaluating real-time transcription engines?\n\nThe key metrics for real-time transcription are\n\n* word error rate (WER) or character error rate (CER), which measures word or character accuracy;\n* punctuation error rate (PER), which measures how accurately punctuation is placed;\n* word emission latency, which measures the delay between speech and transcript output;\n* core-hour efficiency, which measures compute cost per hour of audio;\n* model size, which determines deployability on constrained hardware.\n\nAmong on-device streaming alternatives, Cheetah is the only engine that delivers on all five metrics, as the  open-source real-time transcription benchmark shows.\n\n+\n\nWhat is word error rate (WER)?\n\nWord error rate is the ratio of transcription errors to the total number of words spoken — the standard metric for measuring speech-to-text accuracy. A WER of 10% means 10 words in every 100 were transcribed incorrectly. Lower WER means better accuracy. However, there are nuances in comparing WER figures. WER is a generic method and treats all errors equally; test data sets affect the WER scores. Picovoice's open-source real-time transcription benchmark measures Cheetah's accuracy, using publicly available datasets so that the results are reproducible and independently verifiable:\n\n* Against Amazon Transcribe Streaming, Azure Real-Time Speech-to-Text, Google Streaming Speech-to-Text, Nemotron 3.5 ASR Streaming, Moonshine, Whisper.cpp, and Vosk in English;\n* Against Amazon, Azure, Google, and Nemotron in French, German, Spanish, Italian, and Portuguese;\n* Against Amazon, Azure, Google, and Vosk in Japanese and Korean.\n\n+\n\nWhat is character error rate (CER)?\n\nCharacter error rate is the ratio of transcription errors to the total number of characters spoken — the standard metric for measuring speech-to-text accuracy in East Asian languages such as Japanese and Korean. A CER of 10% means 10 characters in every 100 were transcribed incorrectly. Lower CER means better accuracy. CER is a generic method and treats all errors equally; test data sets affect the CER scores. Picovoice's open-source real-time transcription benchmark measures Cheetah's CER against Amazon Transcribe, Azure, and Google across Japanese and Korean using publicly available datasets, making results reproducible and independently verifiable.\n\n+\n\nWhat is the punctuation error rate (PER)?\n\nPunctuation error rate (PER) measures how accurately a transcription engine places punctuation — periods and question marks — relative to a reference transcript. PER matters for applications where transcripts are read by humans or processed downstream: meeting notes, call summaries, legal transcription, and closed captions all depend on accurate punctuation to be usable. Cheetah achieves 12.5% PER in English — the best result of any engine in the benchmark, ahead of Amazon (19.7%), Azure (18.8%), and Google (36.3%).\n\n+\n\nWhat is word emission latency?\n\nWord emission latency is the average delay from when a word finishes being spoken to when an ASR engine emits it in a transcript. It is the key responsiveness metric for streaming ASR — lower means better synchronisation between speech and text output. Cheetah achieves 560 ms word emission latency in English — one of the fastest tested on-device engines, and faster than Google (830 ms).\n\n+\n\nHow does Cheetah Streaming STT compare to Amazon Transcribe Streaming?\n\nIn the open-source real-time transcription benchmark, Amazon Transcribe Streaming leads on WER in English and the other European languages tested, but trails on CER in Japanese and Korean. However, Cheetah Streaming STT outperforms Amazon Transcribe Streaming on punctuation accuracy in English, with a punctuation error rate (PER) of 12.5% vs. 19.7%. Cheetah Streaming STT's advantage over Amazon Transcribe Streaming is architectural: Cheetah Streaming STT runs entirely on-device, eliminating network latency. For applications where privacy, offline capability, or predictable cost at scale are requirements, Cheetah is the stronger choice regardless of Amazon's WER advantage.\n\nYou can reproduce the open-source benchmark to measure Amazon Transcribe Streaming WER, PER, and latency figures to compare to Cheetah Streaming STT.\n\n+\n\nHow does Cheetah compare to Azure Real-Time Speech-to-Text?\n\nIn Picovoice'sopen-source real-time transcription benchmark, Cheetah outperforms Azure Real-Time Speech-to-Text on WER in French (9.7% vs. 11.2%) and Italian (12.9% vs. 13.2%), and on CER in Korean (5.7% vs. 7.3%). Azure leads in English (5.9% vs. 7.7%), German (8.3% vs. 9.4%), Spanish (7.3% vs. 7.6%), and Portuguese (8.1% vs. 9.2%) on WER, and in Japanese (10.1% vs. 10.2%) on CER. Where Cheetah wins decisively over Azure Real-time STT is offline capability. For applications where privacy, offline capability, or predictable cost at scale are requirements, Cheetah is the stronger choice over Azure Real-time STT.\n\nYou can reproduce the open-source benchmark to measure Azure Real-time STT WER, PER, and latency figures to compare to Cheetah Streaming STT.\n\n+\n\nHow does Cheetah compare to Google Streaming Speech-to-Text?\n\nAs proven in the open-source real-time transcription benchmark, Cheetah outperforms Google Streaming Speech-to-Text on WER and CER across all eight languages in the benchmark — English (7.7% vs 9.0%), French (9.7% vs 14.9%), German (9.4% vs 13.6%), Spanish (7.6% vs 9.1%), Italian (12.9% vs 14.9%), Portuguese (9.2% vs 11.5%), Japanese (10.2% vs. 12.7%), and Korean (5.7% vs. 26.4%). The punctuation accuracy gap is even wider — Cheetah's 12.5% PER versus Google's 36.3% in English, and 19.0% versus Google's 48.5% in Spanish. Cheetah also runs entirely on-device, replacing Google's per-minute API cost and cloud dependency with offline processing.\n\nYou can reproduce the open-source benchmark to measure Google STT Streaming WER, PER, and latency figures to compare to Cheetah Streaming STT.\n\n+\n\nHow does Cheetah compare to Whisper?\n\nOpenAI Whisper does not support real-time streaming. It processes audio in 30-second segments and cannot emit partial transcripts as speech occurs, making it unsuitable for live captioning, voice assistants, or any application requiring immediate feedback. Cheetah is purpose-built for streaming, delivers lower word emission latency than any Whisper variant tested, and at 34MB is significantly smaller than any Whisper model worth deploying for accuracy-sensitive applications.\n\n+\n\nHow does Cheetah compare to NVIDIA Nemotron 3.5 ASR Streaming?\n\nIn the open-source real-time transcription benchmark, Cheetah and Nemotron 3.5 ASR Streaming are on par on English WER (7.7% vs 7.8%). Cheetah leads in French (9.7% vs 10.2%), German (9.4% vs 11.2%), Italian (12.9% vs 16.8%), and Portuguese (9.2% vs 9.3%), while Nemotron leads in Spanish (7.0% vs 7.6%). Cheetah makes half as many punctuation errors in English (12.5% vs 24.9% PER). Nemotron emits words faster (450 ms vs 560 ms), but it needs 28x more compute (2.43 core-hours per hour of audio vs Cheetah's 0.087) and ships a 2.2 GB model vs Cheetah's 34 MB. Nemotron suits server-class hardware, while Cheetah runs anywhere, including mobile, web, and embedded devices.\n\n+\n\nHow does Cheetah compare to Whisper.cpp Streaming?\n\nOpenAI Whisper does not support real-time streaming, but there are streaming ASRs, such as Whisper.cpp Streaming derived from Whisper. As proven in the open-source real-time transcription benchmark, Whisper.cpp Streaming sits in the middle of the benchmark across every dimension — not accurate enough to lead, not fast enough to compete on latency, not small enough to justify the accuracy tradeoff. In English, Whisper.cpp Streaming Base achieves 19.8% WER versus Cheetah's 7.7%, with a 1,240 ms word emission latency versus Cheetah's 560 ms, and a 139MB model versus Cheetah's 34MB. Whisper.cpp Streaming Tiny reduces the model size to 73 MB, with the same 1,240 ms word emission latency, but its WER rises to 22.4%. No Whisper.cpp Streaming variant offers a meaningful advantage over Cheetah on any single metric.\n\nYou can reproduce the open-source benchmark to measure Whisper.cpp Streaming WER, PER, and latency figures to compare to Cheetah Streaming STT.\n\n+\n\nHow does Cheetah compare to Moonshine Streaming?\n\nAs proven in the open-source real-time transcription benchmark, Moonshine Streaming achieves competitive word accuracy, e.g., Moonshine Medium reaches 10.6% WER in English, close to Cheetah's 7.7% — but at an enormous compute and storage cost. Moonshine Medium's 3.36x core-hour ratio versus Cheetah's 0.09x depicts a 40x efficiency gap. Furthermore, Moonshine Medium ships a 290MB model versus Cheetah's 34MB. Moonshine Tiny reduces resource requirements, but WER degrades to 23.9%. For applications where accuracy matters and compute budget or OTA delivery constraints exist, Moonshine is not a viable production option. Cheetah delivers better accuracy at a fraction of the resource cost.\n\nYou can reproduce the open-source benchmark to measure Moonshine Streaming WER, PER, and latency figures to compare to Cheetah Streaming STT.\n\n+\n\nHow does Cheetah compare to Vosk Streaming?\n\nAs proven in the open-source real-time transcription benchmark, Vosk Streaming Large achieves 11.5% WER in English — behind Cheetah's 7.7% — and with a 2,000 ms word emission latency, more than 3x slower than Cheetah's 560 ms, and a 2,733MB model that rules it out for any mobile, embedded, or OTA deployment. Vosk Streaming Small reduces the model to 68MB and compute to a reasonable 0.12x core-hour ratio, but WER degrades to 18.4%, and word emission latency remains at 920 ms. Vosk offers no configuration where it simultaneously matches Cheetah Streaming Speech-to-Text on accuracy, latency, model size, and compute efficiency. For production applications where any of these dimensions matter, Cheetah is the stronger choice.\n\nYou can reproduce the open-source benchmark to measure Vosk Streaming WER, PER, and latency figures to compare to Cheetah Streaming STT.\n\n+\n\nWhich platforms does Cheetah Streaming Speech-to-Text support?\n\n* Desktop and Servers: Linux, macOS, and Windows\n* Web Browsers: Chrome, Safari, Edge, and Firefox\n* Mobile Devices: Android and iOS\n* Single Board Computers: Raspberry Pi\n\n+\n\nCan Cheetah handle noisy environments and accents?\n\nYes. Cheetah Streaming Speech-to-Text is trained on diverse audio conditions including background noise, multiple speakers, and various accents. For specialized environments or specific accent patterns, contact sales for custom training options.\n\n+\n\nHow does deployment work for high-availability applications?\n\nCheetah Streaming Speech-to-Text runs entirely within your infrastructure, eliminating external dependencies that could cause outages. You can deploy across multiple instances, regions, or availability zones using standard load balancing and failover strategies.\n\n+\n\nCan I customize Cheetah Streaming Speech-to-Text for domain-specific vocabulary?\n\nYes, you can train custom speech-to-text models on Picovoice Console to optimize Cheetah Streaming Speech-to-Text for specific industries, terminologies, or use cases. This includes medical terminology, legal language, technical jargon, or company-specific vocabulary.\n\n+\n\nWhat happens if I need to process multiple languages in the same application?\n\nCheetah Streaming Speech-to-Text can be configured to handle multiple languages through separate instances or language-specific models. Contact sales to determine whether a multilingual model or a spoken language identification is a better fit for your use case.\n\n+\n\nWhich languages does Cheetah Streaming Speech-to-Text support?\n\nCheetah Streaming Speech-to-Text currently supports English, French, German, Italian, Japanese, Korean, Spanish , and Portuguese.\n\n+\n\nWhat should I do to request Cheetah Streaming Speech-to-Text to support other languages?\n\nContact sales to tell us about your commercial endeavor and ask for speech-to-text language support.\n\n+\n\nHow do I get technical support for Cheetah Streaming Speech-to-Text?\n\nPicovoice docs, blog, Medium posts, and GitHub are great resources to learn about voice AI, Picovoice technology, and how to start building transcription products. Enterprise customers get dedicated support specific to their applications from Picovoice Product & Engineering teams. Reach out to your Picovoice contact or talk to sales to discuss support options.\n\n+\n\nHow can I get informed about updates and upgrades?\n\nVersion changes appear in the and LinkedIn. Subscribing to GitHub is the best way to get notified of patch releases. If you enjoy building with Cheetah Streaming Speech-to-Text, show it by giving a GitHub star!",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    },
+    {
+      "url": "https://www.appliedbrainresearch.com/speech-to-text",
+      "content": "Skip to content\n\n## State Space Speech · Speech-to-Text\n\n# True streaming ASR. Built for the edge.\n\nThe lightest weight, most accurate speech recognition models that are truly streaming — producing text just 120ms from the start of audio input, while competing systems measure latency from the end of a spoken utterance that may take several seconds.\n\nRequest a Demo\n\n120ms\n\nText from start of audio — not end\n\n9M\n\nSmallest model params\n\n2×\n\nSmaller than transformers\n\nWhat is ABR Streaming Speech-to-Text?\n\n## Speech recognition that starts working the moment you speak\n\nRequest a Demo\n\nABR Streaming Speech-to-Text is speech recognition technology developed for edge device applications that converts voice audio to text — accurate enough for human understanding, fast enough for the lowest-latency prompting to LLMs.\n\nUnlike block-based systems that wait for a complete utterance before processing, ABR’s SSM architecture begins decoding the moment audio arrives — delivering streaming text in just 120ms from the start of audio input. Most competing ASR systems report latency from the end of an audio block, which can be several seconds after the user begins speaking. That gap is where ABR wins.\n\nThe problem\n\n## What embedded speech AI has always gotten wrong\n\nThese are the pain points ABR was built to solve — consistent themes across every customer conversation.\n\n### Network reliability\n\nCloud ASR requires a persistent, low-latency connection. Any dropout causes failures — unacceptable for products used in the field, in vehicles, or in facilities with unreliable connectivity.\n\n### Responsiveness\n\nCloud round-trips add hundreds of milliseconds of unavoidable delay. Embedded block-based ASR waits for the utterance to end before processing. Neither feels natural. Users notice immediately.\n\n### Accuracy\n\nLightweight embedded ASR models have historically had word error rates too high for production use. Customers need accuracy that matches cloud quality — on hardware that fits in a wearable or MCU.\n\n### Low power\n\nAlways-available voice on battery-powered devices demands ultra-low power consumption. Transformer-based models draw far too much power to be practical on edge hardware with real battery constraints.\n\n### Privacy\n\nSending audio to the cloud means user voice data leaving the device — a dealbreaker for medical, enterprise, and consumer products where privacy is either regulated or a core brand promise.\n\nWhy ABR Speech-to-Text\n\n## Smaller. Faster. Smarter. No compromises.\n\nABR's state space models deliver groundbreaking efficiency without sacrificing best-in-class accuracy — designed from first principles for the edge.\n\n### Fully On-Device, No Network Required\n\nAudio never leaves the hardware. No cloud round-trip, no network dependency, no degradation if the network drops or bandwidth is low. Ideal for products used in the field, in vehicles, or in facilities with unreliable connectivity.\n\n### True Streaming — Not Simulated\n\nTokens are decoded within 120ms of audio input, not after the user stops speaking. ABR's SSM architecture eliminates the block-processing bottleneck that limits other embedded ASR systems.\n\n### Best-in-Class Accuracy\n\nEqual or better WER than transformer models at half the size. ABR's SSM technology scales across model sizes without ever sacrificing real-time performance.\n\n### Fits Where Others Can't\n\nABR's SSM models run on MCUs that cannot support transformer-based systems — half the memory footprint at equal or better word error rates, across the full range of model sizes.\n\n### Fully Private\n\nAll processing happens locally. No audio data leaving the device — ever. No expensive cloud voice AI API costs. Perfect for medical, industrial, and consumer products where privacy is non-negotiable.\n\n### Multiple Languages, Cross-Platform\n\nProduction-ready SDK with multiple languages supported runs on a broad set of leading edge CPU/NPU platforms. One SDK, multiple silicon options with consistent voice quality across all platforms.\n\nCompetitive Landscape\n\n## The best-performing embedded ASR with cloud-beating latency.\n\nABR ASR is the only embedded solution that simultaneously outperforms cloud vendors on latency and on-device efficiency, while delivering best-in-class accuracy and real-time operation.\n\n### vs. Cloud ASR\n\nCloud providers measure latency from the end of an audio utterance, then add network round-trip time — often 500ms to several seconds total. ABR delivers text 120ms from the start of audio, entirely on-device. No network dependency. No expensive cloud voice AI API costs. No audio leaving the hardware.\n\n### vs. Embedded ASR\n\nExisting embedded alternatives either lack true real-time streaming, sacrifice accuracy to fit on constrained hardware, or require more compute than edge MCUs can provide. ABR's state space models achieve best-in-class word error rates at half or less than the parameter count of comparable transformer models — verified on the open benchmark leaderboard.\n\nModel Tiers\n\n## Right-size for your application\n\nA variety of models tuned for different hardware budgets and accuracy requirements. All truly streaming. All available now.\n\n### niagara-9m-live\n\n* **Platform:** A broad set of leading-edge CPU/NPU platforms\n* **Output:** Real-time, cascaded\n* **Latency:** 120ms from start of audio\n* **Languages:** Multiple\n\nRuns at <30mW\n\n### niagara-19m-live\n\n* **Platform:** A broad set of leading edge CPU/NPU platforms\n* **Output:** Capitalisation, punctuation, Custom Vocabulary\n* **Latency:** 120ms from start of audio\n* **Languages:** Multiple\n\n### niagara-38m-live\n\n* **Platform:** A broad set of leading edge CPU/NPU platforms\n* **Output:** Capitalisation, punctuation, Custom Vocabulary\n* **Latency:** 120ms from start of audio\n* **Languages:** Multiple\n\nFlexible licensing to meet product needs. Contact us for pricing aligned to your production scale and hardware target.\n\nWhy “Niagara”?\nABR names its model families after rivers. State space models process sequential data as a continuous flow, much like a river — always moving forward, maintaining state efficiently over time. Niagara is ABR’s ASR model family, named for the river in our home province of Ontario, Canada.\n\nGet started\n\n## See ABR ASR running on your hardware\n\nABR is a leader in AI innovation, with patented technologies and groundbreaking research that set us apart from the competition.\n\nRequest Demo\n\nContact Us\n\n**Cookies.** ABR uses analytics cookies to learn how this site is used. Signing in sets a session cookie, which is required. See the privacy policy for details.\n\nAccept\n\nDecline",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://picovoice.ai/products/voice/streaming-speech-to-text/",
+        "canonical_url": "https://picovoice.ai/products/voice/streaming-speech-to-text",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://picovoice.ai/products/voice/streaming-speech-to-text#group-0",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://picovoice.ai/products/voice/streaming-speech-to-text/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 8,
+        "domain": "picovoice.ai",
+        "primary_source_hints": []
+      },
+      {
+        "index": 1,
+        "url": "https://www.appliedbrainresearch.com/speech-to-text",
+        "canonical_url": "https://appliedbrainresearch.com/speech-to-text",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://appliedbrainresearch.com/speech-to-text#group-1",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.appliedbrainresearch.com/speech-to-text",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 8,
+        "domain": "appliedbrainresearch.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 2,
+        "url": "https://www.speechmatics.com/ai-info",
+        "canonical_url": "https://speechmatics.com/ai-info",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://speechmatics.com/ai-info#group-2",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.speechmatics.com/ai-info",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 8,
+        "domain": "speechmatics.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 3,
+        "url": "https://www.speechy.app/en/blog/on-device-vs-cloud-transcription",
+        "canonical_url": "https://speechy.app/en/blog/on-device-vs-cloud-transcription",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://speechy.app/en/blog/on-device-vs-cloud-transcription#group-3",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.speechy.app/en/blog/on-device-vs-cloud-transcription",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 7,
+        "domain": "speechy.app",
+        "primary_source_hints": []
+      },
+      {
+        "index": 4,
+        "url": "https://arxiv.org/pdf/2507.10860v1",
+        "canonical_url": "https://arxiv.org/pdf/2507.10860v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2507.10860#group-4",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2507.10860v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 5,
+        "url": "https://arxiv.org/html/2603.11397v1",
+        "canonical_url": "https://arxiv.org/html/2603.11397v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2603.11397#group-5",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2603.11397v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 4,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 6,
+        "url": "https://www.reddit.com/r/speechtech/comments/1m78lio/what_are_people_using_for_realtime_speech/",
+        "canonical_url": "https://reddit.com/r/speechtech/comments/1m78lio/what_are_people_using_for_realtime_speech",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://reddit.com/r/speechtech/comments/1m78lio/what_are_people_using_for_realtime_speech#group-6",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.reddit.com/r/speechtech/comments/1m78lio/what_are_people_using_for_realtime_speech/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "reddit.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 7,
+        "url": "https://arxiv.org/html/2603.11397",
+        "canonical_url": "https://arxiv.org/html/2603.11397",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2603.11397#group-7",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2603.11397",
+        "versions": [],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 3,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 8,
+        "url": "https://mdpi.com/2078-2489/16/8/685",
+        "canonical_url": "https://mdpi.com/2078-2489/16/8/685",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://mdpi.com/2078-2489/16/8/685#group-8",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://mdpi.com/2078-2489/16/8/685",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 7,
+        "domain": "mdpi.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 9,
+        "url": "https://dl.acm.org/doi/10.1145/3706598.3713631",
+        "canonical_url": "https://dl.acm.org/doi/10.1145/3706598.3713631",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://dl.acm.org/doi/10.1145/3706598.3713631#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://dl.acm.org/doi/10.1145/3706598.3713631",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "dl.acm.org",
+        "primary_source_hints": [
+          "publisher"
+        ]
+      }
+    ],
+    "selected": [
+      "https://picovoice.ai/products/voice/streaming-speech-to-text/",
+      "https://www.appliedbrainresearch.com/speech-to-text"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 35,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://picovoice.ai/products/voice/streaming-speech-to-text/",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://www.appliedbrainresearch.com/speech-to-text",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://picovoice.ai/products/voice/streaming-speech-to-text/",
+        "https://www.appliedbrainresearch.com/speech-to-text"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://picovoice.ai/products/voice/streaming-speech-to-text/",
+        "https://www.appliedbrainresearch.com/speech-to-text"
+      ],
+      "outcome": "available",
+      "error_codes": []
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [],
+  "error_codes": [],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}

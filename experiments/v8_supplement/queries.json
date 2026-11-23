@@ -1,0 +1,13 @@
+{
+  "queries": [
+    "T-one Russian streaming ASR Conformer CTC original paper model card WER latency license CPU",
+    "GigaAM official streaming RNNT Vosk Russian speech recognition model hardware license weights documentation",
+    "deaf hard of hearing live captions latency comprehension user study participants ACM ASSETS CHI paper",
+    "augmented reality smart glasses captions deaf hard of hearing user study readability evaluation participants paper",
+    "SURT streaming unmixing recognition transducer speaker attributed ASR Raj original paper AMI evaluation",
+    "streaming speaker attributed automatic speech recognition token level speaker embeddings t-SOT Kanda original paper",
+    "word diarization error rate WDER definition speaker attributed word error rate multitalker evaluation original paper",
+    "MeetEval tcpWER cpWER time constrained permutation collar normalization official documentation definition"
+  ],
+  "reason": "17.11 continuation amendment: close four accepted v8 scientific gaps using eight of the remaining seventeen physical search attempts. Names are search hypotheses, not verified capabilities."
+}

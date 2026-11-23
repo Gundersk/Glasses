@@ -1,12 +1,16 @@
 {
-  "schema_version": 1,
-  "date": "2026-11-15",
-  "closes": "LG-2026-11-15-02",
-  "algorithm": "sha256",
-  "sources": {
-    "STATUS.md": "227b8157f782fb57399613367cb64b7a11495b92f4789948bf0748e35ad46e1f",
-    "docs/agent-context.md": "28c829ef4d6e85d7b463aaf29f995d6ff7542a207c2666b791aba92905c0f0e8",
-    "docs/session-handoff.md": "d2f8644d9a005b4ee2db3473864ed3d3b662fe5de09f1dd893d939782db7274f"
-  },
-  "verification": "compare raw file byte SHA256; mismatch requires rereading primary files"
+  "date": "2026-11-23",
+  "scope": "current paused-state documentation and code before Git publication; historical STATE/runtime excluded; byte hashes of working files, verify before reuse",
+  "sha256": {
+    "STATUS.md": "3c3bf973678d500acc4ac9a094586123535433392eaa0044bf3b427b880624d5",
+    "docs/agent-context.md": "53c0fee55c3c0d438a307ba0e435c387390ef136734eaa329297123e605b188e",
+    "autonomy/collection_recovery.py": "c611c1ba43922c9603938b53d8dc6ef1f3d43a37f2483b596e8d7b9044ac493e",
+    "autonomy/request_supervisor.py": "c70ae3299295305670d5f6afcd4d4502ca4b6e9ffe962121df20406600a8d044",
+    "autonomy/receipt_revalidation.py": "571dcf2117ccd457eeeb745d7b3f9135b9ff945df74e9826c36e18db7c123396",
+    "autonomy/runner.py": "6872d886cee1c86a1f2297ba18dd8183e1c8f41c8f0d0771f7d691e1df877ce8",
+    "autonomy/request_research.py": "1f53f84fc59a1d95642d7952791b3b185930a96dea40787a6303be0c69efba06",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/request.json": "f967de744a2c8f0d6079fb6ecd43b050ab4be34475aa56d8369ad8dde7480ee4",
+    "docs/session-handoff.md": "ecd156e6813390e52d8ac2bdcf3e1612d7bbf03b9ff8fb256dad315cd3db2d09",
+    "docs/work-summary-2026-11-23.md": "3ace40387e2e2105b2cb2f444ac13f62be53ac56d780bd621b0b021bf2659dd4"
+  }
 }

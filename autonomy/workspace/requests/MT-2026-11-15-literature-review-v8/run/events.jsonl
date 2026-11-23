@@ -1,0 +1,12 @@
+{"ts": "2026-11-16 00:00:21", "t": 1794769221.11, "type": "phase_change", "frm": "IDLE", "to": "PLAN"}
+{"ts": "2026-11-16 00:01:58", "t": 1794769318.617, "type": "model_call", "role": "critic", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 26247, "out_tok": 4556, "reasoning_tok": 2108, "cost_usd": 0.0, "latency": 97.5, "finish": "stop"}
+{"ts": "2026-11-16 00:02:08", "t": 1794769328.642, "type": "model_call", "role": "planner", "provider": "chatgpt", "model": "gpt-6.1-terra", "in_tok": 19238, "out_tok": 274, "reasoning_tok": 18, "cost_usd": 0, "latency": 10.0, "finish": "stop"}
+{"ts": "2026-11-16 00:03:33", "t": 1794769413.105, "type": "model_call", "role": "critic", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 26461, "out_tok": 5703, "reasoning_tok": 3014, "cost_usd": 0.0, "latency": 84.4, "finish": "stop"}
+{"ts": "2026-11-16 00:03:33", "t": 1794769413.151, "type": "phase_change", "frm": "PLAN", "to": "EXECUTE"}
+{"ts": "2026-11-16 00:03:33", "t": 1794769413.399, "type": "task_start", "task_id": "collect-sources", "goal": "Проверить актуальные внешние источники по заданию"}
+{"ts": "2026-11-16 00:03:51", "t": 1794769431.015, "type": "task_end", "task_id": "collect-sources", "status": "failed", "reason": "итерации исчерпаны", "iter": 1}
+{"ts": "2026-11-16 00:03:51", "t": 1794769431.025, "type": "phase_change", "frm": "EXECUTE", "to": "MANAGER"}
+{"ts": "2026-11-16 00:03:51", "t": 1794769431.065, "type": "phase_change", "frm": "MANAGER", "to": "EXECUTE"}
+{"ts": "2026-11-16 00:03:51", "t": 1794769431.098, "type": "phase_change", "frm": "EXECUTE", "to": "REPORT"}
+{"ts": "2026-11-16 00:03:51", "t": 1794769431.109, "type": "night_report", "budget_usd": 0.0, "tasks": {"collect-sources": "failed", "answer-mentor": "pending"}, "needs_human": "ответ не создаётся: сбор источников не принят"}
+{"ts": "2026-11-16 00:03:51", "t": 1794769431.111, "type": "phase_change", "frm": "REPORT", "to": "DONE"}

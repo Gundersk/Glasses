@@ -1,0 +1,18 @@
+{
+  "closes": "LG-2026-11-15-04",
+  "returncode": 0,
+  "command": "python -m unittest discover -s autonomy/tests -p test_*.py -q",
+  "log": "request-recovery-tests.log",
+  "log_sha256": "5c5bfdb2ebbfaf6c26e8be424f5413d1e834eccb94a3e09bf98f0e7a8b6a47ce",
+  "original_v7_files": 59,
+  "original_v7_unchanged_during_tests": true,
+  "live_calls": 0,
+  "resume_v7_blocker": "invalid_dependency_proof: docs/local-goals.md drift; no old PASS inherited",
+  "code_sha256": {
+    "autonomy/runner.py": "1827f084bd17ac27170f568339a41124fe53e199fed222f39ab1c4daf7ee9557",
+    "autonomy/intake.py": "2e92f8a55c7e0dc3f84e3ef9f28fecab4247668ca2bad7e2e1f02c0a8376cfb3",
+    "autonomy/request_recovery.py": "b0b18a47078f7d5e2cb5300cfda6994ece3d130a778018d1c69a9592687a6468",
+    "autonomy/packing_recovery.py": "3cdf55dce0f0f785d91108162f30546635f49e8584f7b5d2300e6cbd230cd918",
+    "autonomy/coordinator_clock.py": "4c58dadb523f8847cbde3649914d8bb549ee4f641187d8e45bac6167422ea01b"
+  }
+}

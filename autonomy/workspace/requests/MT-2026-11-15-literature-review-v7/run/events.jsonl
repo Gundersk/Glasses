@@ -1,0 +1,24 @@
+{"ts": "2026-11-15 21:55:08", "t": 1794761708.868, "type": "phase_change", "frm": "IDLE", "to": "PLAN"}
+{"ts": "2026-11-15 21:55:59", "t": 1794761759.363, "type": "model_call", "role": "critic", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 18351, "out_tok": 3402, "reasoning_tok": 2094, "cost_usd": 0.0, "latency": 50.5, "finish": "stop"}
+{"ts": "2026-11-15 21:56:07", "t": 1794761767.343, "type": "model_call", "role": "planner", "provider": "chatgpt", "model": "gpt-6.1-terra", "in_tok": 16452, "out_tok": 155, "reasoning_tok": 33, "cost_usd": 0, "latency": 8.0, "finish": "stop"}
+{"ts": "2026-11-15 21:56:45", "t": 1794761805.447, "type": "model_call", "role": "critic", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 18522, "out_tok": 2220, "reasoning_tok": 1302, "cost_usd": 0.0, "latency": 38.1, "finish": "stop"}
+{"ts": "2026-11-15 21:56:45", "t": 1794761805.474, "type": "phase_change", "frm": "PLAN", "to": "EXECUTE"}
+{"ts": "2026-11-15 21:56:45", "t": 1794761805.703, "type": "task_start", "task_id": "collect-sources", "goal": "Проверить актуальные внешние источники по заданию"}
+{"ts": "2026-11-15 21:57:37", "t": 1794761857.011, "type": "phase_change", "frm": "EXECUTE", "to": "VERIFY"}
+{"ts": "2026-11-15 21:57:37", "t": 1794761857.353, "type": "phase_change", "frm": "VERIFY", "to": "REVIEW"}
+{"ts": "2026-11-15 21:57:54", "t": 1794761874.696, "type": "model_call", "role": "verifier", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 21183, "out_tok": 632, "reasoning_tok": 331, "cost_usd": 0.0, "latency": 17.2, "finish": "stop"}
+{"ts": "2026-11-15 21:57:54", "t": 1794761874.831, "type": "request_followup", "request_id": "MT-2026-11-15-literature-review-v7", "queries": 2, "author_model": "kimi-for-coding"}
+{"ts": "2026-11-15 21:57:54", "t": 1794761874.833, "type": "phase_change", "frm": "REVIEW", "to": "PLAN"}
+{"ts": "2026-11-15 21:57:54", "t": 1794761874.859, "type": "model_skip", "role": "critic", "provider": "kimi_pro", "model": "kimi-for-coding", "reason": "independence"}
+{"ts": "2026-11-15 21:58:29", "t": 1794761909.4, "type": "model_call", "role": "critic", "provider": "chatgpt_critic", "model": "gpt-6.1-sol", "in_tok": 21091, "out_tok": 510, "reasoning_tok": 516, "cost_usd": 0, "latency": 34.5, "finish": "stop"}
+{"ts": "2026-11-15 21:58:29", "t": 1794761909.431, "type": "phase_change", "frm": "PLAN", "to": "EXECUTE"}
+{"ts": "2026-11-15 21:58:29", "t": 1794761909.72, "type": "task_start", "task_id": "collect-sources-r2", "goal": "Проверить актуальные внешние источники по заданию"}
+{"ts": "2026-11-15 21:58:53", "t": 1794761933.907, "type": "phase_change", "frm": "EXECUTE", "to": "VERIFY"}
+{"ts": "2026-11-15 21:58:54", "t": 1794761934.259, "type": "phase_change", "frm": "VERIFY", "to": "REVIEW"}
+{"ts": "2026-11-15 21:59:30", "t": 1794761970.414, "type": "model_call", "role": "verifier", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 26358, "out_tok": 2043, "reasoning_tok": 1785, "cost_usd": 0.0, "latency": 36.0, "finish": "stop"}
+{"ts": "2026-11-15 21:59:30", "t": 1794761970.607, "type": "phase_change", "frm": "REVIEW", "to": "MANAGER"}
+{"ts": "2026-11-15 21:59:30", "t": 1794761970.647, "type": "phase_change", "frm": "MANAGER", "to": "EXECUTE"}
+{"ts": "2026-11-15 21:59:30", "t": 1794761970.976, "type": "task_start", "task_id": "answer-mentor", "goal": "Здравствуйте, прошу сделать литературный обзор, что было сделано по Вашей теме до Вас.\n\nТогда далее будет проще сравнивать Ваши результаты с аналогами, если они есть."}
+{"ts": "2026-11-15 21:59:31", "t": 1794761971.05, "type": "phase_change", "frm": "EXECUTE", "to": "REPORT"}
+{"ts": "2026-11-15 21:59:31", "t": 1794761971.068, "type": "night_report", "budget_usd": 0.0, "tasks": {"collect-sources": "done", "collect-sources-r2": "done", "answer-mentor": "pending"}, "needs_human": "неполный/слишком большой контекст; модель не принимает результат: packet_too_large"}
+{"ts": "2026-11-15 21:59:31", "t": 1794761971.07, "type": "phase_change", "frm": "REPORT", "to": "DONE"}

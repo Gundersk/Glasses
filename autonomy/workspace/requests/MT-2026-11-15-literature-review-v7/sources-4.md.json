@@ -1,0 +1,264 @@
+{
+  "query": "streaming diarization comparison pyannote speaker-diarization-3.1 sherpa-onnx streaming zipformer CPU hardware requirements latency",
+  "accessed": "2026-11-15T16:58:53Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
+      "content": "### Instructions to use pyannote/speaker-diarization-3.1 with libraries, inference providers, notebooks, and local apps. Follow these links to get started.\n\n* Libraries\n* pyannote.audio\n\n  How to use pyannote/speaker-diarization-3.1 with pyannote.audio:\n\n  ```\n  from pyannote.audio import Pipeline pipeline = Pipeline.from_pretrained(\"pyannote/speaker-diarization-3.1\") # inference on the whole file pipeline(\"file.wav\") # inference on an excerpt from pyannote.core import Segment excerpt = Segment(start=2.0, end=5.0) from pyannote.audio import Audio waveform, sample_rate = Audio().crop(\"file.wav\", excerpt) pipeline({\"waveform\": waveform, \"sample_rate\": sample_rate})\n  ```\n* Notebooks\n* Google Colab\n* Kaggle\n\n## You need to agree to share your Hugging Face information to access this model\n\nThis repository is publicly accessible, but you have to accept the conditions to access its files and content.\n\nThe collected information will help acquire a better knowledge of pyannote.audio userbase and help its maintainers improve it further. Though this pipeline uses MIT license and will always remain open-source, we will occasionnally email you about premium pipelines and paid services around pyannote.\n\nLog in or Sign Up to review the conditions and access this model content.\n\nUsing this open-source model in production?  \nConsider switching to pyannoteAI for better and faster options.\n\n# 🎹 Speaker diarization 3.1\n\nThis pipeline is the same as\n\n```\npyannote/speaker-diarization-3.0\n```\n\nexcept it removes the problematic use of\n\n```\nonnxruntime\n```\n\n.  \nBoth speaker segmentation and embedding now run in pure PyTorch. This should ease deployment and possibly speed up inference.  \nIt requires pyannote.audio version 3.1 or higher.\n\nIt ingests mono audio sampled at 16kHz and outputs speaker diarization as an\n\n```\nAnnotation\n```\n\ninstance:\n\n* stereo or multi-channel audio files are automatically downmixed to mono by averaging the channels.\n* audio files sampled at a different rate are resampled to 16kHz automatically upon loading.\n\n## Requirements\n\n1. Install\n\n   ```\n   pyannote.audio\n   ```\n\n   ```\n   3.1\n   ```\n\n   with\n\n   ```\n   pip install pyannote.audio\n   ```\n2. Accept\n\n   ```\n   pyannote/segmentation-3.0\n   ```\n\n   user conditions\n3. Accept\n\n   ```\n   pyannote/speaker-diarization-3.1\n   ```\n\n   user conditions\n4. Create access token at\n\n   ```\n   hf.co/settings/tokens\n   ```\n\n   .\n\n## Usage\n\n```\n```\n# instantiate the pipeline\nfrom pyannote.audio import Pipeline\npipeline = Pipeline.from_pretrained(\n  \"pyannote/speaker-diarization-3.1\",\n  use_auth_token=\"HUGGINGFACE_ACCESS_TOKEN_GOES_HERE\")\n\n# run the pipeline on an audio file\ndiarization = pipeline(\"audio.wav\")\n\n# dump the diarization output to disk using RTTM format\nwith open(\"audio.rttm\", \"w\") as rttm:\n    diarization.write_rttm(rttm)\n```\n```\n\n### Processing on GPU\n\n```\npyannote.audio\n```\n\npipelines run on CPU by default.\nYou can send them to GPU with the following lines:\n\n```\n```\nimport torch\npipeline.to(torch.device(\"cuda\"))\n```\n```\n\n### Processing from memory\n\nPre-loading audio files in memory may result in faster processing:\n\n```\n```\nwaveform, sample_rate = torchaudio.load(\"audio.wav\")\ndiarization = pipeline({\"waveform\": waveform, \"sample_rate\": sample_rate})\n```\n```\n\n### Monitoring progress\n\nHooks are available to monitor the progress of the pipeline:\n\n```\n```\nfrom pyannote.audio.pipelines.utils.hook import ProgressHook\nwith ProgressHook() as hook:\n    diarization = pipeline(\"audio.wav\", hook=hook)\n```\n```\n\n### Controlling the number of speakers\n\nIn case the number of speakers is known in advance, one can use the\n\n```\nnum_speakers\n```\n\noption:\n\n```\n```\ndiarization = pipeline(\"audio.wav\", num_speakers=2)\n```\n```\n\nOne can also provide lower and/or upper bounds on the number of speakers using\n\n```\nmin_speakers\n```\n\nand\n\n```\nmax_speakers\n```\n\noptions:\n\n```\n```\ndiarization = pipeline(\"audio.wav\", min_speakers=2, max_speakers=5)\n```\n```\n\n## Benchmark\n\nThis pipeline has been benchmarked on a large collection of datasets.\n\nProcessing is fully automatic:\n\n* no manual voice activity detection (as is sometimes the case in the literature)\n* no manual number of speakers (though it is possible to provide it to the pipeline)\n* no fine-tuning of the internal models nor tuning of the pipeline hyper-parameters to each dataset\n\n... with the least forgiving diarization error rate (DER) setup (named \"Full\" in this paper):\n\n* no forgiveness collar\n* evaluation of overlapped speech\n\n| Benchmark | DER% | FA% | Miss% | Conf% | Expected output | File-level evaluation |\n| --- | --- | --- | --- | --- | --- | --- |\n| AISHELL-4 | 12.2 | 3.8 | 4.4 | 4.0 | RTTM | eval |\n| AliMeeting (channel 1) | 24.4 | 4.4 | 10.0 | 10.0 | RTTM | eval |\n| AMI (headset mix, only\\_words) | 18.8 | 3.6 | 9.5 | 5.7 | RTTM | eval |\n| AMI (array1, channel 1, only\\_words) | 22.4 | 3.8 | 11.2 | 7.5 | RTTM | eval |\n| AVA-AVD | 50.0 | 10.8 | 15.7 | 23.4 | RTTM | eval |\n| DIHARD 3 (Full) | 21.7 | 6.2 | 8.1 | 7.3 | RTTM | eval |\n| MSDWild | 25.3 | 5.8 | 8.0 | 11.5 | RTTM | eval |\n| REPERE (phase 2) | 7.8 | 1.8 | 2.6 | 3.5 | RTTM | eval |\n| VoxConverse (v0.3) | 11.3 | 4.1 | 3.4 | 3.8 | RTTM | eval |\n\n## Citations\n\n```\n```\n@inproceedings{Plaquet23,\n  author={Alexis Plaquet and Hervé Bredin},\n  title={{Powerset multi-class cross entropy loss for neural speaker diarization}},\n  year=2023,\n  booktitle={Proc. INTERSPEECH 2023},\n}\n```\n```\n\n```\n```\n@inproceedings{Bredin23,\n  author={Hervé Bredin},\n  title={{pyannote.audio 2.1 speaker diarization pipeline: principle, benchmark, and recipe}},\n  year=2023,\n  booktitle={Proc. INTERSPEECH 2023},\n}\n```\n```\n\n* Downloads last month\n* 6,641,709",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    },
+    {
+      "url": "https://reddit.com/r/speechtech/comments/1rit76u/i_built_a_cpuonly_speaker_diarization_library_it",
+      "content": "r/speechtech\n 8mo ago \n\nu/loookashow\n\n# I built a CPU-only speaker diarization library: it is ~7× faster than pyannote with comparable DER\n\n\n\nHi all,\n\nI'd like to share a technical write-up about **diarize** - an open-source speaker diarization library I’ve been working on and released last weekend. (honestly, I hope you had more fun this weekend than I did).\n\ndiarize is focused specifically on **CPU-only performance**.\n\nhttps://github.com/FoxNoseTech/diarize - Code (Apache 2.0)\n\nhttps://foxnosetech.github.io/diarize/ - docs\n\n**Benchmark setup**\n\n* Dataset: VoxConverse (216 recordings, 1–20 speakers)\n* Hardware: Apple M2 Max\n* CPU only, models preloaded (warm start)\n* Same evaluation protocol for both systems\n\n**Results**\n\n* **DER (VoxConverse):**\n\n  + This library: **~10.8%**\n  + pyannote (free models): ~11.2%\n* **Speed (RTF):**\n\n  + This library: **0.12** (~8× faster than real time)\n  + pyannote (free models): **0.86**\n* **10-minute recording:**\n\n  + ~1.2 min vs ~8.6 min (pyannote)\n\n**Speaker count estimation accuracy (VoxConverse)**\n\n* 1–5 speakers: **87–97% within ±1**\n* Degrades significantly for 8+ speakers (tends to underestimate)\n\n**Pipeline**\n\n* VAD: Silero VAD\n* Speaker embeddings: WeSpeaker ResNet34 (256-dim, ONNX Runtime)\n* Speaker count estimation:\n\n  + fast single-speaker check\n  + GMM + BIC model selection\n  + local refinement around the selected hypothesis\n* Clustering: spectral clustering\n* Post-processing: short-segment reassignment, temporal merging\n\n**Limitations**\n\n* No overlap handling (single speaker per frame)\n* Short segments (<0.4s) don’t get embeddings\n* Speaker count estimation is the main weak point for large groups\n\nI also published a full article on Medium where I described full methodology & benchmarks.\n\nI would appreciate any feedback, stars on GH and I hope it will be helpful for anyone.\n\n\n\n\n\n\n \n\n\n\n\n\nupwork\n•\n\nAd\n\nStill searching for the right freelancer? Upwork makes it easy to find, hire, and pay top pros—all in one place. No upfront costs. PLT if you’re juggling a million things (aka: running a business).\n\nSign Up\n\nupwork.com\n\n\n  \n\n\n\n\n\n\n\n\n\n\n\nBest\n\nOpen comment sort options\n\n# Comments Section\n\n\n\n\n\n\njtsaint333\n\n\n 8mo ago\n\nimpressive well done\n\nloookashow\n\n\n\n 8mo ago\n\nThanks, mate 🤝\n\n\n\n\n\n\nSecret\\_Armadillo\\_111\n\n\n 8mo ago\n\nthat is amazing ngl!\n\nloookashow\n\n\n\n 8mo ago\n\nThank you!\n\n\n\n\n\n\nmatznerd\n\n\n 8mo ago\n\nLove anything that improves diarization and VAD, any way we can get closer to real time?\n\nloookashow\n\n\n\n 8mo ago\n\nthanks! diarize already processes ~8x faster than real-time on CPU (RTF 0.12), so the raw speed is there. The challenge for true real-time is architectural — the current pipeline is batch-only, it needs the full audio to estimate speaker count and cluster.\n\nVAD and embedding extraction can work incrementally, no problem. the hard part is clustering — you'd need online speaker assignment instead of batch spectral clustering. Something like matching new segments against running speaker centroids by cosine similarity 🤔\n\nIt's a different architecture but definitely on the roadmap\n\nmatznerd\n\n\n 8mo ago\n\nFor 80% of uses calls are 2-4 people. I would even love it for 1:1 person. Just need to diarize everyone from the first 5 minutes of intros etc\n\n\n\n\n\ncdminix\n\n\n 8mo ago\n\nGreat work, I would love to find a replacement for pyannote in my pipeline. WeSpeaker also seems like a sensible choice, I've had good results using it for other tasks lately. Since SileroVAD and WeSpeaker could be used on GPU as well, do you think this setup would have potential to be faster (or as fast) as pyannote on GPU too?\n\nloookashow\n\n\n\n 8mo ago\n\nThanks! Good question.\n\nRight now diarize is CPU-only by design — the goal was zero-setup, no CUDA, no GPU drivers. But the architecture doesn't prevent GPU support:\n\n**What could move to GPU:**\n\n* **WeSpeaker embeddings** (the main bottleneck) — currently runs via ONNX Runtime on CPU. Switching to `CUDAExecutionProvider` is a small change, and would give the biggest speedup\n* **Silero VAD** — already PyTorch, so `model.to(\"cuda\")` is trivial, but VAD is already fast and not the bottleneck\n\n**What stays on CPU regardless:**\n\n* Clustering (GMM BIC + spectral) — scikit-learn, CPU-only, but takes <1% of total time so it doesn't matter\n\nCould it match pyannote on GPU? Honestly, probably not beat it — pyannote's neural segmentation model is highly optimized for GPU inference. But the gap would narrow significantly. On CPU, diarize is already ~7x faster than pyannote (RTF 0.12 vs 0.86), mostly because ONNX Runtime is very efficient for inference on CPU.\n\nThe practical path is making GPU optional — auto-detect `onnxruntime-gpu` and use CUDA if available, otherwise fall back to CPU. That way `pip install diarize` keeps working everywhere, and people with GPUs get a free speedup. It's on the roadmap but not the top priority right now since CPU performance is already solid for most use cases.\n\nWhat's your current pipeline looking like? Curious what you're using WeSpeaker for\n\ncdminix\n\n\n 8mo ago\n\nThanks! Even if it doesn't beat pyannote on speed, it could still be useful since pyannote isn't the most user friendly (e.g. requiring hf\\_token, and also I've had plenty of install conflicts). The pipeline I was referring to is for a multilingual data, work-in-progress though (https://github.com/ttsds/daisy).\n\nI'm using wespeaker in my TTS evaluation project: https://github.com/ttsds/ttsds\n\nLadytron2\n\n\n 8mo ago\n\nI only understand half of it, but I can see it has great potential. Well done!\n\nloookashow\n\n\n\n 8mo ago\n\nThanks!\n\nu/Official\\_ATTFiber\n•\n\nAd\n\nGet YouTube TV on us\n\nLearn More\n\natt.com\n\nwalrusrage1\n\n\n 8mo ago\n\nThanks for sharing OP, glad to see advancements in the space. Will try and make a point of testing this out soon, and will try to provide feedback if you're looking for some!\n\nloookashow\n\n\n\n 8mo ago\n\nIt would be super, thank you!\n\nEvidenceReady9135\n\n\n 8mo ago\n\nAny plans on adding streaming support along with speaker verification/identification?\n\nloookashow\n\n\n\n 8mo ago\n\nYes, I think about it, I actually need streaming for my robotics project. Right now I have been working on benchmarks with different datasets, I’ll share the results when it comes\n\nMultiheadAttention\n\n\n 8mo ago\n\nHey, Impressive work and thank you for making the usage so simple. It took me less than 5 minutes from reading your post to testing it on my data.\n\nAs of the quality of the diarization, I didn't find it usable on real world data, or maybe I miss something. Here what I did. I have a test audio that can be transcribed as following:\n\n```\n\n00:00:06,119 --> 00:00:08,920 [Speaker 0]\n\nThis is a test video. It tests audio pipeline end to end.\n\n00:00:20,859 --> 00:00:24,379 [Speaker 1]\n\nThis is a test video. Here is a second voice.\n\n00:00:35,340 --> 00:00:39,779 [Speaker 2]\n\nThis is a test video. Finally, a third voice.\n\n00:00:49,799 --> 00:00:54,840 [Speaker 3]\n\nThis is a test video. It has multiple speakers and background music.\n\n```\n\ni.e. 4 distinct sentences spoken by different speakers, without any overlap.\n\n`diarize(audio, num\\_speakers=4)` produced the following result:\n\n```\n\n[6.1s - 7.3s] SPEAKER\\_02\n\n[6.7s - 7.9s] SPEAKER\\_03\n\n[7.3s - 8.5s] SPEAKER\\_02\n\n[7.9s - 9.1s] SPEAKER\\_03\n\n[20.8s - 24.5s] SPEAKER\\_00\n\n[35.3s - 36.9s] SPEAKER\\_00\n\n[37.4s - 38.2s] SPEAKER\\_01\n\n[38.6s - 39.8s] SPEAKER\\_00\n\n[49.7s - 54.1s] SPEAKER\\_01\n\n[53.5s - 54.9s] SPEAKER\\_02\n\n```\n\nLooks like the clustering failed?\n\nloookashow\n\n\n\n 8mo ago\n\nHi! Thanks for testing and sharing the results! I've never tested the library with background music; I use it for work calls. Does the music play all the time in the test video?\n\nMultiheadAttention\n\n\n 8mo ago\n\nSorry, the transcript is misleading. The audio does not really have a music. It's just a clean speech without any background noise/music.\n\nOk\\_Prior2496\n\n\n 7mo ago \n\n\n\n\nEdited  7mo ago\n\nHey, great work. Even I am trying to work on speaker diarization. The main problem I am facing is female speakers with very similar voice speaking in non English languages, it’s very hard to differentiate. Does your model perform well in this case? And also how well does it do in the case of high overlapping of speakers in the audio ? Thank you.\n\nApprehensive\\_Try8499\n\n\n 7mo ago\n\ni dont know if i did something wrong but there were constant errors about dll and all stuff.. is it because there are version requirement???",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://pyannote.ai/blog/how-we-built-streaming-diarization",
+        "canonical_url": "https://pyannote.ai/blog/how-we-built-streaming-diarization",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://pyannote.ai/blog/how-we-built-streaming-diarization#group-0",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://pyannote.ai/blog/how-we-built-streaming-diarization",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "pyannote.ai",
+        "primary_source_hints": []
+      },
+      {
+        "index": 1,
+        "url": "https://www.assemblyai.com/blog/top-speaker-diarization-libraries-and-apis",
+        "canonical_url": "https://assemblyai.com/blog/top-speaker-diarization-libraries-and-apis",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://assemblyai.com/blog/top-speaker-diarization-libraries-and-apis#group-1",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.assemblyai.com/blog/top-speaker-diarization-libraries-and-apis",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "assemblyai.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 2,
+        "url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
+        "canonical_url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://huggingface.co/pyannote/speaker-diarization-3.1#group-2",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/pyannote/speaker-diarization-3.1",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 6,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 3,
+        "url": "https://arxiv.org/html/2509.26177v1",
+        "canonical_url": "https://arxiv.org/html/2509.26177v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2509.26177#group-3",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2509.26177v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 4,
+        "url": "https://docs.vast.ai/examples/transcription/speaker-diarization-pyannote",
+        "canonical_url": "https://docs.vast.ai/examples/transcription/speaker-diarization-pyannote",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://docs.vast.ai/examples/transcription/speaker-diarization-pyannote#group-4",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://docs.vast.ai/examples/transcription/speaker-diarization-pyannote",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "docs.vast.ai",
+        "primary_source_hints": [
+          "documentation"
+        ]
+      },
+      {
+        "index": 5,
+        "url": "https://doi.org/10.48550/arxiv.2610.02941",
+        "canonical_url": "https://doi.org/10.48550/arxiv.2610.02941",
+        "status": "rejected",
+        "reason": "publication_duplicate",
+        "publication_key": "arxiv:2610.02941#group-5",
+        "dedup_basis": "explicit",
+        "mirror_of": "https://arxiv.org/html/2610.02941",
+        "selected_group": "https://arxiv.org/html/2610.02941",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "doi.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 6,
+        "url": "https://reddit.com/r/speechtech/comments/1rit76u/i_built_a_cpuonly_speaker_diarization_library_it",
+        "canonical_url": "https://reddit.com/r/speechtech/comments/1rit76u/i_built_a_cpuonly_speaker_diarization_library_it",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://reddit.com/r/speechtech/comments/1rit76u/i_built_a_cpuonly_speaker_diarization_library_it#group-6",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://reddit.com/r/speechtech/comments/1rit76u/i_built_a_cpuonly_speaker_diarization_library_it",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "reddit.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 7,
+        "url": "https://huggingface.co/litert-community/Speaker-Diarization-LiteRT/blob/2aa6a351a08cfdaa09133a707eac0642ddba91a4/README.md",
+        "canonical_url": "https://huggingface.co/litert-community/Speaker-Diarization-LiteRT/blob/2aa6a351a08cfdaa09133a707eac0642ddba91a4/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/litert-community/Speaker-Diarization-LiteRT/blob/2aa6a351a08cfdaa09133a707eac0642ddba91a4/README.md#group-7",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/litert-community/Speaker-Diarization-LiteRT/blob/2aa6a351a08cfdaa09133a707eac0642ddba91a4/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 8,
+        "url": "https://github.com/ekhodzitsky/polyvoice/blob/master/docs/COMPETITORS.md",
+        "canonical_url": "https://github.com/ekhodzitsky/polyvoice/blob/master/docs/COMPETITORS.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/ekhodzitsky/polyvoice/blob/master/docs/COMPETITORS.md#group-8",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/ekhodzitsky/polyvoice/blob/master/docs/COMPETITORS.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository",
+          "documentation"
+        ]
+      },
+      {
+        "index": 9,
+        "url": "https://arxiv.org/html/2610.02941",
+        "canonical_url": "https://arxiv.org/html/2610.02941",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2610.02941#group-5",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2610.02941",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      }
+    ],
+    "selected": [
+      "https://huggingface.co/pyannote/speaker-diarization-3.1",
+      "https://reddit.com/r/speechtech/comments/1rit76u/i_built_a_cpuonly_speaker_diarization_library_it"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 27,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://reddit.com/r/speechtech/comments/1rit76u/i_built_a_cpuonly_speaker_diarization_library_it",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://huggingface.co/pyannote/speaker-diarization-3.1",
+        "https://reddit.com/r/speechtech/comments/1rit76u/i_built_a_cpuonly_speaker_diarization_library_it"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://huggingface.co/pyannote/speaker-diarization-3.1",
+        "https://reddit.com/r/speechtech/comments/1rit76u/i_built_a_cpuonly_speaker_diarization_library_it"
+      ],
+      "outcome": "available",
+      "error_codes": []
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [],
+  "error_codes": [],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}

@@ -1,0 +1,50 @@
+{"ts": "2026-11-16 00:28:25", "t": 1794770905.559, "type": "model_call", "role": "critic", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 26337, "out_tok": 6084, "reasoning_tok": 3455, "cost_usd": 0.0, "latency": 146.1, "finish": "stop"}
+{"ts": "2026-11-16 00:28:25", "t": 1794770905.598, "type": "phase_change", "frm": "PLAN", "to": "EXECUTE"}
+{"ts": "2026-11-16 00:28:25", "t": 1794770905.846, "type": "task_start", "task_id": "collect-sources", "goal": "Проверить актуальные внешние источники по заданию"}
+{"ts": "2026-11-16 00:30:17", "t": 1794771017.371, "type": "phase_change", "frm": "EXECUTE", "to": "VERIFY"}
+{"ts": "2026-11-16 00:30:17", "t": 1794771017.942, "type": "phase_change", "frm": "VERIFY", "to": "REPORT"}
+{"ts": "2026-11-16 00:30:17", "t": 1794771017.959, "type": "night_report", "budget_usd": 0.0, "tasks": {"collect-sources": "pending", "answer-mentor": "pending"}, "needs_human": "обнаружены изменения вне разрешённых путей; требуется проверка владельца"}
+{"ts": "2026-11-16 00:30:17", "t": 1794771017.961, "type": "phase_change", "frm": "REPORT", "to": "DONE"}
+{"ts": "2026-11-16 00:39:58", "t": 1794771598.867, "type": "model_call", "role": "critic", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 26342, "out_tok": 6118, "reasoning_tok": 3773, "cost_usd": 0.0, "latency": 85.9, "finish": "stop"}
+{"ts": "2026-11-16 00:41:35", "t": 1794771695.022, "type": "model_call", "role": "critic", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 26359, "out_tok": 6428, "reasoning_tok": 3689, "cost_usd": 0.0, "latency": 96.1, "finish": "stop"}
+{"ts": "2026-11-16 00:41:35", "t": 1794771695.062, "type": "phase_change", "frm": "PLAN", "to": "VERIFY"}
+{"ts": "2026-11-16 00:41:35", "t": 1794771695.543, "type": "phase_change", "frm": "VERIFY", "to": "REVIEW"}
+{"ts": "2026-11-16 00:42:06", "t": 1794771726.622, "type": "model_call", "role": "verifier", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 28892, "out_tok": 1160, "reasoning_tok": 790, "cost_usd": 0.0, "latency": 30.6, "finish": "stop"}
+{"ts": "2026-11-16 00:42:06", "t": 1794771726.745, "type": "verdict", "task_id": "collect-sources", "verdict": "PASS", "reason": "Все восемь тем research_policy покрыты первичными источниками с цитатами: субтитры для очков/доступность (AirCaps, AR-captioning), русское/многоязычное потоковое ASR (Golos, asr_eval, GigaAM/onnx-asr,", "verify_pass": true}
+{"ts": "2026-11-16 00:42:06", "t": 1794771726.746, "type": "task_end", "task_id": "collect-sources", "status": "done", "iter": 1}
+{"ts": "2026-11-16 00:42:06", "t": 1794771726.756, "type": "phase_change", "frm": "REVIEW", "to": "MANAGER"}
+{"ts": "2026-11-16 00:42:06", "t": 1794771726.797, "type": "phase_change", "frm": "MANAGER", "to": "EXECUTE"}
+{"ts": "2026-11-16 00:42:07", "t": 1794771727.163, "type": "task_start", "task_id": "answer-mentor", "goal": "Здравствуйте, прошу сделать литературный обзор, что было сделано по Вашей теме до Вас.\n\nТогда далее будет проще сравнивать Ваши результаты с аналогами, если они есть."}
+{"ts": "2026-11-16 00:42:07", "t": 1794771727.646, "type": "model_fail", "role": "executor", "provider": "chatgpt", "kind": "context", "error": "ChatGPT input exceeds conservative budget; split task", "cost_usd": 0.0, "in_tok": 0, "out_tok": 0, "attempt": 2}
+{"ts": "2026-11-16 00:42:42", "t": 1794771762.051, "type": "model_call", "role": "executor", "provider": "deepseek1017", "model": "deepseek/deepseek-v4.1-flash-1017", "in_tok": 57822, "out_tok": 11516, "reasoning_tok": 0, "cost_usd": 0.00784, "latency": 34.4, "finish": "stop"}
+{"ts": "2026-11-16 00:42:42", "t": 1794771762.217, "type": "phase_change", "frm": "EXECUTE", "to": "VERIFY"}
+{"ts": "2026-11-16 00:42:42", "t": 1794771762.577, "type": "phase_change", "frm": "VERIFY", "to": "REVIEW"}
+{"ts": "2026-11-16 00:42:42", "t": 1794771762.663, "type": "phase_change", "frm": "REVIEW", "to": "EXECUTE"}
+{"ts": "2026-11-16 00:42:43", "t": 1794771763.296, "type": "model_fail", "role": "executor", "provider": "chatgpt", "kind": "context", "error": "ChatGPT input exceeds conservative budget; split task", "cost_usd": 0.0, "in_tok": 0, "out_tok": 0, "attempt": 3}
+{"ts": "2026-11-16 00:42:43", "t": 1794771763.297, "type": "provider_disabled", "provider": "chatgpt", "reason": "ChatGPT input exceeds conservative budget; split task"}
+{"ts": "2026-11-16 00:43:11", "t": 1794771791.848, "type": "model_call", "role": "executor", "provider": "deepseek1017", "model": "deepseek/deepseek-v4.1-flash-1017", "in_tok": 58042, "out_tok": 10243, "reasoning_tok": 0, "cost_usd": 0.01782, "latency": 28.5, "finish": "stop"}
+{"ts": "2026-11-16 00:43:11", "t": 1794771791.952, "type": "phase_change", "frm": "EXECUTE", "to": "VERIFY"}
+{"ts": "2026-11-16 00:43:12", "t": 1794771792.333, "type": "phase_change", "frm": "VERIFY", "to": "REVIEW"}
+{"ts": "2026-11-16 00:43:12", "t": 1794771792.416, "type": "phase_change", "frm": "REVIEW", "to": "EXECUTE"}
+{"ts": "2026-11-16 00:43:41", "t": 1794771821.664, "type": "model_call", "role": "executor", "provider": "deepseek1017", "model": "deepseek/deepseek-v4.1-flash-1017", "in_tok": 58339, "out_tok": 8377, "reasoning_tok": 0, "cost_usd": 0.00954, "latency": 28.8, "finish": "stop"}
+{"ts": "2026-11-16 00:44:48", "t": 1794771888.829, "type": "model_call", "role": "executor", "provider": "deepseek1017", "model": "deepseek/deepseek-v4.1-flash-1017", "in_tok": 58389, "out_tok": 12774, "reasoning_tok": 0, "cost_usd": 0.01422, "latency": 66.7, "finish": "stop"}
+{"ts": "2026-11-16 00:44:48", "t": 1794771888.937, "type": "phase_change", "frm": "EXECUTE", "to": "VERIFY"}
+{"ts": "2026-11-16 00:44:49", "t": 1794771889.32, "type": "phase_change", "frm": "VERIFY", "to": "REVIEW"}
+{"ts": "2026-11-16 00:44:49", "t": 1794771889.407, "type": "phase_change", "frm": "REVIEW", "to": "EXECUTE"}
+{"ts": "2026-11-16 00:44:49", "t": 1794771889.553, "type": "task_end", "task_id": "answer-mentor", "status": "failed", "reason": "итерации исчерпаны", "iter": 4}
+{"ts": "2026-11-16 00:44:49", "t": 1794771889.562, "type": "phase_change", "frm": "EXECUTE", "to": "MANAGER"}
+{"ts": "2026-11-16 00:44:49", "t": 1794771889.604, "type": "phase_change", "frm": "MANAGER", "to": "REPORT"}
+{"ts": "2026-11-16 00:44:49", "t": 1794771889.615, "type": "night_report", "budget_usd": 0.0494, "tasks": {"collect-sources": "done", "answer-mentor": "failed"}, "needs_human": null}
+{"ts": "2026-11-16 00:44:49", "t": 1794771889.617, "type": "phase_change", "frm": "REPORT", "to": "DONE"}
+{"ts": "2026-11-16 02:12:57", "t": 1794777177.622, "type": "model_call", "role": "critic", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 26786, "out_tok": 6198, "reasoning_tok": 3542, "cost_usd": 0.0, "latency": 82.8, "finish": "stop"}
+{"ts": "2026-11-16 02:12:57", "t": 1794777177.63, "type": "phase_change", "frm": "PLAN", "to": "REPORT"}
+{"ts": "2026-11-16 02:12:57", "t": 1794777177.644, "type": "night_report", "budget_usd": 0.0494, "tasks": {"collect-sources": "done", "answer-mentor": "pending"}, "needs_human": "план не одобрен критиком: План восстановления v8 по существу годится: сбор sources-1..11 закрыт, 12 запросов покрывают все 8 тем research_policy, лимиты времени/денег в норме. Блокирующее замечание одно: answer-mentor стартует как iter 4 при машинном счётчике answer used=4/remaining=0 — план обязан явно привязать этот запуск к уже зафиксированной 4-й попытке и описать поведение при провале, иначе есть риск превышения неизменяемого бюджета попыток."}
+{"ts": "2026-11-16 02:12:57", "t": 1794777177.644, "type": "phase_change", "frm": "REPORT", "to": "DONE"}
+{"ts": "2026-11-16 09:38:34", "t": 1794803914.412, "type": "model_call", "role": "critic", "provider": "chatgpt_critic", "model": "gpt-6.1-sol", "in_tok": 27099, "out_tok": 1558, "reasoning_tok": 420, "cost_usd": 0, "latency": 53.7, "finish": "stop"}
+{"ts": "2026-11-16 09:38:34", "t": 1794803914.443, "type": "phase_change", "frm": "PLAN", "to": "VERIFY"}
+{"ts": "2026-11-16 09:38:34", "t": 1794803914.851, "type": "phase_change", "frm": "VERIFY", "to": "REVIEW"}
+{"ts": "2026-11-16 09:39:15", "t": 1794803955.486, "type": "model_call", "role": "verifier", "provider": "kimi_pro", "model": "kimi-for-coding", "in_tok": 40037, "out_tok": 1364, "reasoning_tok": 1049, "cost_usd": 0.0, "latency": 40.5, "finish": "stop"}
+{"ts": "2026-11-16 09:39:15", "t": 1794803955.562, "type": "task_end", "task_id": "answer-mentor", "status": "partial", "iter": 4}
+{"ts": "2026-11-16 09:39:15", "t": 1794803955.563, "type": "phase_change", "frm": "REVIEW", "to": "REPORT"}
+{"ts": "2026-11-16 09:39:15", "t": 1794803955.585, "type": "night_report", "budget_usd": 0.0494, "tasks": {"collect-sources": "done", "answer-mentor": "partial"}, "needs_human": "Сохранён проверенный частичный материал; поручение не выполнено полностью"}
+{"ts": "2026-11-16 09:39:15", "t": 1794803955.586, "type": "phase_change", "frm": "REPORT", "to": "DONE"}

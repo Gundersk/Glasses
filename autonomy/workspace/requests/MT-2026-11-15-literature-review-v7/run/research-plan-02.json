@@ -1,0 +1,15 @@
+{
+  "request_sha256": "9cb0ac979ec5f33d25047a281ccc85cfee9722ada10ca482330f5de5a6c11133",
+  "previous_sha256": "0e5090aa468e0116acf1c13df900c51a5e68d903ba79c84e2549d99625d9dfde",
+  "queries": [
+    "smart glasses live captions deaf hard of hearing speaker identification research study accessibility products official",
+    "CHiME-8 MMCSG speaker attributed ASR online offline diarization cpWER WDER DER audio visual active speaker detection benchmark papers",
+    "Russian streaming speech recognition ASR benchmark WER latency dataset Vosk sherpa-onnx model code weights data licenses hardware official documentation",
+    "CHiME-8 MMCSG speaker-attributed ASR official challenge page cpWER WDER definition results",
+    "streaming diarization comparison pyannote speaker-diarization-3.1 sherpa-onnx streaming zipformer CPU hardware requirements latency"
+  ],
+  "reason": "Прочитанные страницы покрывают очковые субтитры (hla-fl.org) и аудиовизуальную диаризацию (MISP 2022), частично — потоковый русский ASR (Vosk ru streaming, WER 11.3, apache-2.0). Не покрыты ключевые классы из research_policy: end-to-end speaker-attributed ASR и метрики cpWER/WDER (CHiME-8/MMCSG — целевые URL недоступны), модульные ASR+диаризация как сравнение 2–3 готовых инструментов, требования к оборудованию. Остаются 3 резервных запроса и один followup-раунд, лимиты не исчерпаны, поэтому до написания обзора нужен добор именно непокрытых классов.",
+  "kind": "followup",
+  "author_model": "kimi-for-coding",
+  "sha256": "7772fbab86c9efa5d616dddcb9f9ddc6c02e023fbd8fa8383a89172f62755ac1"
+}

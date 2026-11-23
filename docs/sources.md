@@ -2,7 +2,56 @@
 
 Правило: каждый источник — с датой обращения, версией и лицензией. Если лицензия не проверена, писать «не проверена». Не смешивать источник и собственный результат.
 
+## Обзор v8: принятый частичный материал,16.11.2026
+
+Основа — `reports/mentor/MT-2026-11-15-literature-review-v8/claims.json` и
+сохранённые `sources-0..11.md.json` в requestworkspace. Проверены буквальные
+цитаты и выполнено semantic REVIEW=PARTIAL; это не полное чтение всех статей и
+не подтверждение всех функций продукта. Код/веса/данные лицензируются отдельно;
+права ниже не прошли полноценный аудит. Дата ниже — наш проход16.11; при
+архивном reuse исходная дата и provenance остаются в source.retrieval, это не
+свежий поиск страницы. Получено20 страниц, цитируется19URL; их число не метрика
+научной достаточности. Сводка доказательств: `docs/audits/2026-11-16/v8-accepted-partial.json`.
+
+| ID | URL | Что подтверждает / claim | Дата | Версия | Лицензия | Статус |
+|---|---|---|---|---|---|---|
+| S086 | https://aircaps.com | Заявления продавца о captions/latency/speaker identification, C01–C02; не независимые метрики | 2026-11-16 | Страница на дату извлечения | Не проверена | Маркетинг, фрагменты проверены |
+| S087 | https://arxiv.org/pdf/2504.17171 | Описание AR-интерфейса на Unity с контекстными подсказками, C03 | 2026-11-16 | arXiv2504.17171; точная версия/год публикации не установлены | Не проверена | Фрагменты, не доказательство эффективности |
+| S088 | https://www.isca-archive.org/interspeech_2021/karpov21_interspeech.pdf | Описание корпуса Golos, C04; freely available не заменяет лицензию | 2026-11-16 | Interspeech2021 PDF | Код/веса/данные отдельно не проверены | Фрагменты статьи |
+| S089 | https://arxiv.org/pdf/2601.20992 | Назначение asr_eval, C05 | 2026-11-16 | arXiv2601.20992; ревизия не установлена | Не проверена | Фрагменты, не наши результаты |
+| S090 | https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html | Английская Nemotron streaming и варианты chunk, C06; не доказательство русского режима | 2026-11-16 | Точная ревизия страницы не установлена | Код/веса отдельно не проверены | Документация |
+| S091 | https://pypi.org/project/onnx-asr/0.7.0/ | Обёртка ONNX, перечисленные модели и batch, C07; потоковость здесь не доказана | 2026-11-16 | onnx-asr0.7.0 | Код/веса отдельно не проверены | Документация версии |
+| S092 | https://arxiv.org/pdf/2202.00842v2 | Подход t-SOT, C08 | 2026-11-16 | arXiv2202.00842v2 | Не проверена | Фрагменты статьи |
+| S093 | https://arxiv.org/html/2507.18446v1 | Streaming Sortformer и AOSC, C09–C10 | 2026-11-16 | arXiv2507.18446v1 | Код/веса/данные отдельно не проверены | Фрагменты статьи |
+| S094 | https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone | Описание русских диалогов/разметки, C11; пригодность и права не установлены | 2026-11-16 | Commit не зафиксирован | Данные не проверены; не считать свободными | Описание поставщика |
+| S095 | https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone | Описание русских диалогов/разметки, C12 | 2026-11-16 | Commit не зафиксирован | Данные не проверены; не считать свободными | Описание поставщика |
+| S096 | https://github.com/TaoRuijie/TalkNet-ASD/tree/main | Описание TalkNet и опубликованные AVA mAP, C13–C14; не наш запуск | 2026-11-16 | main; commit не зафиксирован | Код/веса/AVA отдельно не проверены | README-фрагменты |
+| S097 | https://arxiv.org/html/2508.10580 | Ограничения конкретных ASD-подходов в egocentric-условиях, C15 | 2026-11-16 | arXiv2508.10580; ревизия не установлена | Не проверена | Не общий запрет ASD на очках |
+| S098 | https://arxiv.org/html/2307.11394v3 | Назначение MeetEval и семейства метрик, C16 | 2026-11-16 | arXiv2307.11394v3 | Не проверена | Scorer, не языковая ASR-модель |
+| S099 | https://github.com/fgnt/meeteval | Реализованные метрики/collar, C17 | 2026-11-16 | Commit не зафиксирован | Код не проверен | README, нормализация русского отдельно |
+| S100 | https://www.reddit.com/r/hardofhearing/comments/viosgh/goodbad_live_captioning_need_your_insight/ | Наличие одного индивидуального мнения, C18 | 2026-11-16 | Сохранённый фрагмент треда | Не проверена | Не научное обоснование порогов |
+| S101 | https://picovoice.ai/products/voice/streaming-speech-to-text/ | Заявления Cheetah о качестве, C19 | 2026-11-16 | Ревизия страницы не установлена | SDK/модели/условия использования не проверены | Маркетинг; несопоставимо с нашими WER |
+| S102 | https://www.appliedbrainresearch.com/speech-to-text | Заявление о latency edge-ASR, C20 | 2026-11-16 | Ревизия не установлена | Не проверена | Маркетинг; определение задержки ограничено |
+| S103 | https://arxiv.org/html/2603.06373v2 | DASHA как модульный каскад, C21; потоковость не подтверждена | 2026-11-16 | arXiv2603.06373v2 | Код/веса/данные отдельно не проверены | Фрагменты статьи, не end-to-end система |
+| S104 | https://huggingface.co/pyannote/speaker-diarization | Условия доступа и опубликованный RTF на V100/CPU, C22–C23 | 2026-11-16 | Revision/model version не зафиксированы | Код/веса/данные отдельно не проверены; gated conditions | Model card; не наш CPU-замер |
+
 ## Шаблон
+
+### S105. Контракт установленного OpenCode API,16.11.2026
+
+- Источник: штатный аутентифицированный `opencode api get /openapi.json`;
+  справочная точка https://opencode.ai/docs/api .
+- Версия схемы: `opencode HttpApi`,0.0.1, experimental selected instance routes;
+  не путать с версией всего приложения. Лицензия API-документации не проверена.
+- Подтверждает: POST `/api/session` agent/model/location; POST
+  `/api/session/{sessionID}/prompt` text/queue/resume и Inbox.User ACK;
+  GET session/message и session-info, native idle/assistant/error/retryAfterMs;
+  POST interrupt. Не `/generate` для primary tools-вызова.
+- Snapshot: docs/raw/opencode-openapi-2026-11-16.json (не коммитится), SHA256
+  e753e8f3c34bf189cfcf603d59c2b91e7cd155ce47702d96adca260c4bb57f14.
+- Локально прочитана JSON-схема, модели не запускались при извлечении. Отдельный
+  read-only model preflight показал configured Kimi enabled с явно нулевыми
+  ценовыми полями; это не измерение остатка квоты и не гарантия биллинга.
 
 ### Valyu и локальный аудит, 15.11.2026
 

@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"CHiME-8 MMCSG speaker attributed ASR online offline diarization cpWER WDER DER audio visual active speaker detection benchmark papers\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7",
+  "command_sha256": "b62bdf0f3bd1363095c8676ef1f34dc895b20ad75846593cd62768b3e05e14bc",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794761827864698800,
+  "finished_ns": 1794761841851847800,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215645-f064a88351ef\\command-001.stdout.txt",
+    "status": "file",
+    "sha256": "fad33d840964168ff3dbd428854f58d88f27f3f9d18bfa25790537f19939d2b5",
+    "size": 194,
+    "mtime_ns": 1794761841852857000
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215645-f064a88351ef\\command-001.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794761841858845400
+  }
+}

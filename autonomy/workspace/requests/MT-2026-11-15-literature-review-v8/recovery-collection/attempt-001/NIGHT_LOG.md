@@ -1,0 +1,114 @@
+- `2026-11-16 00:25:59` **PLAN**
+- `2026-11-16 00:25:59` план с диска: перегенерация не нужна, проверяю критиком
+- `2026-11-16 00:28:25` critic: kimi_pro ok in=26337 out=6084 reasoning=3455 cost=$0.0000 lat=146.1s
+- `2026-11-16 00:28:25` критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\critique.md
+- `2026-11-16 00:28:25` критик: approve (раундов 1, замечаний 3)
+- `2026-11-16 00:28:25` ✔ план построен: 2 задач: collect-sources->MT-2026-11-15-literature-review-v8, answer-mentor->MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:28:25` **EXECUTE задача=collect-sources**
+- `2026-11-16 00:28:25` summary: утверждённый протокол без LLM
+- `2026-11-16 00:28:25` $ python -m autonomy.research "smart glasses live captions XRAI AirCaps Even Realities official documentation supported languages speaker identification" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:28:32` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-1.md (ссылок: 2)
+
+- `2026-11-16 00:28:32` $ python -m autonomy.research "Russian multilingual streaming speech recognition benchmark WER latency datasets research paper" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:28:45` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-2.md (ссылок: 2)
+
+- `2026-11-16 00:28:45` $ python -m autonomy.research "streaming ASR sherpa-onnx Vosk NVIDIA NeMo official documentation hardware requirements code model license" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:28:51` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-3.md (ссылок: 2)
+
+- `2026-11-16 00:28:51` $ python -m autonomy.research "streaming speaker attributed speech recognition t-SOT SURT serialized output training original paper" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:29:02` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-4.md (ссылок: 2)
+
+- `2026-11-16 00:29:02` $ python -m autonomy.research "online offline speaker diarization EEND diart Sortformer speaker label stability original paper" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:29:08` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-5.md (ссылок: 2)
+
+- `2026-11-16 00:29:08` $ python -m autonomy.research "Russian conversational speech corpus speaker diarization transcripts dataset license" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:29:15` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-6.md (ссылок: 2)
+
+- `2026-11-16 00:29:15` $ python -m autonomy.research "audiovisual active speaker detection TalkNet Light-ASD AVA original papers captions" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:29:24` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-7.md (ссылок: 2)
+
+- `2026-11-16 00:29:24` $ python -m autonomy.research "speaker attributed transcription cpWER tcpWER WDER DER definitions evaluation original papers MeetEval" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:29:45` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-8.md (ссылок: 2)
+
+- `2026-11-16 00:29:45` $ python -m autonomy.research "live caption latency accuracy deaf hard of hearing comprehension user study" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:30:01` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-9.md (ссылок: 2)
+
+- `2026-11-16 00:30:01` $ python -m autonomy.research "on-device cloud edge hybrid speech recognition diarization real-time captions research latency privacy" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:30:10` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-10.md (ссылок: 2)
+
+- `2026-11-16 00:30:10` $ python -m autonomy.research "speech recognition diarization pretrained model weights code dataset licenses official documentation" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:30:17` ✔ rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-11.md (ссылок: 2)
+
+- `2026-11-16 00:30:17` **VERIFY задача=collect-sources**
+- `2026-11-16 00:30:17` verify: pass=False (collect-sources-1794771017926515100-0cd1933e.json)
+- `2026-11-16 00:30:17` **REPORT**
+- `2026-11-16 00:30:17` ✔ отчёт: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\reports\20261116.md (и report.md)
+- `2026-11-16 00:30:17` ✔ ночь завершена: бюджет $0.000, задачи: collect-sources=pending, answer-mentor=pending
+- `2026-11-16 00:38:32` **PLAN**
+- `2026-11-16 00:38:32` план с диска: перегенерация не нужна, проверяю критиком
+- `2026-11-16 00:39:58` critic: kimi_pro ok in=26342 out=6118 reasoning=3773 cost=$0.0000 lat=85.9s
+- `2026-11-16 00:39:58` ⚠ критик вернул невалидный ответ — повторю один раз
+- `2026-11-16 00:41:35` critic: kimi_pro ok in=26359 out=6428 reasoning=3689 cost=$0.0000 lat=96.1s
+- `2026-11-16 00:41:35` критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\critique.md
+- `2026-11-16 00:41:35` критик: approve (раундов 1, замечаний 3)
+- `2026-11-16 00:41:35` ✔ план построен: 2 задач: collect-sources->MT-2026-11-15-literature-review-v8, answer-mentor->MT-2026-11-15-literature-review-v8
+- `2026-11-16 00:41:35` **VERIFY задача=collect-sources**
+- `2026-11-16 00:41:35` verify: pass=True (collect-sources-1794771695533601300-7a09c4db.json)
+- `2026-11-16 00:41:35` **REVIEW задача=collect-sources**
+- `2026-11-16 00:42:06` verifier: kimi_pro ok in=28892 out=1160 reasoning=790 cost=$0.0000 lat=30.6s
+- `2026-11-16 00:42:06` вердикт контролёра: PASS — Все восемь тем research_policy покрыты первичными источниками с цитатами: субтитры для очков/доступность (AirCaps, AR-captioning), русское/многоязычное потоковое ASR (Golos, asr_eval, GigaAM/onnx-asr,
+- `2026-11-16 00:42:07` **EXECUTE задача=answer-mentor**
+- `2026-11-16 00:42:07` ⚠ executor: chatgpt -> ChatGPT input exceeds conservative budget; split task
+- `2026-11-16 00:42:42` executor: deepseek1017 ok in=57822 out=11516 reasoning=0 cost=$0.0078 lat=34.4s
+- `2026-11-16 00:42:42` записан reports/mentor/MT-2026-11-15-literature-review-v8/claims.json (15550 симв.)
+- `2026-11-16 00:42:42` записан reports/mentor/MT-2026-11-15-literature-review-v8/decision.json (7575 симв.)
+- `2026-11-16 00:42:42` записан reports/mentor/MT-2026-11-15-literature-review-v8/response.md (9823 симв.)
+- `2026-11-16 00:42:42` summary: Пишу черновик ответа ментору по литературному обзору v8: response.md, claims.json, decision.json в reports/mentor/MT-2026-11-15-literature-review-v8. Использую только видимые фрагменты sources-*.md.json; часть тем остаётся непокрытой, поэтому completion_status=partial и явные gaps. Канонические доку
+- `2026-11-16 00:42:42` **VERIFY задача=answer-mentor**
+- `2026-11-16 00:42:42` verify: pass=False (answer-mentor-1794771762562521900-5353fcbe.json)
+- `2026-11-16 00:42:42` **REVIEW задача=answer-mentor**
+- `2026-11-16 00:42:43` ⚠ executor: chatgpt -> ChatGPT input exceeds conservative budget; split task
+- `2026-11-16 00:42:43` ⚠ провайдер chatgpt отключён до утра: ChatGPT input exceeds conservative budget; split task
+- `2026-11-16 00:43:11` executor: deepseek1017 ok in=58042 out=10243 reasoning=0 cost=$0.0178 lat=28.5s
+- `2026-11-16 00:43:11` записан reports/mentor/MT-2026-11-15-literature-review-v8/response.md (12156 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004311\reports\mentor\MT-2026-11-15-literature-review-v8\response.md
+- `2026-11-16 00:43:11` записан reports/mentor/MT-2026-11-15-literature-review-v8/claims.json (8847 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004311\reports\mentor\MT-2026-11-15-literature-review-v8\claims.json
+- `2026-11-16 00:43:11` записан reports/mentor/MT-2026-11-15-literature-review-v8/decision.json (7598 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004311\reports\mentor\MT-2026-11-15-literature-review-v8\decision.json
+- `2026-11-16 00:43:11` summary: Пишу три файла черновика: response.md (структурированный обзор по 8 темам с claim ID и URL), claims.json (supported только с точными цитатами из видимого excerpts sources-*.md.json, остальное unverified), decision.json с обязательным strategic_assessment и coverage по каждой теме. Ответ — ЧАСТИЧНЫЙ 
+- `2026-11-16 00:43:11` **VERIFY задача=answer-mentor**
+- `2026-11-16 00:43:12` verify: pass=False (answer-mentor-1794771792324214300-742c4fe9.json)
+- `2026-11-16 00:43:12` **REVIEW задача=answer-mentor**
+- `2026-11-16 00:43:41` executor: deepseek1017 ok in=58339 out=8377 reasoning=0 cost=$0.0095 lat=28.8s
+- `2026-11-16 00:44:48` executor: deepseek1017 ok in=58389 out=12774 reasoning=0 cost=$0.0142 lat=66.7s
+- `2026-11-16 00:44:48` записан reports/mentor/MT-2026-11-15-literature-review-v8/claims.json (12709 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004448\reports\mentor\MT-2026-11-15-literature-review-v8\claims.json
+- `2026-11-16 00:44:48` записан reports/mentor/MT-2026-11-15-literature-review-v8/decision.json (6800 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004448\reports\mentor\MT-2026-11-15-literature-review-v8\decision.json
+- `2026-11-16 00:44:48` записан reports/mentor/MT-2026-11-15-literature-review-v8/response.md (17205 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004448\reports\mentor\MT-2026-11-15-literature-review-v8\response.md
+- `2026-11-16 00:44:48` summary: Пишу черновик ответа ментору по литературному обзору v8: response.md, claims.json, decision.json. Исправляю адресную ошибку прошлой итерации — URL TalkNet (C13/C14) должен присутствовать в response.md. Все supported-claims опираются на точные видимые цитаты из sources-*.md.json.
+- `2026-11-16 00:44:48` **VERIFY задача=answer-mentor**
+- `2026-11-16 00:44:49` verify: pass=False (answer-mentor-1794771889306147500-29700cf6.json)
+- `2026-11-16 00:44:49` **REVIEW задача=answer-mentor**
+- `2026-11-16 00:44:49` ⚠ answer-mentor: исчерпаны итерации (4)
+- `2026-11-16 00:44:49` **REPORT**
+- `2026-11-16 00:44:49` ✔ отчёт: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\reports\20261116.md (и report.md)
+- `2026-11-16 00:44:49` ✔ ночь завершена: бюджет $0.049, задачи: collect-sources=done, answer-mentor=failed
+- `2026-11-16 02:11:34` **PLAN**
+- `2026-11-16 02:11:34` план с диска: перегенерация не нужна, проверяю критиком
+- `2026-11-16 02:12:57` critic: kimi_pro ok in=26786 out=6198 reasoning=3542 cost=$0.0000 lat=82.8s
+- `2026-11-16 02:12:57` критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\critique.md
+- `2026-11-16 02:12:57` ✖ план не получил валидное одобрение критика
+- `2026-11-16 02:12:57` **REPORT**
+- `2026-11-16 02:12:57` ✔ отчёт: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\reports\20261116.md (и report.md)
+- `2026-11-16 02:12:57` ✔ ночь завершена: бюджет $0.049, задачи: collect-sources=done, answer-mentor=pending
+- `2026-11-16 09:37:40` **PLAN**
+- `2026-11-16 09:37:40` план с диска: перегенерация не нужна, проверяю критиком
+- `2026-11-16 09:38:34` critic: chatgpt_critic ok in=27099 out=1558 reasoning=420 cost=$0.0000 lat=53.7s
+- `2026-11-16 09:38:34` критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\critique.md
+- `2026-11-16 09:38:34` критик: approve (раундов 1, замечаний 0)
+- `2026-11-16 09:38:34` ✔ план построен: 2 задач: collect-sources->MT-2026-11-15-literature-review-v8, answer-mentor->MT-2026-11-15-literature-review-v8
+- `2026-11-16 09:38:34` **VERIFY задача=answer-mentor**
+- `2026-11-16 09:38:34` verify: pass=True (answer-mentor-1794803914826394700-8542b1f5.json)
+- `2026-11-16 09:38:34` **REVIEW задача=answer-mentor**
+- `2026-11-16 09:39:15` verifier: kimi_pro ok in=40037 out=1364 reasoning=1049 cost=$0.0000 lat=40.5s
+- `2026-11-16 09:39:15` вердикт контролёра: PARTIAL — Частичный материал корректен: все 23 claims имеют точные цитаты из сохранённых источников, матрица coverage покрывает все 8 тем с честными gap (темы 2, 3, 6, 7), completion_status=partial и ограничени
+- `2026-11-16 09:39:15` **REPORT**
+- `2026-11-16 09:39:15` ✔ отчёт: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\reports\20261116.md (и report.md)
+- `2026-11-16 09:39:15` ✔ ночь завершена: бюджет $0.049, задачи: collect-sources=done, answer-mentor=partial

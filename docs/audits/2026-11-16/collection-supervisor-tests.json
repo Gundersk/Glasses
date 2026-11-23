@@ -1,0 +1,157 @@
+{
+  "closes": [
+    "LG-2026-11-16-01",
+    "LG-2026-11-16-02"
+  ],
+  "created": "2026-11-16T00:24:43.340819+05:00",
+  "scope": "offline only; fixture subprocess writes cache, virtual 5h clock; no live search/models",
+  "runs": [
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "collection-supervisor-tests-0.log",
+      "sha256": "1c60dec2fee42479408c20fb544b6d10bbbb53c34b0d038f1d2e1c153fd1cc60"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "autonomy/tests/test_critic_search.py"
+      ],
+      "returncode": 0,
+      "log": "collection-supervisor-tests-1.log",
+      "sha256": "55b41b96b89a8a54c6a86ee89e7496b1db3777cee1b783f948cb149b58fb7fe4"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "autonomy/tests/test_noise_manifest_merge.py"
+      ],
+      "returncode": 0,
+      "log": "collection-supervisor-tests-2.log",
+      "sha256": "5039278e368bde630b710206f6ede3675be078c96f7a10a407fa630cc7d70b7f"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "autonomy/tests/test_plan_approval.py"
+      ],
+      "returncode": 0,
+      "log": "collection-supervisor-tests-3.log",
+      "sha256": "f848689e54605f7b571f2f54b2463e3cf9001cd64a480e44d9eec3c5d9759557"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "autonomy/tests/test_tick_budget.py"
+      ],
+      "returncode": 0,
+      "log": "collection-supervisor-tests-4.log",
+      "sha256": "8ced8ddb8ba536f1941f1763498eef1cbda02171d86558c967459ff685f90a3d"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "receipt-revalidation-tests.log",
+      "sha256": "ac0cb71ce5da63471e4d572aa72645a12f4ab72aa0e5dc8cf5957368958cb80a"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "receipt-revalidation-stop-tests.log",
+      "sha256": "f30dc6852373223efc36e452da28d32af94e58e36d3d35b2591d0ac69f8355ac"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 1,
+      "log": "document-revalidation-tests.log",
+      "sha256": "3cf519eec63208580d97c564c9835c52613ff6c621ed560e3512cb3811fc90c4"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "document-revalidation-tests-fixed.log",
+      "sha256": "0565f02bd7f323821c7ed86fccd9ecc21f29e68d984382deb543d68502c485e7"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "document-clarification-tests.log",
+      "sha256": "5af12c00691dac6ab48328bcfe1ea17ec5f3b87f516bcf60b25931cfb6e6d74d"
+    }
+  ],
+  "source_sha256": {
+    "autonomy/collection_recovery.py": "c611c1ba43922c9603938b53d8dc6ef1f3d43a37f2483b596e8d7b9044ac493e",
+    "autonomy/request_supervisor.py": "c70ae3299295305670d5f6afcd4d4502ca4b6e9ffe962121df20406600a8d044",
+    "autonomy/retrieval.py": "2efd9d9670b35b368054c3a66f190e765782672303beb1bc9214aa2f152a5208",
+    "autonomy/source_outcomes.py": "e60f1521ec41eb2768381c0ffd31a3c707e04de684943695419795c994465192",
+    "autonomy/research.py": "fc61f7908e10002e49894eec27e9b55a885ca972e04966c4b1591dc0f0836a05",
+    "autonomy/request_research.py": "1f53f84fc59a1d95642d7952791b3b185930a96dea40787a6303be0c69efba06",
+    "autonomy/runner.py": "de72d72d81e65068206996cb3798c3e26288b19edacf1763c0be7e78d53041dc",
+    "autonomy/intake.py": "1d9b335e0e54bd5f615af996e0450f86a292cfbfd4c9acf38a0197c33c51126b",
+    "autonomy/scripts/start_request.ps1": "101be61d55497b0b637d42b07ad32672d95642f43dff9177503c894873b1fb7c",
+    "autonomy/manifest.py": "92aaccee90e81ab604e1be8d82f23a6d7b83e9a0d9db51f8a41c21b07e5d71f1",
+    "autonomy/receipt_revalidation.py": "571dcf2117ccd457eeeb745d7b3f9135b9ff945df74e9826c36e18db7c123396",
+    "autonomy/document_repair.py": "cdb1dad667e48a36b0110be566b2ab69a64c9e3782e1dceb52bf3094045834f8",
+    "autonomy/document_revalidation.py": "429480c4b78ab2f931981fa934484b2fccf3d0359b9ebcc979a2437f39c6b416"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "query": "streaming speaker attributed speech recognition t-SOT SURT serialized output training original paper",
+  "accessed": "2026-11-15T19:29:02Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2202.00842v2",
+      "content": "Streaming Multi-Talker ASR with Token-Level Serialized Output Training\nNaoyuki Kanda1, Jian Wu1, Yu Wu2, Xiong Xiao1, Zhong Meng1, Xiaofei Wang1, Yashesh Gaur1,\nZhuo Chen1, Jinyu Li1, Takuya Yoshioka1\n1Microsoft Cloud+AI, USA 2Microsoft Research Asia, China\n{nakanda,wujian,yuwu1,xioxiao,zhme,xiaofewa,yagaur,zhuc,jinyli,tayoshio}@microsoft.com\nAbstract\nThis paper proposes a token-level serialized output training (t-\nSOT), a novel framework for streaming multi-talker automatic\nspeech recognition (ASR). Unlike existing streaming multi-\ntalker ASR models using multiple output layers, the t-SOT\nmodel has only a single output layer that generates recognition\ntokens (e.g., words, subwords) of multiple speakers in chrono-\nlogical order based on their emission times. A special token that\nindicates the change of “virtual” output channels is introduced\nto keep track of the overlapping utterances. Compared to the\nprior streaming multi-talker ASR models, the t-SOT model has\nthe advantages of less inference cost and a simpler model ar-\nchitecture. Moreover, in our experiments with LibriSpeechMix\nand LibriCSS datasets, the t-SOT-based transformer transducer\nmodel achieves the state-of-the-art word error rates by a signiﬁ-\ncant margin to the prior results. For non-overlapping speech, the\nt-SOT model is on par with a single-talker ASR model in terms\nof both accuracy and computational cost, opening the door for\ndeploying one model for both single- and multi-talker scenarios.\nIndex Terms: multi-talker speech recognition, serialized output\ntraining, streaming inference\n1. Introduction\nSpeech overlaps are ubiquitous in human-to-human conversa-\ntions. For example, it was reported that 6–17% of speaking\ntime was overlapped in meetings [1, 2, 3]. The overlap rate can\nbe even higher for daily conversations [4, 5, 6]. Nevertheless,\nmost of the current automatic speech recognition (ASR) sys-\ntems are designed to transcribe single-talker audio, and even a\nshort overlap period signiﬁcantly hurts the ASR accuracy [7, 8].\nA traditional approach for recognizing the overlapping speech is\nto apply speech separation, followed by applying ASR for each\nseparated signal. While shown to be effective (e.g., [4, 9, 10]),\nsuch an approach makes the entire system complicated and hard\nto optimize for the best ASR accuracy.\nTo further improve the accuracy for the multi-talker sce-\nnario, various approaches were proposed to train an ASR model\nthat can directly recognize multiple utterances from the multi-\ntalker audio. A popular approach is to use a neural network that\nhas multiple output branches to generate transcriptions for over-\nlapping speakers (e.g., [11, 12, 13, 14, 15]), where the model is\noften trained with permutation invariant training [16, 17, 18].\nAnother recently proposed approach is serialized output train-\ning (SOT) [19], which uses a model that has only a single\noutput layer. In SOT, the single output layer generates tran-\nscriptions for multiple speakers one after another, where the\nspeaker-wise transcriptions are interleaved by a special sepa-\nrator token that indicates the speaker change. The SOT-based\nASR model achieved the state-of-the-art (SOTA) word error rate\n(WER) [20, 21, 22] for various multi-talker test sets including\nLibriSpeechMix [19], LibriCSS [7] and AMI [23]. However,\nFigure 1: An overview of the token-level serialized output train-\ning for a case with up to two concurrent utterances.\nthe SOT model assumes the attention-based encoder-decoder\n(AED) [24, 25] as a backbone ASR system, which renders the\nmodel usable only for the ofﬂine (i.e. non-streaming) inference.\nA few recent studies explored the streaming multi-talker\nASR problem to transcribe each spoken word with a low latency\neven for overlapping speech. Streaming unmixing and recogni-\ntion transducer (SURT) [26] and multi-speaker recurrent neural\nnetwork transducer (MS-RNN-T) [27] were concurrently pro-\nposed based on a similar idea, where the model has two output\nbranches to generate two simultaneous transcriptions for over-\nlapping speech. However, their reported WERs still lagged far\nbehind the SOTA result of the ofﬂine SOT-model.\nIn this paper, we present token-level serialized output train-\ning (t-SOT), a novel streaming multi-talker ASR framework.\nWith t-SOT, words spoken by multiple speakers are generated\nby a single output layer in a chronological order based on their\nemission times. A special token indicating “virtual” output\nchannels is used to keep track of the transcriptions for different\nspeakers. Compared to the prior streaming multi-talker ASR\nmodels [26, 27], the t-SOT model has the advantages of less\ninference cost and a simpler model architecture. Moreover,\nour experimental results with LibriSpeechMix and LibriCSS\ndatasets show that the transformer transducer (TT) [28] trained\nwith t-SOT framework achieves a new SOTA results by a sig-\nniﬁcant margin to the prior results including the ofﬂine models.\n2. Streaming multi-talker ASR with t-SOT\n2.1. Basic t-SOT for up to two concurrent utterances\nWe ﬁrst explain the basic idea of t-SOT by assuming that the\ninput audio contains overlapping speech of up to two concurrent\nutterances as shown in Fig. 1. Note that the audio may contain\nutterances of any number of speakers as long as the number of\nconcurrent utterances is less than or equal to two.\nOur idea is to serialize transcriptions for multiple speakers\narXiv:2202.00842v2  [eess.AS]  5 Feb 2022\n\nTable 1: Comparison of representative multi-talker ASR frameworks. A preferable property in each row is presented inbold font.\nSOT [19] SURT [26], MS-RNN-T [27] t-SOT (proposed method)\nStreaming inference Not-available A vailable A vailable\nInference cost on decoder Same with single-talker model K-times∗ of single-talker model Same with single-talker model\nMax concurrent utterances Unlimited Pre-deﬁned Pre-deﬁned\nSpeaker counting A vailable Not-available Not-available\nModel architecture Same with single-talker model Multiple output branches Same with single-talker model\nRestriction on ASR-type Restricted to AED-based ASR No restriction No restriction\nAccuracy on non-overlapping audio⋄ Good Bad Good\nAccuracy on overlapping audio⋄ Good Fair Good\n∗ K is the number of output branches of the model. ⋄ Good/Fair/Bad are judged based on the results in Tables 2–4.\nAlgorithm 1 Generating a serialized transcription for a training\nsample with up to two concurrent utterances\n1: Given a speech sample with a time- and speaker-annotated tran-\nscriptionT = ( wi, ei, si)Ni=1 where wi is i-th token, and ei and\nsi are the emission time and the speaker of wi, respectively.\n2: SortT in ascending order of ei.\n3: Initialize a list of tokensW← [w1].\n4: for i in 2, ..., N do\n5: if si⁄= si−1 then\n6: Append ⟨cc⟩ toW.\n7: Append wi toW.\n8: returnW\nby sorting the recognition tokens in a chronological order. The\nalgorithm to generate the serialized transcription for a training\nsample is described in Algorithm 1. Suppose we have a training\naudio sample with a time- and speaker- annotated transcription.\nBy joining all words in all speakers’ transcriptions, we can rep-\nresent such transcription as a sequence T = ( wi, ei, si)Ni=1,\nwhere wi is the i-th token (e.g., word, subword) in the joined\nsequence, ei is the emission time (i.e. end time) of wi, and si\nis the speaker of wi (line 1). We ﬁrst sort T based on ei in\nan ascending order (line 2). The serialized transcription W is\ninitialized as a list that contains the ﬁrst token w1 inT (line\n3). We then iteratively append wi for i = 2 , ..., N while in-\nserting a special “channel change” token⟨cc⟩ if the speaker of\nthe consecutive two tokens inT are different (lines 4–7). The\nresultantW is the serialized transcription of up to two concur-\nrent utterances (line 8), which is exempliﬁed in the “serialized\ntranscription” in Fig. 1.\nWe train a streaming end-to-end (E2E) ASR model based\non the audio samples and the corresponding serialized tran-\nscriptions. Any streaming ASR models can be used, includ-\ning connectionist temporal classiﬁcation [29], RNN-T [30], and\nTT [28], without changing the structure from the conventional\nsingle-talker model. During inference, a sequence of tokens in-\ncluding⟨cc⟩ is generated in a streaming fashion, which can then\nbe reformatted to two virtual output channels by switching the\nchannel index at the recognized ⟨cc⟩ position as shown in the\n“Deserialization” process in Fig. 1. Note that the ﬁrst recog-\nnized token is always assigned to the ﬁrst virtual channel.\n2.2. Generalized t-SOT for up to M concurrent utterances\nThe idea of t-SOT can be easily extended to deal with up\nto M concurrent utterances by introducing M special tokens\n{⟨cc1⟩, ...,⟨ccM⟩}, where⟨ccm⟩ indicates that the subsequent\ntokens will be placed to the the mth virtual channel. A com-\nplete algorithm to generate the serialized transcription is shown\nin Appendix A. Note that we conducted experiments with only\nup to two concurrent utterances because (i) overlaps of more\nthan two speakers are rare in many practical scenarios [2] and\n(ii) it seems difﬁcult for humans to read more than two simulta-\nneous transcriptions in real time.\n2.3. Comparison to prior works\nTable 1 summarizes the differences between t-SOT and repre-\nsentative multi-talker ASR methods. Compared with SOT [19]\nwhich can be used only for non-streaming inference, a t-SOT\nmodel can recognize each spoken word in a streaming fashion.\nThe t-SOT model is also advantageous because the model archi-\ntecture is not restricted to the AED. On the other hand, t-SOT\nhas the limitation on the maximum number of concurrent ut-\nterances that the model can recognize. The t-SOT model also\ncannot count the number of speakers in the audio segment.\nFor streaming multi-talker ASR, the t-SOT framework has\nvarious advantages over SURT [26] and MS-RNN-T [27].\nFirstly, t-SOT requires only a single decoding process as with\nthe conventional single-talker ASR while SURT and MS-RNN-\nT require to execute the decoder multiple times (i.e., one de-\ncoder run for each output branches). Therefore, the t-SOT\nmodel fundamentally requires less computation than the prior\nmodels. Secondly, the t-SOT model architecture is much sim-\npler than SURT and MS-RNN-T because the same architecture\nas the single-talker ASR model can be used without any mod-\niﬁcation. Thirdly, our experimental results showed that the t-\nSOT-based ASR model achieved signiﬁcantly better WER than\nthe prior SOTA results for both non-overlapping and overlap-\nping speech as detailed in the next section.\n3. Experiments\nWe ﬁrst conducted an experiment by using the LibriSpeechMix\nevaluation set [19], where we limited the number of speakers in\neach audio segment to up to two. We then conducted an eval-\nuation with LibriCSS [7] where each long-form audio contains\nmany utterances from 8 speakers.\n3.1. Experiment with LibriSpeechMix\n3.1.1. Experimental settings\nAs the ﬁrst evaluation dataset, we used LibriSpeechMix [19],\nwhich is made by mixing up to three utterances randomly\nsampled from LibriSpeech [35]. In this work, we used the\nsingle-speaker (i.e. non-overlapping) evaluation set and the\ntwo-speaker-mixed evaluation set. For the two-speaker-mixed\nevaluation set, two utterances are mixed with a randomly-\ndetermined delay such that each evaluation sample contains a\npartial speaker overlaps. We evaluated the word error rate in the\nsame way as the prior work [19] did. That is, the recognition\nhypotheses (= one or two hypotheses after deserialization) and\nthe references are compared for all possible speaker permuta-\n\nTable 2: WER (%) for LirbiSpeechMix test set with various\nnon-streaming and streaming multi-talker ASR models. The\nalgorithmic latency is shown in the “Latency” column, where\n160 msec is our target conﬁguration. No language model was\nused for all results including the ones in prior works.\nModel # of\nparam.\nLatency\n(msec)\nTest WER\n1spk 2spk\n(Non-streaming Models)\nPIT LSTM-AED [19] 161M † ∞ 6.7 11.9\nSOT LSTM-AED [31] 136M ∞ 4.5 10.3\nSOT Confomer-AED [20] 129M ∞ 3.6 4.9\n(Streaming Models)\nLSTM-SURT [32] 81M † 150 - 10.3\nPIT-MS-RNN-T [27] 81M † 30 7.6 10.2\nTransformer-SURT [33] 85M † 1000 - 9.1\nPIT-MS-RNN-T [34] 81M † 30 - 8.8\nt-SOT TT-18 82M 40 5.1 8.4\nt-SOT TT-18 82M 160 4.9 6.9\nt-SOT TT-18 82M 640 4.2 6.2\nt-SOT TT-18 82M 2560 3.9 5.2\nt-SOT TT-36 139M 160 4.3 6.2\nt-SOT TT-36 139M 2560 3.3 4.4\n† Models with two output layers, for which most parameters are\nloaded and used twice in the inference.\ntions, and the speaker permutation that produces the minimum\nnumber of errors is selected to calculate the WER. A hypothesis\n(or reference) that does not have a corresponding reference (or\nhypothesis) is regarded as all insertion (or deletion) errors.\nWe simulated the training data by randomly mixing up to\ntwo utterances from “train 960” of the LibriSpeech training\ndata. In the training data generation, for each sample, we ﬁrst\nselected the number of speakers S from{1, 2} with p% and\n(100− p)% probabilities for S = 1 and 2, respectively, where\np = 50 unless otherwise stated. We then randomly selected S\nutterances from “train 960”. If S was equal to two, we further\nrandomly sampled the delay d for the second utterance u2 from\nUniform(0, len(u1)), where len(u1) is the duration of the ﬁrst\nutterance u1. Utterance u1 and utterance u2, delayed by d, were\nthen mixed without changing the original volumes. We used the\ntime-alignment generated by the Montreal Forced Aligner [36]\nto generate the serialized transcription for each training sam-\nple.1 To increase the variability of the training data, we applied\nthe speed perturbation [37] with the ratios of{0.9, 1.0, 1.1}, the\nvolume perturbation with the ratio between 0.125 to 2.0, and the\nadaptive SpecAugment [38]. Following [21, 34], we simulated\nthe training data on the ﬂy to generate inﬁnite variations of the\ntraining samples.\nFor the streaming ASR model, we used a TT with a chunk-\nwise look-ahead proposed in [39]. The encoder consists of 2\nconvolution layers, each of which halves the time resolution,\nfollowed by the a 18-layer or 36-layer transformer with relative\npositional encoding. We refer to the model with the 18-layer\ntransformer as “TT-18” and the model with the 36-layer trans-\nformer as “TT-36”. Each transformer block consists of a 512-\ndim multi-head attention with 8 heads and a 2048-dim point-\nwise feed forward layer with GELU activation function. Our\nTT’s prediction network consists of 2 layers of 1024-dim long\nshort-term memory (LSTM). We used 4,000 word piece plus\nblank and⟨cc⟩ tokens as the recognition unit. The audio input\nfeature is an 80-dim log mel-ﬁlterbank extracted every 10 msec.\nAs proposed in [39], we can control the algorithmic latency of\n1If one word consisted of multiple subwords, the emission time was\nshared for all subwords while keeping the order of subwords.\nTable 3: WER (%) on LibriSpeechMix for single- and multi-\ntalker models with different training conﬁgurations. All models\nhave 160 msec of algorithmic latency.\nModel Training data Dev WER Test WER\n1spk 2spk 1spk 2spk 1spk 2spk\nsingle-talker TT-18 100% - 4.3 63.2 4.5 63.7\nt-SOT TT-18 67% 33% 4.3 7.3 4.7 7.4\nt-SOT TT-18 50% 50% 4.3 6.9 4.9 6.9\nsingle-talker TT-36 100% - 3.9 62.9 4.4 63.3\nt-SOT TT-36 67% 33% 3.8 6.4 4.4 6.3\nt-SOT TT-36 50% 50% 3.9 6.0 4.3 6.2\nthe model based on the chunk size of the attention mask. The\nminimum possible latency is 40 msec, which is determined by\nthe time resolution of the acoustic feature sequence and the 2\nconvolutional layers with 2-times subsampling in the encoder.\nFor all models, we performed 225K training iterations with 16\nGPUs, each of which consumed mini-batches of 12,000 frames.\nWe used an AdamW optimizer with a linear decay learning rate\nschedule with a peak learning rate of 1.5e-3 after 25K warm up\niterations.\n3.1.2. Main results\nTable 2 shows the comparison of our t-SOT model and prior\nmulti-talker ASR models on the LibriSpeechMix test set. We\nevaluated t-SOT TT models with various algorithmic latency\nand model sizes. Firstly, we observed that the t-SOT TT-18 with\nonly 40 msec algorithmic latency already outperformed the re-\nsults of all prior streaming multi-talker ASR models. Note that\neven though t-SOT TT-18 has almost the same number of pa-\nrameters with SURT [26, 32] or MS-RNN-T [27, 34], t-SOT is\nmore space and computationally efﬁcient in the inference be-\ncause SURT and MS-RNN-T run decoding twice, once for each\nof the two output branches. Secondly, we observed a signiﬁcant\nWER reduction by increasing algorithmic latency and the model\nsize. In our experiment, enlarging the latency for 4 times (e.g.,\n160 msec to 640 msec) achieved a similar level of WER reduc-\ntion to doubling the number of layers (i.e., TT-18 to TT-36).\nNotably, our t-SOT TT-36 with 2,560 msec latency achieved\n3.3% and 4.4% of WERs for single-speaker and two-speaker-\nmixed test sets, respectively, which are even better than the prior\nSOTA results by the ofﬂine SOT Conformer-AED [20].2\n3.1.3. Comparison with single-talker ASR models\nTable 3 shows a comparison of various single-talker and t-\nSOT models. For the t-SOT model, we tested different mixes\nof single- and two-speaker training samples by changing p\nin the on-the-ﬂy data generation (Section 3.1.1). Firstly, as\nwe expected, the single-talker TT model showed bad WERs\nfor two speaker overlapping speech, which proves the neces-\nsity of multi-talker ASR modeling. Secondly, we observed\nmarginal WER improvement for the single-speaker evaluation\nset when the model observed more single-speaker training sam-\nples, which however came with the cost of WER degradation\nfor the two-speaker-mixed evaluation set. Thirdly, we observed\na slight degradation in single-talker WER for the t-SOT TT-18\ncompared to the single-talker TT-18 most likely because TT-18\ndoes not have sufﬁcient capacity to fully learn the representa-\ntion of normal tokens along with the additional⟨cc⟩ token. On\n2Prior ofﬂine SOT Conformer-AED [20] was trained with a ﬁnite set\nof simulated data instead of on-the-ﬂy data generation [21, 34], which\nis most likely the reason of better WER by our t-SOT TT.\n\nTable 4: WER (%) comparison on the monaural LibriCSS test set in the continuous input evaluation setting. A macro average of WERs\nis shown in the “Avg. ” column. For each overlapping condition, the best WER with streaming ASR models is shown in bold font, and\nthe best number among all ASR models are shown with underline.\nSystem Algorithmic latency WER (%) for different overlap ratio\n0L 0S 10 20 30 40 Avg.\n(Non-streaming ASR models with speech separation)\nBLSTM-CSS + Hybrid ASR [7] 1.2 sec ‡ + (utterance length)⋆ 16.3 17.6 20.9 26.1 32.6 36.1 24.9\nConformer-CSS + Transformer-AED-ASR w/ LM [10] 1.2 sec ‡ + (utterance length)⋆ 6.1 6.9 9.1 12.5 16.7 19.3 11.8\nConformer-CSS + Transformer-AED-ASR w/ LM [40] 1.2 sec ‡ + (utterance length)⋆ 6.4 7.5 8.4 9.4 12.4 13.2 9.6\n(Streaming ASR models)\nSURT w/ DP-LSTM [41] 350 msec 9.8 19.1 20.6 20.4 23.9 26.8 20.1\nSURT w/ DP-Transformer [41] 350 msec 9.3 21.1 21.2 25.9 28.2 31.7 22.9\nSingle-talker TT-18 160 msec 7.0 7.3 14.0 20.9 27.9 34.3 18.6\nSingle-talker TT-36 160 msec 6.5 6.7 13.1 20.4 27.0 34.0 18.0\nt-SOT TT-18 (proposed) 160 msec 7.5 7.5 8.5 10.5 12.6 14.0 10.1\nt-SOT TT-36 (proposed) 160 msec 6.7 6.1 7.5 9.3 11.6 12.9 9.0\n‡ Latency incurred by CSS. ⋆ Latency incurred by V AD and ASR. The average of utterance lengths in the LibriCSS test set is 7.5 sec.\nthe other hand, t-SOT TT-36 achieved even better results than\nsingle-talker TT-36 for the single-talker evaluation data. Our\ninterpretation for this result is as follows: Because the over-\nlapping speech in the training data works as a kind of data aug-\nmentation, even the accuracy for non-overlapping speech can be\nimproved as long as the model has sufﬁcient capacity to absorb\nthe training data variations. Note that a similar improvement\nfor single-talker evaluation set was also reported for SOT-based\nASR [19].\nIt is noteworthy that the t-SOT model achieved almost the\nsame, and sometimes even better, WER compared to the single-\ntalker ASR models for the single-talker evaluation set. This\nproperty is desirable to deploy one model for both single-talker\nand multi-talker application scenarios. On the contrary, severe\nWER degradation for the non-overlapping speech was reported\nfor the prior streaming multi-talker ASR models [27, 41], where\nthe authors of [41] attributed the degradation to duplicated or\nno hypotheses being generated, which was probably caused by\nthe use of multiple output layers. We believe the t-SOT-based\nmodel can largely eliminate this issue by using only a single\noutput layer.\n3.2. Experiment with LibriCSS\n3.2.1. Experimental settings\nTo evaluate the t-SOT model in a more realistic setting where\nthe input audio stream contains more than two speakers with up\nto two concurrent utterances at each time frame, we conducted\nan evaluation with LibriCSS [7]. LibriCSS is a set of 8-speaker\nrecordings made by playing back “test clean” of LibriSpeech\nin a real meeting room. The original recording was made with\na 7-ch microphone array, and we used the ﬁrst channel of the\nrecording in our experiment. The recordings are 10 hours long\nin total, and they are categorized by the speaker overlap ratio\nfrom 0% to 40%. In each category, there are 10 mini-sessions,\neach of which is 10 min long. We used session 1 to 9 (i.e. ex-\ncluding session 0) for the evaluation by following the ofﬁcial\ndata split [7].\nWe trained TT models by initializing the parameters based\non the model trained in the LibriSpeechMix experiment. We\nsimulated additional training samples consisting of S ∼\nUniform(1, 5) utterances on the ﬂy. Randomly generated room\nimpulse responses and noise were further added to simulate the\nreverberant recordings. We performed 50K training iterations\nwith 16 GPUs, each of which consumed a mini-batch of 12,000\nframes. The AdamW optimizer was used with a linear decay\nlearning rate schedule starting from the learning rate of 1.5e-4.\nWe evaluated TT models by following “continuous input\nevaluation” setting [7], where the ASR system was applied to\npre-segmented audio (roughly 1–2 min) without using utterance\nboundary information. We simply applied our TT models to the\naudio stream without any further segmentation like voice activ-\nity detection (V AD). By following [7], we evaluated speaker-\nagnostic WER (SAgWER) [42].3\n3.2.2. Evaluation results\nThe evaluation results are shown in Table 4. We observed the\nproposed t-SOT TT model achieved signiﬁcantly better WER\nfor all conditions compared to the prior streaming ASR mod-\nels. Surprisingly, t-SOT TT-36 with 160 msec latency even\noutperformed the strong prior results based on the Conformer-\nbased continuous speech separation (CSS) [10] and an ofﬂine\nTransformer-AED-based ASR [43] with language model (LM)\nfusion for 5 out of 6 conditions, resulted in the new SOTA av-\nerage WER. This result strongly indicates the advantage of the\nend-to-end multi-talker modeling over the approach to combine\nindependent modules. It is also noteworthy that the t-SOT mod-\nels came close to the same-sized single-talker TT models’ per-\nformance for the non-overlapping test conditions (0L and 0S).\nThe t-SOT TT-36 even outperformed the single-talker TT-36 for\nnon-overlapping conditions on average (6.4% vs. 6.6%), which\nis consistent with the result for LibriSpeechMix (Section 3.1.3).\n4. Conclusions\nIn this paper, we presented t-SOT, a novel framework for\nstreaming multi-talker ASR. Unlike prior streaming multi-\ntalker ASR models, the t-SOT model has only a single output\nlayer that generates recognition tokens from multiple speakers\nin chronological order based on their emission times. A special\ntoken that indicates the change of the virtual output channels is\nintroduced to keep track of the overlapping speakers. We evalu-\nated t-SOT with LibriSpeechMix and LibriCSS and showed that\nt-SOT model achieved new SOTA results even with streaming\ninference using a simpler model architecture.\n3It is highly computational demanding to calculate SAgWER espe-\ncially for many hypotheses without time alignment information [42].\nDue to the difﬁculty, we don’t have a comparable result for SOT-based\nASR models. For t-SOT models, we were still able to calculate SAg-\nWER since the number of concurrent hypotheses was limited to two.\n\n5. References\n[1] E. Shriberg, A. Stolcke, and D. Baron, “Observations on overlap:\nFindings and implications for automatic processing of multi-party\nconversation,” inProc. Eurospeech, 2001, pp. 1359–1362.\n[2] ¨O. C ¸ etin and E. Shriberg, “Analysis of overlaps in meetings by\ndialog factors, hot spots, speakers, and collection site: Insights\nfor automatic speech recognition,” in Interspeech, 2006.\n[3] T. Yoshioka, H. Erdogan, Z. Chen, X. Xiao, and F. Alleva, “Rec-\nognizing overlapped speech in meetings: A multichannel separa-\ntion approach using neural networks,” inProc. Interspeech, 2018,\np. 3038–3042.\n[4] N. Kanda et al., “Guided source separation meets a strong ASR\nbackend: Hitachi/Paderborn University joint investigation for din-\nner party ASR,” in Interspeech, 2019, pp. 1248–1252.\n[5] J. Barker, S. Watanabe, E. Vincent, and J. Trmal, “The ﬁfth\n’CHiME’ speech separation and recognition challenge: Dataset,\ntask and baselines,” Interspeech, pp. 1561–1565, 2018.\n[6] S. Watanabe et al., “CHiME-6 challenge: Tackling multispeaker\nspeech recognition for unsegmented recordings,” inCHiME 2020,\n2020.\n[7] Z. Chen, T. Yoshioka, L. Lu, T. Zhou, Z. Meng, Y . Luo, J. Wu,\nand J. Li, “Continuous speech separation: dataset and analysis,”\nin ICASSP, 2020, pp. 7284–7288.\n[8] D. Raj et al., “Integration of speech separation, diarization, and\nrecognition for multi-speaker meetings: System description, com-\nparison, and analysis,” in SLT, 2021, pp. 897–904.\n[9] T. Yoshioka et al., “Advances in online audio-visual meeting tran-\nscription,” in ASRU, 2019, pp. 276–283.\n[10] S. Chen, Y . Wu, Z. Chen, J. Wu, J. Li, T. Yoshioka, C. Wang,\nS. Liu, and M. Zhou, “Continuous speech separation with Con-\nformer,” in ICASSP, 2021, pp. 5749–5753.\n[11] D. Yu, X. Chang, and Y . Qian, “Recognizing multi-talker speech\nwith permutation invariant training,”Interspeech, pp. 2456–2460,\n2017.\n[12] H. Seki, T. Hori, S. Watanabe, J. Le Roux, and J. R. Hershey, “A\npurely end-to-end system for multi-speaker speech recognition,”\nin ACL, 2018, pp. 2620–2630.\n[13] X. Chang, Y . Qian, K. Yu, and S. Watanabe, “End-to-end monau-\nral multi-speaker ASR system without pretraining,” in ICASSP,\n2019, pp. 6256–6260.\n[14] X. Chang, W. Zhang, Y . Qian, J. L. Roux, and S. Watan-\nabe, “MIMO-SPEECH: End-to-end multi-channel multi-speaker\nspeech recognition,” in ASRU, 2019, pp. 237–244.\n[15] A. Tripathi, H. Lu, and H. Sak, “End-to-end multi-talker overlap-\nping speech recognition,” in ICASSP, 2020, pp. 6129–6133.\n[16] J. R. Hershey, Z. Chen, J. Le Roux, and S. Watanabe, “Deep clus-\ntering: Discriminative embeddings for segmentation and separa-\ntion,” in ICASSP, 2016, pp. 31–35.\n[17] Y . Isik, J. L. Roux, Z. Chen, S. Watanabe, and J. R. Hershey,\n“Single-channel multi-speaker separation using deep clustering,”\nin Interspeech, 2016, pp. 545–549.\n[18] D. Yu, M. Kolbæk, Z.-H. Tan, and J. Jensen, “Permutation invari-\nant training of deep models for speaker-independent multi-talker\nspeech separation,” in ICASSP, 2017, pp. 241–245.\n[19] N. Kanda, Y . Gaur, X. Wang, Z. Meng, and T. Yoshioka, “Seri-\nalized output training for end-to-end overlapped speech recogni-\ntion,” in Interspeech, 2020, pp. 2797–2801.\n[20] N. Kanda et al., “End-to-end speaker-attributed ASR with Trans-\nformer,” in Interspeech, 2021, pp. 4413–4417.\n[21] ——, “Large-scale pre-training of end-to-end multi-talker ASR\nfor meeting transcription with single distant microphone,” in In-\nterspeech, 2021, pp. 3430–3434.\n[22] ——, “A comparative study of modular and joint approaches for\nspeaker-attributed asr on monaural long-form audio,” in ASRU,\n2021.\n[23] J. Carletta et al. , “The AMI meeting corpus: A pre-\nannouncement,” in International workshop on machine learning\nfor multimodal interaction, 2005, pp. 28–39.\n[24] J. Chorowski, D. Bahdanau, K. Cho, and Y . Bengio, “End-to-\nend continuous speech recognition using attention-based recurrent\nNN: First results,” in NIPS Workshop on Deep Learning, 2014.\n[25] J. K. Chorowski, D. Bahdanau, D. Serdyuk, K. Cho, and Y . Ben-\ngio, “Attention-based models for speech recognition,” in NIPS,\n2015, pp. 577–585.\n[26] L. Lu, N. Kanda, J. Li, and Y . Gong, “Streaming end-to-end\nmulti-talker speech recognition,” IEEE Signal Processing Letters,\nvol. 28, pp. 803–807, 2021.\n[27] I. Sklyar, A. Piunova, and Y . Liu, “Streaming multi-speaker ASR\nwith RNN-T,” in ICASSP, 2021, pp. 6903–6907.\n[28] Q. Zhang, H. Lu, H. Sak, A. Tripathi, E. McDermott, S. Koo, and\nS. Kumar, “Transformer transducer: A streamable speech recog-\nnition model with transformer encoders and RNN-T loss,” inProc.\nICASSP, 2020, pp. 7829–7833.\n[29] A. Graves, S. Fern ´andez, F. Gomez, and J. Schmidhuber, “Con-\nnectionist temporal classiﬁcation: labelling unsegmented se-\nquence data with recurrent neural networks,” in Proc. ICML ,\n2006, pp. 369–376.\n[30] A. Graves, “Sequence transduction with recurrent neural net-\nworks,” arXiv preprint arXiv:1211.3711, 2012.\n[31] N. Kanda et al., “Joint speaker counting, speech recognition, and\nspeaker identiﬁcation for overlapped speech of any number of\nspeakers,” in Interspeech, 2020, pp. 36–40.\n[32] L. Lu, N. Kanda, J. Li, and Y . Gong, “Streaming multi-\ntalker speech recognition with joint speaker identiﬁcation,” arXiv\npreprint arXiv:2104.02109, 2021.\n[33] L. Lu, J. Li, and Y . Gong, “Endpoint detection for streaming\nend-to-end multi-talker ASR,” arXiv preprint arXiv:2201.09979,\n2022.\n[34] I. Sklyar, A. Piunova, X. Zheng, and Y . Liu, “Multi-turn RNN-T\nfor streaming recognition of multi-party speech,” arXiv preprint\narXiv:2112.10200, 2021.\n[35] V . Panayotov, G. Chen, D. Povey, and S. Khudanpur, “Lib-\nrispeech: an",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://arxiv.org/pdf/2202.00842v2",
+        "canonical_url": "https://arxiv.org/pdf/2202.00842v2",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "arxiv:2202.00842#group-0",
+        "dedup_basis": "title_candidate",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2202.00842v2",
+        "versions": [
+          "v2"
+        ],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 9,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 1,
+        "url": "https://arxiv.org/pdf/2202.00842.pdf",
+        "canonical_url": "https://arxiv.org/pdf/2202.00842.pdf",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2202.00842#group-1",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2202.00842.pdf",
+        "versions": [],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 9,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 2,
+        "url": "https://arxiv.org/html/2202.00842v1",
+        "canonical_url": "https://arxiv.org/html/2202.00842v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2202.00842#group-2",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2202.00842v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 9,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 3,
+        "url": "https://doi.org/10.48550/arxiv.2202.00842",
+        "canonical_url": "https://doi.org/10.48550/arxiv.2202.00842",
+        "status": "rejected",
+        "reason": "publication_duplicate",
+        "publication_key": "arxiv:2202.00842#group-1",
+        "dedup_basis": "explicit",
+        "mirror_of": "https://arxiv.org/pdf/2202.00842.pdf",
+        "selected_group": "https://arxiv.org/pdf/2202.00842.pdf",
+        "versions": [],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 9,
+        "domain": "doi.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 4,
+        "url": "https://arcxiv.org/abs/2202.00842",
+        "canonical_url": "https://arcxiv.org/abs/2202.00842",
+        "status": "rejected",
+        "reason": "publication_duplicate",
+        "publication_key": "arxiv:2202.00842#group-0",
+        "dedup_basis": "title_candidate",
+        "mirror_of": "https://arxiv.org/pdf/2202.00842v2",
+        "selected_group": "https://arxiv.org/pdf/2202.00842v2",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 9,
+        "domain": "arcxiv.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 5,
+        "url": "https://www.semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2",
+        "canonical_url": "https://semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2#group-5",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 9,
+        "domain": "semanticscholar.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 6,
+        "url": "https://arxiv.org/pdf/2401.15676",
+        "canonical_url": "https://arxiv.org/pdf/2401.15676",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2401.15676#group-6",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2401.15676",
+        "versions": [],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 4,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 7,
+        "url": "https://arxiv.org/abs/2203.16685v1",
+        "canonical_url": "https://arxiv.org/abs/2203.16685v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2203.16685#group-7",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/abs/2203.16685v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 8,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 8,
+        "url": "https://arxiv.org/pdf/2203.16685v1",
+        "canonical_url": "https://arxiv.org/pdf/2203.16685v1",
+        "status": "rejected",
+        "reason": "publication_duplicate",
+        "publication_key": "arxiv:2203.16685#group-7",
+        "dedup_basis": "explicit",
+        "mirror_of": "https://arxiv.org/abs/2203.16685v1",
+        "selected_group": "https://arxiv.org/abs/2203.16685v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 9,
+        "url": "https://arxiv.org/html/2401.15676v1",
+        "canonical_url": "https://arxiv.org/html/2401.15676v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2401.15676#group-9",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2401.15676v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 2,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      }
+    ],
+    "selected": [
+      "https://arxiv.org/pdf/2202.00842v2",
+      "https://www.semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 35,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://arxiv.org/pdf/2202.00842v2",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://www.semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://arxiv.org/pdf/2202.00842v2",
+        "https://www.semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://arxiv.org/pdf/2202.00842v2",
+        "https://www.semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2"
+      ],
+      "outcome": "incomplete",
+      "error_codes": [
+        "bot_blocked"
+      ]
+    },
+    {
+      "provider": "valyu",
+      "operation": "read",
+      "requested_url": "https://www.semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2",
+      "outcome": "started"
+    },
+    {
+      "provider": "valyu",
+      "operation": "read",
+      "requested_url": "https://www.semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2",
+      "outcome": "not_called",
+      "error_code": "invalid_url",
+      "reserved_usd": 0
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [
+    "https://www.semanticscholar.org/paper/Streaming-Multi-Talker-ASR-with-Token-Level-Output-Kanda-Wu/ad22b49c950a8937d180f5d430e9bc5fc88133d2"
+  ],
+  "error_codes": [
+    "resource_unavailable"
+  ],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}

@@ -29,7 +29,8 @@ def validate_claims(card, claims, response_text):
     base = intake.root(card['spec']['id'])
     allowed = {intake.rel(base / f'sources-{i}.md.json') for i in range(len(queries))}
     cache, seen, errors, supported = {}, set(), [], 0
-    if not isinstance(claims, list) or len(claims) > 30:
+    from .task_profiles import caps
+    if not isinstance(claims, list) or len(claims) > caps(request_research.policy(card) or {})['max_claims']:
         raise ClaimValidationError({'schema_version': 1, 'errors': [
             {'claim_id': None, 'codes': ['invalid_claims_list']}], 'claims_checked': 0,
             'limitation': 'literal evidence only, not semantic support'})

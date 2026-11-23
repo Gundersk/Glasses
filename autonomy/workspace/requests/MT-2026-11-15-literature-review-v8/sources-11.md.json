@@ -1,0 +1,257 @@
+{
+  "query": "speech recognition diarization pretrained model weights code dataset licenses official documentation",
+  "accessed": "2026-11-15T19:30:17Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2603.06373v2",
+      "content": "# DASHA: Diarization-Aware Speech-LLM ASR for Healthcare in Code-Switched Indic Doctor-Patient Conversations\n\n###### Abstract\n\nExtracting patients’ medical conditions from recorded primary-care conversations requires knowing who said what, which is difficult when speech is far-field, spontaneous, overlapping and code-switched. We study this problem on DISPLACE-M, a corpus of Hindi–English (Hinglish) doctor–patient conversations, and propose DASHA, a modular cascade of diarization, speaker-attributed ASR (SA-ASR) and LLM-based extraction. An end-to-end neural diarization with vector clustering (EEND-VC) system built on a multilingual w2v-BERT 2.0 encoder reduces DER from 9.31% to 7.76%. A Qwen3-ASR model adapted to Hindi and the target domain, with Devanagari normalization, reduces tcpWER from 26.78% to 19.27%, and to 18.59% with optional LLM correction. A module-swap analysis shows that better diarization improves extraction only when paired with the adapted ASR. On code-switched words, the multilingual encoder roughly halves speaker confusion. DASHA sets a new state of the art for two-speaker, code-switched Hindi SA-ASR and ranked first among 25 participants in the DISPLACE-M challenge.\n\n###### Index Terms:\n\nspeaker diarization, speaker-attributed ASR, code-switching, medical conversations, information extraction\n\n## 1 Introduction\n\nAutomatic documentation of clinical encounters has progressed rapidly, but most work targets monolingual English interactions [5, 14] and often relies on large proprietary datasets. Community healthcare in rural India is a much harder setting, conversations are recorded in the field with a single distant microphone, turns are short and often overlap, and speakers freely mix Hindi and English (Hinglish) [10], as in Fig. 1. In this setting, extracting what the patient reports requires knowing who said what, which is a multi-talker, speaker-attributed ASR (SA-ASR) problem.\n\nRole-aware systems for professional conversations assign roles with speaker embeddings on top of ASR segments [19]. This assumes that speakers take turns one at a time, which rarely holds in spontaneous interaction. Multi-talker and diarization-conditioned ASR [25] handle overlap more directly, but they have not been studied on low-resource, code-switched (CS) medical speech. Moreover, standard metrics such as DER and tcpWER [9] average errors over whole conversations and do not show whether systems fail specifically at language switches. CS-specific ASR metrics have been proposed [15, 29], but, to our knowledge, they have not been applied jointly to diarization and recognition.\n\nWe address these gaps on the DISPLACE-M challenge [11] with DASHA, a cascade of diarization, SA-ASR and extraction (Fig. 2), in which each module can be replaced independently. Most components are established techniques.\n\nOur contributions are their adaptation to this setting and an analysis of how they interact: (1) an EEND-VC diarization system [20] with a multilingual w2v-BERT 2.0 encoder, together with a study of pre-training data, context network and output size; (2) an incremental adaptation study of Qwen3-ASR for Hinglish SA-ASR, which yields a 28% relative tcpWER reduction with open models only and a new state of the art for two-speaker, code-switched Hindi SA-ASR; (3) a comparison of open and proprietary LLMs for condition extraction, from transcripts and directly from audio, and a module-swap analysis showing that diarization and ASR improvements are complementary; (4) a diagnostic evaluation restricted to code-switched words, which extends the point-of-interest idea of [29] to diarization. Our submission ranked first among 25 participants in the challenge11 1 displace2026.github.io. Code and model weights will be publicly released22 2 dasha-diarization.github.io.\n\n## 2 Data and protocol\n\nDISPLACE-M [11] contains de-identified conversations between doctors and patients, recorded in primary-care settings in rural India. We merge the two released development sets (DEV1 and DEV2) into a single DEV set: 125 dialogues, 24.5 h, and 30.1k turns (between 43 and 565 turns per dialogue; about 2.9 s per turn on average). In DEV, 84.30% of the audio contains a single speaker, 11.35% is silence and 4.35% is overlapped speech. The overlap ratio is moderate, but it occurs at frequent, short turn changes. For in-domain adaptation, we train on most of DEV and hold out a 3 h valid split, which is used for early stopping and hyper-parameter selection. All systems are evaluated on the blind evaluation set EVAL1 (10.1 h), scored by the official challenge platform. Following the challenge, DER is computed with overlap and without a forgiveness collar; SA-ASR is scored with tcpWER [9], which aligns speaker-attributed words under the optimal speaker permutation and a temporal constraint. Condition extraction is scored with ROUGE-1 and ROUGE-L F1 between predicted and reference condition lists.\n\n## 3 Proposed system\n\n### 3.1 Speaker diarization\n\nInspired by the architecture described in [1] which have shown strong diarization performance on low-resouce languages, our starting point is the use of w2v-BERT 2.0 [7] (585M parameters, pre-trained on 4.5M hours in 143 languages), as a robust multilingual backbone. The encoder is adapted with LoRA (rank 32), and fed into a context network, for which we compare 4 LSTM layers (2.4M parameters) with 7 bidirectional Mamba layers (7.4M) [24], followed by a linear powerset classifier [23]. Since each dialogue involves one doctor and one patient, we compare a 2-speaker output layer with the usual 4-speaker one. Local segmentations are linked across chunks by clustering ResNet-34 speaker embeddings [32] extracted from single-speaker frames, as traditionally done in EEND-VC approaches. We use -means clustering with instead of AHC or VBx, whose thresholds are hard to tune on little in-domain data. The overall diarization system is depicted in Figure 2. We compare our approach to the commonly used open-source DiariZen [16] system. The latter leverages a WavLM-Base encoder [4] trained mostly on English read speech, followed by a Conformer.\n\nTraining. Models are pre-trained on two different manually assembled diarization corpora. C1 (212 h) contains DIHARD3 [26], VoxConverse [6], MSDWild [21] and DISPLACE 2024 [18], while C2 (908 h) adds the following meeting and conversational corpora AMI [2], AliMeeting [34], AISHELL-4 [12], NOTSOFAR-1 [31] and RAMC [33] to C1. Some pre-trained model are then fine-tuned (FT) on the DISPLACE-M training split (as displayed in Table 1). We use 10 s chunks, a batch size of 32, and learning rates of , and for the SSL part and context network, with bf16 precision on H100 GPUs.\n\n### 3.2 Speaker-attributed ASR\n\nThe diarization output defines speaker-homogeneous segments, which are transcribed independently and labeled with the corresponding speaker, as in Fig. 2. Transcribing only diarized speech also avoids transcribing background talkers and noise. We use Qwen3-ASR-1.7B [27], which combines a 300M-parameter AuT audio encoder with a Qwen3-1.7B decoder through a projector. Diarization-labeled segments that are shorter than 0.4 s are discarded during decoding because they mostly represent non-verbal vocalizations. The model is first fine-tuned on about 1,800 h of public Hindi speech (FLEURS [8], IndicTTS [28], IndicVoices [17], VAANI [30]). We then average the weights of several checkpoints and fine-tune the model on the DISPLACE-M training split. Punctuation and words are normalized into canonical Unicode, as Devanagari characters can be encoded in several equivalent ways, for both training targets and hypotheses. As an optional final step, we apply dialogue-level generative error correction (GEC) [3]. An LLM is prompted to make only minimal, high-confidence edits that preserve segmentation and code-mixing. It receives three contrastive examples: ASR/reference excerpts around each error, with two segments of context on either side, which worked better than full-dialogue examples. Among the LLMs we tried on the valid split, GPT-4.1 worked best. Because it is proprietary, we report results with and without this step.\n\nWe compare our approach to the current state of the art for Hindi dialect ASR systems, IndicConformer-600M†, a hybrid CTC/RNN-T model covering the 22 official languages of India.\n\n### 3.3 Medical condition extraction\n\nIn a cascade, each module works only on the output of the one before it. Therefore, diarization errors (misattributed turns) and ASR errors (misrecognized medical or code-switched terms) pass on to the extractor, which cannot recover information lost upstream. An end-to-end (E2E) model that extracts conditions directly from the audio avoids this compounding, but gives up modularity. We evaluate both paradigms.\n\nCascade. An LLM extracts the patient’s conditions from our Hinglish SA-ASR transcripts, using in-context learning (ICL) with 0 or 6 examples drawn from the training split. We compare open models (Gemma 3 4B/12B/27B [13]) with proprietary ones (Gemini 3 Pro, Claude Opus 4.1, Amazon Nova Pro v1, all accessed through their official APIs).\n\nE2E. An audio-capable LLM receives the recording and the extraction instructions, with no intermediate transcript. We consider open omni-modal models (Kimi-Audio 7B, Qwen2.5-Omni 3B/7B) and the proprietary Gemini 3 Pro. For Gemini 3 Pro, we also test two prompt variants that add either our SA-ASR transcript or the list of admissible conditions to the audio input.\n\n## 4 Results\n\n### 4.1 Speaker diarization\n\nTable 1 lists the diarization systems (D1–D7). Our custom diarization system (D1) outperforms DiariZen, thanks to the multilingual w2v-BERT 2.0 encoder, reducing DER from 9.31% to 8.52% (8.5% relative). Pre-training on the larger C2 compound is slightly worse (D2: 8.96%), adding 700 h of mostly meeting-style speech does not help in this far-field clinical setting. The added corpora are mostly multi-party meetings, which do not match these two-speaker recordings on in-the-wild settings. In-domain fine-tuning gives the largest gain (0.8–1.1 points absolute), and D3 obtains the best DER of 7.76% (16.6% relative to DiariZen). The fine-tuned variants (D3–D7) lie within 0.11 points of each other. Given these small differences, we interestingly conclude that neither the Mamba context network nor the 2-speaker output gave a measurable benefit over the LSTM with 4 speaker outputs. We use D3 in the rest of the paper.\n\n|  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n| ID | Pre-train | Context | #Spk out | FT | DER (%) |\n| DiariZen∗ | – | Conformer | 4 | – | 9.31 |\n| D1 | C1 | LSTM | 4 | – | 8.52 |\n| D2 | C2 | LSTM | 4 | – | 8.96 |\n| D3 | C1 | LSTM | 4 | ✓ | 7.76 |\n| D4 | C2 | LSTM | 4 | ✓ | 7.84 |\n| D5 | C2 | Mamba | 4 | ✓ | 7.87 |\n| D6 | C2 | LSTM | 2 | ✓ | 7.81 |\n| D7 | C2 | Mamba | 2 | ✓ | 7.81 |\n\n### 4.2 Speaker-attributed ASR\n\nTable 2 reports the incremental ASR study. All Qwen3 rows use D3 diarization, so that differences come from the ASR module only. IndicConformer reaches 26.78% tcpWER with DiariZen annotations, and 26.24% with our D3 diarization outputs. In zero-shot, Qwen3-ASR is slightly worse (27.66%), which reflects the mismatch between its generic training data and noisy, spontaneous Hinglish. Fine-tuning on public Hindi speech (A1) and checkpoint averaging (A2) close this gap. Fine-tuning on in-domain data (A3) gives by far the largest gain ( points). This suggests that the domain (acoustic conditions, turn-taking, medical and code-switched vocabulary) matters more than the amount of generic Hindi data. Unicode normalization (A4) removes spurious mismatches between visually identical Devanagari strings. A4 is our best fully open system, with a 28.0% relative reduction over the reference (26.78%19.27%). The optional proprietary GEC pass (A5) gives a further 0.7-point reduction, to 18.59%. Since the GEC may in principle add or remove content, it should be used with human review in clinical applications.\n\n|  |  |  |\n| --- | --- | --- |\n| ID | System | tcpWER |\n| IndicConformer-600M† + DiariZen | 26.78 |\n| IndicConformer-600M† + D3 diarization | 26.24 |\n| Qwen3-ASR-1.7B (zero-shot) | 27.66 |\n| A1 | + FT on public Hindi data | 26.02 |\n| A2 | + checkpoint averaging | 25.73 |\n| A3 | + FT on DISPLACE-M | 19.61 |\n| A4 | + Unicode/punctuation normalization | 19.27 |\n| A5 | + dialogue-level GEC† | 18.59 |\n\n### 4.3 Medical condition extraction\n\nWe first compare E2E models on DEV in zero-shot (Table 3). Kimi-Audio mostly produces hallucinated output, and the best open model, Qwen2.5-Omni 7B, reaches 30.9 ROUGE-1, 3.6 points below Gemini 3 Pro. We therefore use Gemini 3 Pro as the E2E system in the remaining experiments.\n\n| Model | Size | R-1 | R-L |\n| --- | --- | --- | --- |\n| Kimi-Audio | 7B | 0.03 | 0.03 |\n| Qwen2.5-Omni | 3B | 25.3 | 21.7 |\n| 7B | 30.9 | 27.2 |\n| Gemini 3 Pro | – | 34.5 | 34.5 |\n\nIn the cascade (Table 4), 6-shot prompting improves every model. Scale does not help monotonically, Gemma 3 12B outperforms the 27B model in both settings. The best open model (28.97 ROUGE-1) remains about 6 points behind the best proprietary one (Claude Opus 4.1, 34.90). Prompting Gemini 3 Pro directly on audio gives the highest scores (45.60 ROUGE-1, zero-shot). Here, 6-shot examples reduce performance (38.78). Adding our transcript to the audio input does not help in zero-shot but partly offsets the 6-shot drop. Providing the list of admissible conditions hurts most (45.6031.68 ROUGE-1). The model likely copies list entries given in the prompt, which ROUGE penalizes. These results are consistent with the hypothesis that bypassing the transcription bottleneck from the cascaded approach, with an E2E one, allows for better extraction. The cascade approach remains attractive when data cannot leave the premises, because every module can then be run locally with open models.\n\n|  |  |\n| --- | --- |\n| Zero-shot | 6-shot |\n| Model | R-1 | R-L | R-1 | R-L |\n| Open-source Cascade (text input) |\n| Gemma 3 4B | 15.46 | 13.87 | 18.27 | 15.62 |\n| Gemma 3 12B | 21.79 | 19.08 | 28.97 | 26.62 |\n| Gemma 3 27B | 19.22 | 17.21 | 25.25 | 24.50 |\n| Closed-source Cascade (text input) |\n| Gemini 3 Pro | 28.60 | 25.52 | 32.36 | 30.72 |\n| Claude Opus 4.1 | 25.75 | 24.34 | 34.90 | 32.72 |\n| Nova Pro v1 | – | – | 31.16 | 29.21 |\n| Closed-source E2E (Gemini 3 Pro, audio input) |\n| Audio | 45.60 | 43.55 | 38.78 | 38.29 |\n| + Transcript | 43.62 | 42.07 | 41.61 | 39.73 |\n| + Condition list | 31.68 | 31.05 | – | – |\n\n### 4.4 Interaction between modules\n\nTable 5 swaps the diarization and ASR modules while keeping the extractor fixed. Upgrading only the ASR improves ROUGE-1 from 25.16 to 27.90. Upgrading only the diarization lowers it to 23.72, even though D3 slightly improves tcpWER with the same ASR (Table 2). Upgrading both gives the best result (28.97, +15.1% relative). Transcript quality therefore dominates downstream performance, and the diarization gains translate into extraction gains only with the adapted ASR. The overall results shows that modules of a cascade should be evaluated together, not only in isolation.\n\n| ASR | Diarization | R-1 | R-L |\n| --- | --- | --- | --- |\n| IndicConformer | DiariZen | 25.16 | 22.91 |\n| D3 | 23.72 | 20.24 |\n| A5 | DiariZen | 27.90 | 25.79 |\n| D3 | 28.97 | 26.62 |\n\n## 5 Analysis of code-switched segments\n\nProtocol. We ask whether the gains in Sec. 4 also hold on code-switched (English-origin) words. Three LLMs (Claude Haiku 4.5, Gemini 2.5 Flash, GPT-5.4 mini) were tasked to independently label the DEV vocabulary, isolating the CS words on which they agreed. The resulting list was then manually checked, yielding a CS lexicon of 372 words. DEV provides no word timings, so we trained a Hindi Montreal Forced Aligner [22] model on the DEV transcripts and aligned all non-overlapped speech. The CS intervals cover 5.55% of the speech and contain 1,517 tokens (4.65% of all words). CS-DER is the DER restricted to these intervals (no collar). CS-WER counts ASR errors only on CS reference tokens. It is the point-of-interest error rate (PIER) [29] with CS words as points of interest. The analysis is run on DEV, comparing the impact of finetuned (D3 and A5) and non-finetuned versions (DiariZen, IndicConformer, D1 and A1) on CS portions. Results for D3 and A5 (marked ‡) are given for reference only.\n\n| Diarization (%) |\n| --- |\n| System | DER | CS-DER | Miss | FA | Conf. |\n| DiariZen | 12.21 | 3.38 | 0.69 | 1.07 | 1.62 |\n| D1 | 10.49 () | 2.69 () | 0.55 | 1.25 | 0.89 () |\n| D3 | 8.47 () | 2.54 () | 0.59 | 1.14 | 0.81 () |\n| ASR (%) |\n| System | WER | CS-WER | Ins | Del | Sub |\n| IndicConformer | 25.52 | 28.19 | 1.12 | 4.72 | 22.35 |\n| A1 | 26.04 | 29.12 | 1.57 | 2.10 | 25.45 |\n| A5 | 19.10 () | 21.58 () | 1.16 | 2.14 | 18.28 () |\n\nDiarization. In the clean comparison (Table 6), the w2v-BERT 2.0 encoder (D1) reduces CS-DER by 20% relative, compared with 14% for the overall DER. This reduction comes from speaker confusion, which drops by 45% (1.620.89), while false alarms slightly increase. As CS intervals contain only single-speaker speech, this means D1 more often hypothesizes a spurious second speaker there. In-domain fine-tuning (D3) further lowers confusion only slightly (0.890.81), and its CS and overall gains are similar in size (25% vs. 31%). Fig. 3 illustrates the typical baseline error: a sudden speaker change inside a continuous turn, around a CS word. CS intervals exclude overlapped speech by construction, so absolute CS-DER values should not be compared with the overall DER, which includes overlap.\n\nASR. CS-WER is higher than WER for every system (by about 2.5–3 points), so CS words are harder to recognize than average. Fine-tuning on public Hindi data only (A1) halves deletions on CS words but increases substitutions (22.3525.45), so CS-WER gets worse (28.1929.12). This matches the observation in [29] that training on monolingual data can hurt code-switched words. A plausible explanation is that the model maps English words to phonetically similar Hindi words (Fig. 3). The in-domain system (A5) reduces CS-WER and WER by similar relative amounts (23% vs. 25%), mainly through fewer substitutions and deletions. Exposure to real Hinglish dialogue thus appears necessary to recover CS words.\n\nPractical implications. Three observations may carry over to other low-resource clinical settings. First, in-domain data mattered more than architecture. In-domain fine-tuning reduced DER by 0.8–1.1 points and tcpWER by 6.1 points. In contrast, the context network, the output size and 4 more out-of-domain pre-training data changed DER by at most 0.44 points. Second, cascade modules should be evaluated together. Better diarization alone lowered extraction scores (Table 5). Third, aggregate metrics can hide opposite trends on code-switched words. Generic Hindi fine-tuning (A1) changed WER by only points, but increased CS-WER by and CS substitutions by points. We therefore recommend reporting point-of-interest metrics alongside WER for multilingual clinical ASR.\n\n## 6 Conclusion\n\nWe presented DASHA, a modular cascade for extracting medical conditions from code-switched Hinglish doctor–patient conversations, which ranked first in the DISPLACE-M challenge. With a w2v-BERT 2.0 EEND-VC diarization and a domain-adapted Qwen3-ASR, we reach 7.76% DER and 19.27% tcpWER using open models only (18.59% with proprietary error correction), a new state of the art for two-speaker, code-switched Hindi SA-ASR. Improvements in diarization and ASR are complementary for extraction. Proprietary audio LLMs currently set the upper reference for extraction, and open omni-modal models remain far behind. The diagnostic CS analysis suggests that the multilingual diarization encoder mainly reduces speaker confusion around code-switched words, and that generic Hindi fine-tuning can hurt their recognition. Future work will use concept-level extraction metrics and extend the analysis to other language pairs.\n\n## 7 Acknowledgments\n\nThis work was supported by the French National Research Agency (ANR-20-CE23-0012-01, MIM), the Agence de l’Innovation de Défense (2022 65 0079), and the EU Horizon 2020 project ELOQUENCE (101070558). Computations were performed on GENCI-IDRIS resources (grants AD011014044R2, A0191014044, AD011016519, AD011012177R5, A0181016176, AD011014274R2). LLMs (Gemini 3 Pro, ChatGPT) were used only to edit the manuscript’s wording; LLMs used as system components are described in Secs. 3 and 5.\n\n## 8 Compliance with Ethical Standards\n\nWe use the de-identified DISPLACE-M corpus under the challenge’s data agreement. Diarization models are pre-trained on DIHARD3, VoxConverse, MSDWild, DISPLACE 2024, AMI, AliMeeting, AISHELL-4, NOTSOFAR-1 and RAMC. ASR models are fine-tuned on FLEURS, IndicTTS, IndicVoices and VAANI. All of these are existing public or licensed research corpora, used under their respective licenses and terms of use; no new human data were collected. Proprietary LLMs were accessed only through enterprise API endpoints that do not retain data.\n\n## References\n\n* [1] (2024) Specializing Self-Supervised Speech Representations for Speaker Segmentation. In Proc. Interspeech, Cited by: §3.1.\n* [2] (2006) The AMI Meeting Corpus: A Pre-announcement. In Proc. MLMI, Cited by: §3.1.\n* [3] (2023) HyPoradise: An Open Baseline for Generative Speech Recognition with Large Language Models. In Proc. NeurIPS, Cited by: §3.2.\n* [4] (2022) WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing. IEEE JSTSP 16. Cited by: §3.1.\n* [5] (2018) Speech Recognition for Medical Conversations. In Proc. Interspeech, Cited by: §1.\n* [6] (2020) Spot the conversation: speaker diarisation in the wild. In Proc. Interspeech, Cited by: §3.1.\n* [7] (2021) w2v-BERT: Combining Contrastive Learning and Masked Language Modeling for Self-Supervised Speech Pre-Training. In Proc. ASRU, Cited by: §3.1.\n* [8] (2022) FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech. Note: arXiv:2205.12446 Cited by: §3.2.\n* [9] (2023) The CHiME-7 DASR Challenge: Distant Meeting Transcription with Multiple Devices in Diverse Scenarios. In Proc. CHiME Workshop, Cited by: §1, §2.\n* [10] (2014) A Hindi-English Code-Switching Corpus. In Proc. LREC, Cited by: §1.\n* [11] (2026) Benchmarking Speech Systems for Frontline Health Conversations: The DISPLACE-M Challenge. Note: arXiv:2603.02813 Cited by: §1, §2.\n* [12] (2021) AISHELL-4: An Open Source Dataset for Speech Enhancement, Separation, Recognition and Speaker Diarization in Conference Scenario. In Proc. Interspeech, Cited by: §3.1.\n* [13] (2025) Gemma 3. Note: arXiv:2503.19786 Cited by: §3.3.\n* [14] (2023) WangLab at MEDIQA-Chat 2023: Clinical Note Generation from Doctor-Patient Conversations using Large Language Models. In Proc. Clinical NLP Workshop, Cited by: §1.\n* [15] (2022) Benchmarking Evaluation Metrics for Code-Switching Automatic Speech Recognition. In Proc. SLT, Cited by: §1.\n* [16] (2025) Leveraging self-supervised learning for speaker diarization. In Proc. ICASSP, Cited by: §3.1.\n* [17] (2024) IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages. In Proc. ACL (Findings), Cited by: §3.2.\n* [18] (2024) The Second DISPLACE Challenge: DIarization of SPeaker and LAnguage in Conversational Environments. In Proc. Interspeech, Cited by: §3.1.\n* [19] (2025) A Hybrid Approach to Combining Role Diarization with ASR for Professional Conversations. In Proc. Interspeech, Cited by: §1.\n* [20] (2021) Integrating End-to-End Neural and Clustering-Based Diarization: Getting the Best of Both Worlds. In Proc. ICASSP, Cited by: §1.\n* [21] (2022) MSDWild: Multi-modal Speaker Diarization Dataset in the Wild. In Proc. Interspeech, Cited by: §3.1.\n* [22] (2017) Montreal Forced Aligner: Trainable Text-Speech Alignment Using Kaldi. In Proc. Interspeech, Cited by: §5.\n* [23] (2023) Powerset multi-class cross entropy loss for neural speaker diarization. In Proc. Interspeech, Cited by: §3.1.\n* [24] (2025) Mamba-based Segmentation Model for Speaker Diarization. In Proc. ICASSP, Cited by: §3.1.\n* [25] (2026) DiCoW: Diarization-Conditioned Whisper for Target Speaker Automatic Speech Recognition. Computer Speech & Language 95. Cited by: §1.\n* [26] (2021) The Third DIHARD Diarization Challenge. In Proc. Interspeech, Cited by: §3.1.\n* [27] (2026) Qwen3-ASR Technical Report. Note: arXiv:2601.21337 Cited by: §3.2.\n* [28] (2023) Indic TTS: A Text-to-Speech Database for Indian Languages. Note: IndicTTS database Cited by: §3.2.\n* [29] (2025) PIER: A Novel Metric for Evaluating What Matters in Code-Switching. In Proc. ICASSP, Cited by: §1, §1, §5, §5.\n* [30] (2025) VAANI: Capturing the Language Landscape for an Inclusive Digital India. Note: https://vaani.iisc.ac.in/ Cited by: §3.2.\n* [31] (2024) NOTSOFAR-1 Challenge: New Datasets, Baseline, and Tasks for Distant Meeting Transcription. In Proc. Interspeech, Cited by: §3.1.\n* [32] (2023) Wespeaker: A Research and Production Oriented Speaker Embedding Learning Toolkit. In Proc. ICASSP, Cited by: §3.1.\n* [33] (2022) Open Source MagicData-RAMC: A Rich Annotated Mandarin Conversational (RAMC) Speech Dataset. Note: arXiv:2203.16844 Cited by: §3.1.\n* [34] (2022) Summary On The ICASSP 2022 Multi-Channel Multi-Party Meeting Transcription Grand Challenge. In Proc. ICASSP, Cited by: §3.1.",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    },
+    {
+      "url": "https://huggingface.co/pyannote/speaker-diarization",
+      "content": "### Instructions to use pyannote/speaker-diarization with libraries, inference providers, notebooks, and local apps. Follow these links to get started.\n\n* Libraries\n* pyannote.audio\n\n  How to use pyannote/speaker-diarization with pyannote.audio:\n\n  ```\n  from pyannote.audio import Pipeline pipeline = Pipeline.from_pretrained(\"pyannote/speaker-diarization\") # inference on the whole file pipeline(\"file.wav\") # inference on an excerpt from pyannote.core import Segment excerpt = Segment(start=2.0, end=5.0) from pyannote.audio import Audio waveform, sample_rate = Audio().crop(\"file.wav\", excerpt) pipeline({\"waveform\": waveform, \"sample_rate\": sample_rate})\n  ```\n* Notebooks\n* Google Colab\n* Kaggle\n\n## You need to agree to share your Hugging Face information to access this model\n\nThis repository is publicly accessible, but you have to accept the conditions to access its files and content.\n\nThe collected information will help acquire a better knowledge of pyannote.audio userbase and help its maintainers apply for grants to improve it further. If you are an academic researcher, please cite the relevant papers in your own publications using the model. If you work for a company, please consider contributing back to pyannote.audio development (e.g. through unrestricted gifts). We also provide scientific consulting services around speaker diarization and machine listening.\n\nLog in or Sign Up to review the conditions and access this model content.\n\nUsing this open-source model in production?  \nConsider switching to pyannoteAI for better and faster options.\n\n# 🎹 Speaker diarization\n\nRelies on pyannote.audio 2.1.1: see installation instructions.\n\n## TL;DR\n\n```\n```\n# 1. visit hf.co/pyannote/speaker-diarization and accept user conditions\n# 2. visit hf.co/pyannote/segmentation and accept user conditions\n# 3. visit hf.co/settings/tokens to create an access token\n# 4. instantiate pretrained speaker diarization pipeline\nfrom pyannote.audio import Pipeline\npipeline = Pipeline.from_pretrained(\"pyannote/speaker-diarization@2.1\",\n                                    use_auth_token=\"ACCESS_TOKEN_GOES_HERE\")\n\n\n# apply the pipeline to an audio file\ndiarization = pipeline(\"audio.wav\")\n\n# dump the diarization output to disk using RTTM format\nwith open(\"audio.rttm\", \"w\") as rttm:\n    diarization.write_rttm(rttm)\n```\n```\n\n## Advanced usage\n\nIn case the number of speakers is known in advance, one can use the\n\n```\nnum_speakers\n```\n\noption:\n\n```\n```\ndiarization = pipeline(\"audio.wav\", num_speakers=2)\n```\n```\n\nOne can also provide lower and/or upper bounds on the number of speakers using\n\n```\nmin_speakers\n```\n\nand\n\n```\nmax_speakers\n```\n\noptions:\n\n```\n```\ndiarization = pipeline(\"audio.wav\", min_speakers=2, max_speakers=5)\n```\n```\n\n## Benchmark\n\n### Real-time factor\n\nReal-time factor is around 2.5% using one Nvidia Tesla V100 SXM2 GPU (for the neural inference part) and one Intel Cascade Lake 6248 CPU (for the clustering part).\n\nIn other words, it takes approximately 1.5 minutes to process a one hour conversation.\n\n### Accuracy\n\nThis pipeline is benchmarked on a growing collection of datasets.\n\nProcessing is fully automatic:\n\n* no manual voice activity detection (as is sometimes the case in the literature)\n* no manual number of speakers (though it is possible to provide it to the pipeline)\n* no fine-tuning of the internal models nor tuning of the pipeline hyper-parameters to each dataset\n\n... with the least forgiving diarization error rate (DER) setup (named \"Full\" in this paper):\n\n* no forgiveness collar\n* evaluation of overlapped speech\n\n| Benchmark | DER% | FA% | Miss% | Conf% | Expected output | File-level evaluation |\n| --- | --- | --- | --- | --- | --- | --- |\n| AISHELL-4 | 14.09 | 5.17 | 3.27 | 5.65 | RTTM | eval |\n| Albayzin (RTVE 2022) | 25.60 | 5.58 | 6.84 | 13.18 | RTTM | eval |\n| AliMeeting (channel 1) | 27.42 | 4.84 | 14.00 | 8.58 | RTTM | eval |\n| AMI (headset mix, only\\_words) | 18.91 | 4.48 | 9.51 | 4.91 | RTTM | eval |\n| AMI (array1, channel 1, only\\_words) | 27.12 | 4.11 | 17.78 | 5.23 | RTTM | eval |\n| CALLHOME (part2) | 32.37 | 6.30 | 13.72 | 12.35 | RTTM | eval |\n| DIHARD 3 (Full) | 26.94 | 10.50 | 8.41 | 8.03 | RTTM | eval |\n| Ego4D v1 (validation) | 63.99 | 3.91 | 44.42 | 15.67 | RTTM | eval |\n| REPERE (phase 2) | 8.17 | 2.23 | 2.49 | 3.45 | RTTM | eval |\n| This American Life | 20.82 | 2.03 | 11.89 | 6.90 | RTTM | eval |\n| VoxConverse (v0.3) | 11.24 | 4.42 | 2.88 | 3.94 | RTTM | eval |\n\n## Technical report\n\nThis report describes the main principles behind version\n\n```\n2.1\n```\n\nof pyannote.audio speaker diarization pipeline.  \nIt also provides recipes explaining how to adapt the pipeline to your own set of annotated data. In particular, those are applied to the above benchmark and consistently leads to significant performance improvement over the above out-of-the-box performance.\n\n## Citations\n\n```\n```\n@inproceedings{Bredin2021,\n  Title = {{End-to-end speaker segmentation for overlap-aware resegmentation}},\n  Author = {{Bredin}, Herv{\\'e} and {Laurent}, Antoine},\n  Booktitle = {Proc. Interspeech 2021},\n  Address = {Brno, Czech Republic},\n  Month = {August},\n  Year = {2021},\n}\n```\n```\n\n```\n```\n@inproceedings{Bredin2020,\n  Title = {{pyannote.audio: neural building blocks for speaker diarization}},\n  Author = {{Bredin}, Herv{\\'e} and {Yin}, Ruiqing and {Coria}, Juan Manuel and {Gelly}, Gregory and {Korshunov}, Pavel and {Lavechin}, Marvin and {Fustes}, Diego and {Titeux}, Hadrien and {Bouaziz}, Wassim and {Gill}, Marie-Philippe},\n  Booktitle = {ICASSP 2020, IEEE International Conference on Acoustics, Speech, and Signal Processing},\n  Address = {Barcelona, Spain},\n  Month = {May},\n  Year = {2020},\n}\n```\n```\n\n* Downloads last month\n* 256,943",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://github.com/pyannote/pyannote-audio",
+        "canonical_url": "https://github.com/pyannote/pyannote-audio",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/pyannote/pyannote-audio#group-0",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/pyannote/pyannote-audio",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 1,
+        "url": "https://arxiv.org/html/2603.06373v2",
+        "canonical_url": "https://arxiv.org/html/2603.06373v2",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "arxiv:2603.06373#group-1",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2603.06373v2",
+        "versions": [
+          "v2"
+        ],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 2,
+        "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/blob/main/README.md",
+        "canonical_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/blob/main/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/blob/main/README.md#group-2",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/blob/main/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 3,
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1khs34q/best_open_source_speech_to_text_diarization_models/",
+        "canonical_url": "https://reddit.com/r/LocalLLaMA/comments/1khs34q/best_open_source_speech_to_text_diarization_models",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://reddit.com/r/LocalLLaMA/comments/1khs34q/best_open_source_speech_to_text_diarization_models#group-3",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.reddit.com/r/LocalLLaMA/comments/1khs34q/best_open_source_speech_to_text_diarization_models/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "reddit.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 4,
+        "url": "https://lajavaness.medium.com/speaker-diarization-an-introductory-overview-c070a3bfea70",
+        "canonical_url": "https://lajavaness.medium.com/speaker-diarization-an-introductory-overview-c070a3bfea70",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://lajavaness.medium.com/speaker-diarization-an-introductory-overview-c070a3bfea70#group-4",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://lajavaness.medium.com/speaker-diarization-an-introductory-overview-c070a3bfea70",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "lajavaness.medium.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 5,
+        "url": "https://www.assemblyai.com/blog/top-speaker-diarization-libraries-and-apis",
+        "canonical_url": "https://assemblyai.com/blog/top-speaker-diarization-libraries-and-apis",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://assemblyai.com/blog/top-speaker-diarization-libraries-and-apis#group-5",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.assemblyai.com/blog/top-speaker-diarization-libraries-and-apis",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "assemblyai.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 6,
+        "url": "https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md-origin/raw/d76033d970fc8f3bcb9895d25b3f5057179c7ce1/README.md",
+        "canonical_url": "https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md-origin/raw/d76033d970fc8f3bcb9895d25b3f5057179c7ce1/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md-origin/raw/d76033d970fc8f3bcb9895d25b3f5057179c7ce1/README.md#group-6",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md-origin/raw/d76033d970fc8f3bcb9895d25b3f5057179c7ce1/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 7,
+        "url": "https://huggingface.co/BUT-FIT/diarizen-wavlm-base-s80-md/raw/refs%2Fpr%2F2/README.md",
+        "canonical_url": "https://huggingface.co/BUT-FIT/diarizen-wavlm-base-s80-md/raw/refs%2Fpr%2F2/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/BUT-FIT/diarizen-wavlm-base-s80-md/raw/refs%2Fpr%2F2/README.md#group-7",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/BUT-FIT/diarizen-wavlm-base-s80-md/raw/refs%2Fpr%2F2/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 8,
+        "url": "https://www.mathworks.com/help/audio/ug/speaker-diarization-using-pretrained-ai-models.html",
+        "canonical_url": "https://mathworks.com/help/audio/ug/speaker-diarization-using-pretrained-ai-models.html",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://mathworks.com/help/audio/ug/speaker-diarization-using-pretrained-ai-models.html#group-8",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.mathworks.com/help/audio/ug/speaker-diarization-using-pretrained-ai-models.html",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "mathworks.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 9,
+        "url": "https://huggingface.co/pyannote/speaker-diarization",
+        "canonical_url": "https://huggingface.co/pyannote/speaker-diarization",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://huggingface.co/pyannote/speaker-diarization#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/pyannote/speaker-diarization",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      }
+    ],
+    "selected": [
+      "https://arxiv.org/html/2603.06373v2",
+      "https://huggingface.co/pyannote/speaker-diarization"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 35,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://arxiv.org/html/2603.06373v2",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://huggingface.co/pyannote/speaker-diarization",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://arxiv.org/html/2603.06373v2",
+        "https://huggingface.co/pyannote/speaker-diarization"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://arxiv.org/html/2603.06373v2",
+        "https://huggingface.co/pyannote/speaker-diarization"
+      ],
+      "outcome": "available",
+      "error_codes": []
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [],
+  "error_codes": [],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}

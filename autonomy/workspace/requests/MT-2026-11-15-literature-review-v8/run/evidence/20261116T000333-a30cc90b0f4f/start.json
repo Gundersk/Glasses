@@ -1,0 +1,213 @@
+{
+  "version": 2,
+  "run_id": "20261116T000333-a30cc90b0f4f",
+  "task_id": "collect-sources",
+  "plan_sha256": "9820bf820b15a04de70a0a731ee1bc2bcfe1cb32f37f90a27d8a6b157eb77f96",
+  "execution": "approved_commands",
+  "mock": false,
+  "started_ns": 1794769413424424600,
+  "python": "3.12.15 (main, Oct  9 2026, 15:21:55) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seed": null,
+  "protocol": null,
+  "inputs": [
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/request.json",
+      "status": "file",
+      "sha256": "f967de744a2c8f0d6079fb6ecd43b050ab4be34475aa56d8369ad8dde7480ee4",
+      "size": 19712,
+      "mtime_ns": 1794769214791026800
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/context.md",
+      "status": "file",
+      "sha256": "21485455e8da7838d0ec0f805ed0c195d7cfad5a4fa4dbdea5f659104548a1f9",
+      "size": 20218,
+      "mtime_ns": 1794769214792026900
+    },
+    {
+      "path": "docs/agent-context.md",
+      "status": "file",
+      "sha256": "df0276fdfaea533acc8601bf6b60155e96b81856445b48614437546b9dcfb512",
+      "size": 25294,
+      "mtime_ns": 1794768593443086400
+    },
+    {
+      "path": "docs/scope.md",
+      "status": "file",
+      "sha256": "59cbac7b085d460bdddc380e99d4b590b11266ef62269aeebba6ddb2eaaa946b",
+      "size": 19825,
+      "mtime_ns": 1794498249201621100
+    },
+    {
+      "path": "docs/benchmarks.md",
+      "status": "file",
+      "sha256": "3151ce1fdc6a26e542387fae27a197308d5742c257f938ede7b1fb7da18d23c5",
+      "size": 12991,
+      "mtime_ns": 1794758648979801700
+    },
+    {
+      "path": "docs/roadmap-changes.md",
+      "status": "file",
+      "sha256": "7680005c559882050a8b188e8958842efcb698602592528af5cdcb62141e3190",
+      "size": 11459,
+      "mtime_ns": 1793956454705395900
+    },
+    {
+      "path": "docs/environment.md",
+      "status": "file",
+      "sha256": "feb6c4e0091177c1c931b2da13c295f585085238460953dcdf6d92a47f6a58c7",
+      "size": 10370,
+      "mtime_ns": 1794568589096297600
+    },
+    {
+      "path": "STATUS.md",
+      "status": "file",
+      "sha256": "9bc3dfe53ea85160bb2fbf11cf4526984ca6f676c4b60d2bb15df5bd223ef552",
+      "size": 98239,
+      "mtime_ns": 1794768593440082700
+    },
+    {
+      "path": "docs/local-goals.md",
+      "status": "file",
+      "sha256": "2333ac0f4d27c7244282e3c903cc850f9ca0183db006b0d98563274bb715d386",
+      "size": 60103,
+      "mtime_ns": 1794768593441082500
+    },
+    {
+      "path": "docs/literature-review-2026-11.md",
+      "status": "file",
+      "sha256": "c18c61aebf21eb7bdf204f6e253591b0649e4ee1c0824b53aedae4cf92b84022",
+      "size": 29544,
+      "mtime_ns": 1794568380777391100
+    },
+    {
+      "path": "docs/sources.md",
+      "status": "file",
+      "sha256": "a1e0e942c543f191e11ac213ad652016d14765cd7a9470c1a33e557e447c758b",
+      "size": 37147,
+      "mtime_ns": 1794759138779553000
+    },
+    {
+      "path": "docs/research-thesis.md",
+      "status": "file",
+      "sha256": "22574df38bc52dbb8b3c1c1c6adefe4ac7d0e42cde046d5b6afcbe98f7d91f15",
+      "size": 5267,
+      "mtime_ns": 1794768211966487900
+    },
+    {
+      "path": "reports/analytics-note-2026-11.md",
+      "status": "file",
+      "sha256": "28ff44a27ff975ef923c58d95dce37b0f3b233c84e93e3605512dee7b92641b5",
+      "size": 16101,
+      "mtime_ns": 1794227546667681100
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/research-plan-01.json",
+      "status": "file",
+      "sha256": "be1ea38f5d697ca1fbc1fed75a7ecfbe633a4924cd7677c19a1d58ceb3fca7ec",
+      "size": 1986,
+      "mtime_ns": 1794769328654422200
+    }
+  ],
+  "outputs_before": [
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json",
+      "status": "missing_or_not_file"
+    }
+  ],
+  "commands": []
+}

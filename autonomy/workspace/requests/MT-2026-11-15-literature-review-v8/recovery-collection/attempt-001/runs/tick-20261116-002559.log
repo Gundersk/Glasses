@@ -1,0 +1,46 @@
+00:25:59 [+   0.0s] STEP  PLAN
+00:25:59 [+   0.0s] INFO  план с диска: перегенерация не нужна, проверяю критиком
+00:28:25 [+ 146.1s] INFO  critic: kimi_pro ok in=26337 out=6084 reasoning=3455 cost=$0.0000 lat=146.1s
+00:28:25 [+ 146.2s] INFO  критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\critique.md
+00:28:25 [+ 146.2s] INFO  критик: approve (раундов 1, замечаний 3)
+00:28:25 [+ 146.2s] OK    план построен: 2 задач: collect-sources->MT-2026-11-15-literature-review-v8, answer-mentor->MT-2026-11-15-literature-review-v8
+00:28:25 [+ 146.4s] STEP  EXECUTE задача=collect-sources
+00:28:25 [+ 146.6s] INFO  summary: утверждённый протокол без LLM
+00:28:25 [+ 146.6s] INFO  $ python -m autonomy.research "smart glasses live captions XRAI AirCaps Even Realities official documentation supported languages speaker identification" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:28:32 [+ 152.7s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-1.md (ссылок: 2)
+
+00:28:32 [+ 152.7s] INFO  $ python -m autonomy.research "Russian multilingual streaming speech recognition benchmark WER latency datasets research paper" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:28:45 [+ 165.9s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-2.md (ссылок: 2)
+
+00:28:45 [+ 165.9s] INFO  $ python -m autonomy.research "streaming ASR sherpa-onnx Vosk NVIDIA NeMo official documentation hardware requirements code model license" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:28:51 [+ 171.9s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-3.md (ссылок: 2)
+
+00:28:51 [+ 171.9s] INFO  $ python -m autonomy.research "streaming speaker attributed speech recognition t-SOT SURT serialized output training original paper" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:29:02 [+ 183.1s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-4.md (ссылок: 2)
+
+00:29:02 [+ 183.1s] INFO  $ python -m autonomy.research "online offline speaker diarization EEND diart Sortformer speaker label stability original paper" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:29:08 [+ 189.0s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-5.md (ссылок: 2)
+
+00:29:08 [+ 189.0s] INFO  $ python -m autonomy.research "Russian conversational speech corpus speaker diarization transcripts dataset license" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:29:15 [+ 195.8s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-6.md (ссылок: 2)
+
+00:29:15 [+ 195.8s] INFO  $ python -m autonomy.research "audiovisual active speaker detection TalkNet Light-ASD AVA original papers captions" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:29:24 [+ 204.9s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-7.md (ссылок: 2)
+
+00:29:24 [+ 204.9s] INFO  $ python -m autonomy.research "speaker attributed transcription cpWER tcpWER WDER DER definitions evaluation original papers MeetEval" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:29:45 [+ 226.1s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-8.md (ссылок: 2)
+
+00:29:45 [+ 226.1s] INFO  $ python -m autonomy.research "live caption latency accuracy deaf hard of hearing comprehension user study" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:30:01 [+ 242.1s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-9.md (ссылок: 2)
+
+00:30:01 [+ 242.1s] INFO  $ python -m autonomy.research "on-device cloud edge hybrid speech recognition diarization real-time captions research latency privacy" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:30:10 [+ 250.7s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-10.md (ссылок: 2)
+
+00:30:10 [+ 250.7s] INFO  $ python -m autonomy.research "speech recognition diarization pretrained model weights code dataset licenses official documentation" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8
+00:30:17 [+ 257.8s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\sources-11.md (ссылок: 2)
+
+00:30:17 [+ 258.0s] STEP  VERIFY задача=collect-sources
+00:30:17 [+ 258.5s] INFO  verify: pass=False (collect-sources-1794771017926515100-0cd1933e.json)
+00:30:17 [+ 258.5s] STEP  REPORT
+00:30:17 [+ 258.5s] OK    отчёт: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\reports\20261116.md (и report.md)
+00:30:17 [+ 258.6s] OK    ночь завершена: бюджет $0.000, задачи: collect-sources=pending, answer-mentor=pending

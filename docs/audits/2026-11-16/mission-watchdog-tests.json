@@ -1,0 +1,63 @@
+{
+  "closes": "LG-2026-11-16-02",
+  "time": "2026-11-16T10:08:52.951225+05:00",
+  "scope": "offline and local fixture processes; virtual 5h quota; no native generation in tests",
+  "runs": [
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/mission_watchdog",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "mission-watchdog-tests-0.log",
+      "sha256": "cb5759573aa252aa451f1e86774616cbdd7f85ce7df452daa36c5239975b6d6c"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "mission-watchdog-tests-1.log",
+      "sha256": "54596d74cfaa081f2167311277ecbf9ae16018fb1206c0af0d5e124594e8f4e1"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/mission_watchdog",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "mission-watchdog-windows-retry-tests.log",
+      "sha256": "e6538795f162accdeaedec948524ede9c3104bd41d3e8e48147f072308af4ae5"
+    }
+  ],
+  "source_sha256": {
+    "experiments/mission_watchdog/controller.py": "c56170585947b6c1217dc703eb6d41de21b29c1693a13a13a6b656991ca007e2",
+    "experiments/mission_watchdog/observe.py": "01951b862af6e115a5621a768dcfbd08c45c55c5ee70612cc179e1c5dfe6cc70",
+    "experiments/mission_watchdog/live.py": "1fd003a0abc6aa0b61cbe146aea5ad73c5d4ee318cda201e24ccff91a38e8f43",
+    "experiments/mission_watchdog/start_mission.ps1": "b200b9887af92bad7d6dff91f1b7f96bb589dad79130388249a7995cd83e2ea2",
+    "autonomy/runner.py": "6872d886cee1c86a1f2297ba18dd8183e1c8f41c8f0d0771f7d691e1df877ce8"
+  },
+  "live_pre_dispatch_failure": "First launch PermissionError in atomic state persistence before adapter/start; persisted controller idle/0/session null and no adapter file. Bounded PermissionError retry added; real same-ledger atomic save PASS; second explicit owner-authorized start in job sh_1e4bf56ab001bKCxgwJH51GrZf; outcome pending."
+}

@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"streaming diarization comparison pyannote speaker-diarization-3.1 sherpa-onnx streaming zipformer CPU hardware requirements latency\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-4.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7",
+  "command_sha256": "d9a87e8deaf70d78b44f288db64e75a519165b92574ffba63176841ffe224808",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794761922914539200,
+  "finished_ns": 1794761933861162100,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215829-101b1f909363\\command-001.stdout.txt",
+    "status": "file",
+    "sha256": "0740406d0a013b251d81efe7b211831f6d51b0fad337a8b504fdc27a58d1d0d0",
+    "size": 194,
+    "mtime_ns": 1794761933862204700
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215829-101b1f909363\\command-001.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794761933869062600
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "request_id": "MT-2026-11-15-literature-review-v8",
+  "recorded": "2026-11-16T09:40:59.228039+05:00",
+  "outcome": "partial",
+  "semantic_review": "PARTIAL",
+  "scope": "accepted limited draft; not complete mentor assignment",
+  "original_run_unchanged": true,
+  "frozen_context_sha256": {
+    "docs/agent-context.md": "3b86aeef528a95da40f116dbdf91a331a88f89e66e32a33e6bf2256a6183f6db",
+    "docs/scope.md": "59cbac7b085d460bdddc380e99d4b590b11266ef62269aeebba6ddb2eaaa946b",
+    "docs/benchmarks.md": "3151ce1fdc6a26e542387fae27a197308d5742c257f938ede7b1fb7da18d23c5",
+    "docs/roadmap-changes.md": "7680005c559882050a8b188e8958842efcb698602592528af5cdcb62141e3190",
+    "docs/environment.md": "feb6c4e0091177c1c931b2da13c295f585085238460953dcdf6d92a47f6a58c7",
+    "STATUS.md": "86c26a55a51e4aea609279e40389803802e1e8d5f9e3b140507dfadf9536dd68",
+    "docs/local-goals.md": "849a0a79c19897d2af1e790a50bf52c5164b3391cc53a56630bb652b0558d81c",
+    "docs/literature-review-2026-11.md": "c18c61aebf21eb7bdf204f6e253591b0649e4ee1c0824b53aedae4cf92b84022",
+    "docs/sources.md": "a1e0e942c543f191e11ac213ad652016d14765cd7a9470c1a33e557e447c758b",
+    "docs/research-thesis.md": "22574df38bc52dbb8b3c1c1c6adefe4ac7d0e42cde046d5b6afcbe98f7d91f15",
+    "reports/analytics-note-2026-11.md": "28ff44a27ff975ef923c58d95dce37b0f3b233c84e93e3605512dee7b92641b5"
+  },
+  "context_archive": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\accepted-context",
+  "artifacts_sha256": {
+    "reports\\mentor\\MT-2026-11-15-literature-review-v8\\response.md": "333329345a99f4cfd51d686d318bb450e20b134b9e204c6f1c5feb4774ac85bb",
+    "reports\\mentor\\MT-2026-11-15-literature-review-v8\\claims.json": "bdca53d896e286a65566fde730979cd7c8707970d053068c9a0de79ea0782f78",
+    "reports\\mentor\\MT-2026-11-15-literature-review-v8\\decision.json": "087d1daab17e1be7b35b602e22ce07d0c7ab519447d470e43151d3f25f3ced47"
+  },
+  "facts_sha256": "de49218b7a6ce2eeee872df7df1a02d6a11509c1e53364e58b51d6bcb2197513",
+  "request_sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811",
+  "state_counters": {
+    "request_answer_attempts": 4,
+    "request_sources_attempted": 13,
+    "request_work_seconds": {
+      "sources": 128.45199999999022,
+      "answer": 158.85900000005495
+    },
+    "request_coordinator_seconds": 1023.0469999999623,
+    "attempts_by_provider": {
+      "kimi_pro": 8,
+      "chatgpt": 3,
+      "deepseek1017": 4,
+      "chatgpt_critic": 1
+    },
+    "calls_by_provider": {
+      "kimi_pro": 8,
+      "chatgpt": 1,
+      "deepseek1017": 4,
+      "chatgpt_critic": 1
+    },
+    "budget_used_usd": 0.049417681
+  }
+}

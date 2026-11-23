@@ -1,0 +1,156 @@
+{
+  "night_id": "20261115",
+  "started": "2026-11-15 21:55",
+  "finished": "2026-11-15 21:59",
+  "tasks": [
+    {
+      "id": "collect-sources",
+      "goal_id": "MT-2026-11-15-literature-review-v7",
+      "status": "done",
+      "verify_pass": true,
+      "checks_ok": 8,
+      "checks_total": 8,
+      "artifacts": [
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md.json"
+      ],
+      "last_error": null,
+      "verify_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/verdicts/collect-sources-1794761857342056900-eb38e37c.json",
+      "receipt": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/receipt.json",
+      "evidence_level": "command_recorded"
+    },
+    {
+      "id": "collect-sources-r2",
+      "goal_id": "MT-2026-11-15-literature-review-v7",
+      "status": "done",
+      "verify_pass": true,
+      "checks_ok": 6,
+      "checks_total": 6,
+      "artifacts": [
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-3.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-3.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-4.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-4.md.json"
+      ],
+      "last_error": null,
+      "verify_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/verdicts/collect-sources-r2-1794761934250100400-5b7637f7.json",
+      "receipt": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215829-101b1f909363/receipt.json",
+      "evidence_level": "command_recorded"
+    },
+    {
+      "id": "answer-mentor",
+      "goal_id": "MT-2026-11-15-literature-review-v7",
+      "status": "pending",
+      "verify_pass": null,
+      "checks_ok": 0,
+      "checks_total": 0,
+      "artifacts": [],
+      "last_error": null,
+      "verify_file": null,
+      "receipt": null,
+      "evidence_level": "file_only_or_legacy"
+    }
+  ],
+  "budget_usd": 0.0,
+  "calls_by_provider": {
+    "kimi_pro": 4,
+    "chatgpt": 1,
+    "chatgpt_critic": 1
+  },
+  "attempts_by_provider": {
+    "kimi_pro": 4,
+    "chatgpt": 1,
+    "chatgpt_critic": 1
+  },
+  "violations": [],
+  "last_error": null,
+  "needs_human": "неполный/слишком большой контекст; модель не принимает результат: packet_too_large",
+  "lessons": [],
+  "plan_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/night_plan.yaml",
+  "goals_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/goals.yaml",
+  "request_id": "MT-2026-11-15-literature-review-v7",
+  "request_sha256": "9cb0ac979ec5f33d25047a281ccc85cfee9722ada10ca482330f5de5a6c11133",
+  "request_outcome": "blocked",
+  "request_gaps": [],
+  "request_limitations": [],
+  "retrieval_usage": {
+    "counts": 0,
+    "reserved_usd": 0.0,
+    "reported_cost_usd": 0,
+    "unknown_cost_attempts": 0,
+    "charge_usd": 0
+  },
+  "retrieval_charge_usd": 0,
+  "request_limits": {
+    "schema_version": 1,
+    "counts": {
+      "queries": {
+        "allowed": 6,
+        "used": 5,
+        "remaining": 1,
+        "planned": 5,
+        "unplanned_capacity": 1
+      },
+      "plan_revisions": {
+        "allowed": 1,
+        "used": 1,
+        "remaining": 0
+      },
+      "followup_rounds": {
+        "allowed": 1,
+        "used": 1,
+        "remaining": 0
+      },
+      "answer_attempts": {
+        "allowed": 2,
+        "used": 0,
+        "remaining": 2
+      }
+    },
+    "time": {
+      "sources": {
+        "allowed_seconds": 600.0,
+        "used_seconds": 75.18599999992875,
+        "remaining_seconds": 524.8140000000712,
+        "scope": "shared across all collection tasks"
+      },
+      "answer": {
+        "allowed_seconds": 900.0,
+        "used_seconds": 0.0,
+        "remaining_seconds": 900.0,
+        "scope": "shared across all answer attempts"
+      },
+      "work_total": {
+        "allowed_seconds": 1500.0,
+        "used_seconds": 75.18599999992875,
+        "remaining_seconds": 1424.8140000000712
+      },
+      "coordinator": {
+        "allowed_seconds": 3000.0,
+        "scope": "wall active excluding subscription wait, includes planning/review/verification"
+      }
+    },
+    "subscription_wait_seconds": 0.0
+  },
+  "goals": {
+    "global": "Ответить на задание в контексте проекта",
+    "stage": "request",
+    "stage_deadline": "not_assigned_by_owner",
+    "stage_closed": false,
+    "targets": [
+      {
+        "id": "MT-2026-11-15-literature-review-v7",
+        "kind": "local",
+        "text": "Здравствуйте, прошу сделать литературный обзор, что было сделано по Вашей теме до Вас.\n\nТогда далее будет проще сравнивать Ваши результаты с аналогами, если они есть.",
+        "status": "open",
+        "evidence": [],
+        "nights_without_progress": 1,
+        "blocked_reason": null
+      }
+    ]
+  }
+}

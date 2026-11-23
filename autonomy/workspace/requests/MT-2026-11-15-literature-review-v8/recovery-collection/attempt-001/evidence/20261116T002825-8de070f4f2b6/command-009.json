@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"on-device cloud edge hybrid speech recognition diarization real-time captions research latency privacy\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "701974795988458e93c8349edc69550dcbe32f15a76f33297cb1fcad4d0ae0f8",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794771001474532700,
+  "finished_ns": 1794771010099951900,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-009.stdout.txt",
+    "status": "file",
+    "sha256": "37c777049d7713030f0b8e8c227bde46d46763492ce5c5f54c47587828bc222f",
+    "size": 195,
+    "mtime_ns": 1794771010099951900
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-009.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794771010106962500
+  }
+}

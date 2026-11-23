@@ -1,0 +1,184 @@
+{
+  "night_id": "20261116",
+  "started": "2026-11-16 00:00",
+  "finished": "2026-11-16 09:39",
+  "tasks": [
+    {
+      "id": "collect-sources",
+      "goal_id": "MT-2026-11-15-literature-review-v8",
+      "status": "done",
+      "verify_pass": true,
+      "checks_ok": 24,
+      "checks_total": 24,
+      "artifacts": [
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json"
+      ],
+      "last_error": null,
+      "verify_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/collect-sources-1794771695533601300-7a09c4db.json",
+      "receipt": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/evidence/20261116T002825-8de070f4f2b6/receipt.json",
+      "evidence_level": "command_recorded"
+    },
+    {
+      "id": "answer-mentor",
+      "goal_id": "MT-2026-11-15-literature-review-v8",
+      "status": "partial",
+      "verify_pass": true,
+      "checks_ok": 4,
+      "checks_total": 4,
+      "artifacts": [
+        "reports/mentor/MT-2026-11-15-literature-review-v8/claims.json",
+        "reports/mentor/MT-2026-11-15-literature-review-v8/decision.json",
+        "reports/mentor/MT-2026-11-15-literature-review-v8/response.md"
+      ],
+      "last_error": null,
+      "verify_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/answer-mentor-1794803914826394700-8542b1f5.json",
+      "receipt": null,
+      "evidence_level": "file_only_or_legacy"
+    }
+  ],
+  "budget_usd": 0.0494,
+  "calls_by_provider": {
+    "kimi_pro": 8,
+    "chatgpt": 1,
+    "deepseek1017": 4,
+    "chatgpt_critic": 1
+  },
+  "attempts_by_provider": {
+    "kimi_pro": 8,
+    "chatgpt": 3,
+    "deepseek1017": 4,
+    "chatgpt_critic": 1
+  },
+  "violations": [],
+  "last_error": null,
+  "needs_human": "Сохранён проверенный частичный материал; поручение не выполнено полностью",
+  "lessons": [],
+  "plan_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/night_plan.yaml",
+  "goals_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/goals.yaml",
+  "request_id": "MT-2026-11-15-literature-review-v8",
+  "request_sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811",
+  "request_outcome": "partial",
+  "request_gaps": [
+    {
+      "topic": "Потоковое распознавание русской и многоязычной речи: модели, данные, WER, задержка и вычислительные требования",
+      "reason": "Нет подтверждённых первичных метрик WER/задержки для русских потоковых моделей; Golos — офлайн-корпус, asr_eval — инструмент оценки, onnx-asr — обёртка."
+    },
+    {
+      "topic": "End-to-end потоковая speaker-attributed ASR и альтернативные способы пословной атрибуции",
+      "reason": "t-SOT представляет одну линию; альтернативы token-level атрибуции и SURT не сопоставлены полноценно. DASHA не относится к end-to-end потоковой системе."
+    },
+    {
+      "topic": "Метрики, датасеты и протоколы сравнения WER, cpWER/tcpWER, multitalker WER, WDER, DER, задержки и ресурсов",
+      "reason": "Нет подтверждённых определений multitalker WER и WDER из первичных источников; только cpWER/tcpWER через MeetEval."
+    },
+    {
+      "topic": "Восприятие живых субтитров людьми с нарушением слуха, требования доступности и пользовательские критерии качества",
+      "reason": "C18 — один пользовательский комментарий, не исследование. Научно подтверждённые критерии восприятия и численные пороги в этом проходе не получены."
+    }
+  ],
+  "request_limitations": [
+    "Тема 2 (русский потоковый ASR) не подтверждена первичными метриками WER/задержки",
+    "Тема 6 (multitalker WER, WDER) подтверждена только частично через MeetEval (cpWER/tcpWER)",
+    "Сравнение 2–3 инструментов по closes частично: sherpa-onnx и onnx-asr подтверждены, Vosk/T-one — нет",
+    "Научное подтверждение пользовательских критериев не получено; форум не задаёт пороги качества",
+    "Лицензии весов и данных проверены не для всех источников",
+    "Нет подтверждённых первичных источников по русским потоковым моделям с WER/задержкой"
+  ],
+  "retrieval_usage": {
+    "counts": 0,
+    "reserved_usd": 0.0,
+    "reported_cost_usd": 0,
+    "unknown_cost_attempts": 0,
+    "charge_usd": 0
+  },
+  "retrieval_charge_usd": 0,
+  "request_limits": {
+    "schema_version": 1,
+    "counts": {
+      "queries": {
+        "allowed": 30,
+        "used": 13,
+        "remaining": 17,
+        "planned": 12,
+        "unplanned_capacity": 18
+      },
+      "plan_revisions": {
+        "allowed": 3,
+        "used": 1,
+        "remaining": 2
+      },
+      "followup_rounds": {
+        "allowed": 4,
+        "used": 0,
+        "remaining": 4
+      },
+      "answer_attempts": {
+        "allowed": 4,
+        "used": 4,
+        "remaining": 0
+      }
+    },
+    "time": {
+      "sources": {
+        "allowed_seconds": 2700.0,
+        "used_seconds": 128.45199999999022,
+        "remaining_seconds": 2571.54800000001,
+        "scope": "shared across all collection tasks"
+      },
+      "answer": {
+        "allowed_seconds": 1800.0,
+        "used_seconds": 158.85900000005495,
+        "remaining_seconds": 1641.140999999945,
+        "scope": "shared across all answer attempts"
+      },
+      "work_total": {
+        "allowed_seconds": 4500.0,
+        "used_seconds": 287.31100000004517,
+        "remaining_seconds": 4212.688999999955
+      },
+      "coordinator": {
+        "allowed_seconds": 7200.0,
+        "scope": "wall active excluding subscription wait, includes planning/review/verification"
+      }
+    },
+    "subscription_wait_seconds": 0.0
+  },
+  "goals": {
+    "global": "Ответить на задание в контексте проекта",
+    "stage": "request",
+    "stage_deadline": "not_assigned_by_owner",
+    "stage_closed": false,
+    "targets": [
+      {
+        "id": "MT-2026-11-15-literature-review-v8",
+        "kind": "local",
+        "text": "Здравствуйте, прошу сделать литературный обзор, что было сделано по Вашей теме до Вас.\n\nТогда далее будет проще сравнивать Ваши результаты с аналогами, если они есть.",
+        "status": "open",
+        "evidence": [],
+        "nights_without_progress": 1,
+        "blocked_reason": null
+      }
+    ]
+  }
+}

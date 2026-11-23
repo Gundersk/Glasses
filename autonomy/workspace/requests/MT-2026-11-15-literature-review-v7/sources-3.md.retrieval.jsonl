@@ -1,0 +1,7 @@
+{"accessed": "2026-11-15T16:58:30Z", "scope_id": "MT-2026-11-15-literature-review-v7", "provider": "archive", "operation": "scan", "outcome": "complete", "eligible_urls": 27, "max_age_days": 30}
+{"accessed": "2026-11-15T16:58:30Z", "scope_id": "MT-2026-11-15-literature-review-v7", "provider": "tinyfish", "operation": "search", "outcome": "started"}
+{"accessed": "2026-11-15T16:58:40Z", "scope_id": "MT-2026-11-15-literature-review-v7", "provider": "tinyfish", "operation": "search", "outcome": "response_received"}
+{"accessed": "2026-11-15T16:58:40Z", "scope_id": "MT-2026-11-15-literature-review-v7", "provider": "archive", "operation": "read", "requested_url": "https://ieeexplore.ieee.org/abstract/document/10889243", "outcome": "miss", "error_code": "no_bound_origin"}
+{"accessed": "2026-11-15T16:58:40Z", "scope_id": "MT-2026-11-15-literature-review-v7", "provider": "archive", "operation": "read", "requested_url": "https://arxiv.org/html/2410.05986v1", "outcome": "miss", "error_code": "no_bound_origin"}
+{"accessed": "2026-11-15T16:58:40Z", "scope_id": "MT-2026-11-15-literature-review-v7", "provider": "tinyfish", "operation": "read", "outcome": "started", "requested_urls": ["https://ieeexplore.ieee.org/abstract/document/10889243", "https://arxiv.org/html/2410.05986v1"]}
+{"accessed": "2026-11-15T16:58:42Z", "scope_id": "MT-2026-11-15-literature-review-v7", "provider": "tinyfish", "operation": "read", "requested_urls": ["https://ieeexplore.ieee.org/abstract/document/10889243", "https://arxiv.org/html/2410.05986v1"], "outcome": "available", "error_codes": []}

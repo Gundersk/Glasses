@@ -1,0 +1,39 @@
+{
+  "closes": "LG-2026-11-17-01",
+  "started": "2026-11-17T18:34:30.274702+05:00",
+  "authorization": "Владелец: Разрешаю; docs/audits/2026-11-17/v8-primary-editorial-continuation.md",
+  "authorization_encoding_note": "23.11 parent restored the literal owner word from the conversation; previous serialization contained question marks",
+  "updated": "2026-11-23",
+  "status": "PAUSED_OWNER_SEARCH_REPAIR",
+  "resume_requires_owner_command": true,
+  "historic_author_attempts": 6,
+  "historic_queries": 21,
+  "historic_script_budget_usd": 0.049417681,
+  "primary_cost_usd": null,
+  "units": [
+    {
+      "unit": "research-asr-attribution",
+      "session": "ses_e1649c607ffeaGDJbjjn1DSWSg",
+      "status": "paused_handoff_received",
+      "queries_reported_current_segment": 0,
+      "checkpoint": "search-asr-attribution.json",
+      "query_cap": 4
+    },
+    {
+      "unit": "research-hci-metrics",
+      "session": "ses_e1649519fffe0HgyuIxgdDZ8ij",
+      "status": "paused_handoff_received",
+      "queries_reported_current_segment": 0,
+      "checkpoint": "search-hci-metrics.json",
+      "query_cap": 4
+    }
+  ],
+  "protected_artifacts_sha256": {
+    "response.md": "333329345a99f4cfd51d686d318bb450e20b134b9e204c6f1c5feb4774ac85bb",
+    "claims.json": "bdca53d896e286a65566fde730979cd7c8707970d053068c9a0de79ea0782f78",
+    "decision.json": "087d1daab17e1be7b35b602e22ce07d0c7ab519447d470e43151d3f25f3ced47"
+  },
+  "native_generate_replayed": false,
+  "night_started": false,
+  "new_experiments_run": false
+}

@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"streaming speaker attributed speech recognition t-SOT SURT serialized output training original paper\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "ba5704370e05a870187b2c76e42698306d3d0ce90c4b953a5474beaf0eda3bf1",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794770931301655400,
+  "finished_ns": 1794770942469893600,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-003.stdout.txt",
+    "status": "file",
+    "sha256": "9009cf108a8ab98fe23d5d7b03561b4dcf2f069dbfa273f9bae1796e0d72f6a1",
+    "size": 194,
+    "mtime_ns": 1794770942469893600
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-003.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794770942475894300
+  }
+}

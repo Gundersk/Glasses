@@ -1,0 +1,31 @@
+normal: rc= 0 | normal ok
+timeout path: rc=-1 за 6.2s | grandchild pid=21956
+stdout tail: 8 / �⢥� �� 127.0.0.1: �᫮ ����=32 �६�<1�� TTL=128 / �⢥� �� 127.0.0.1: �᫮ ����=32 �६�<1�� TTL=128 /  / [TIMEOUT 6s — дерево убито]
+внук после таймаута: DEAD
+TREE-KILL OK: дерево процессов умирает по таймауту
+V7_REPLAY {"characters": 182355, "system": 2612, "user": 179743}
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpalkvynch\source.md (ссылок: 1)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmp1uuyp5zj\source.md (ссылок: 1)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpwjkcoacg\source.md (ссылок: 0)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpjg6okoql\source.md (ссылок: 2)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpja0b3enf\note.md (ссылок: 1)
+
+STDERR
+======================================================================
+ERROR: test_runner_forwards_contract_without_profile (test_critic_strategy.CriticStrategyTests.test_runner_forwards_contract_without_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\tests\test_critic_strategy.py", line 52, in test_runner_forwards_contract_without_profile
+    cfg = runner.load_config()
+          ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\runner.py", line 219, in load_config
+    intake.rel(intake.root(spec["id"])) + "/sources-*"]
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\intake.py", line 33, in root
+    raise ValueError("id: ожидается MT-YYYY-MM-DD-slug")
+ValueError: id: ожидается MT-YYYY-MM-DD-slug
+
+----------------------------------------------------------------------
+Ran 537 tests in 31.223s
+
+FAILED (errors=1, skipped=2)

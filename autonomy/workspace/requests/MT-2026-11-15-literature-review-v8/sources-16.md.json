@@ -1,0 +1,449 @@
+{
+  "query": "SURT streaming unmixing recognition transducer speaker attributed ASR Raj original paper AMI evaluation",
+  "accessed": "2026-11-17T11:57:50Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2609.02812",
+      "content": "# Electrical Engineering and Systems Science > Audio and Speech Processing\n\n[Submitted on 2 Sep 2026 (v1), last revised 10 Sep 2026 (this version, v2)]\n\n# Title:VibeVoice-ASR-Streaming Technical Report\n\nView a PDF of the paper titled VibeVoice-ASR-Streaming Technical Report, by Yujie Tu and 13 other authors\n\nView PDF\nHTML (experimental)\n> Abstract:Traditional speaker-attributed ASR systems treated ASR and speaker diarization as two separate tasks. Recently, end-to-end models such as VibeVoice-ASR have unified the two tasks within a single model. However, existing unified models still mainly support offline recognition, making it difficult to meet the low-latency requirements of real-time voice assistants and agents. To tackle this issue, we present VibeVoice-ASR-Streaming, one of the first LLM-based end-to-end approaches to streaming speaker-attributed ASR. It interleaves fixed-size audio chunks, a small amount of lookahead audio and previous text. This allows the model to produce ''who said what'' as speech arrives, without a separate diarization stage. For transcription accuracy, our 7B model achieves the lowest average WER/CER across five evaluation sets. For speaker attribution, it achieves the best or tied-best on 12 of 13 evaluation settings. We release the 1.5B and 7B model weights together with inference code.\n\n|  |  |\n| --- | --- |\n| Subjects: | Audio and Speech Processing (eess.AS) |\n| Cite as: | arXiv:2609.02812 [eess.AS] |\n|  | (or  arXiv:2609.02812v2 [eess.AS] for this version) |\n|  | https://doi.org/10.48550/arXiv.2609.02812 arXiv-issued DOI via DataCite |\n\n## Submission history\n\nFrom: Yujie Tu [view email]   \n **[v1]**\nWed, 2 Sep 2026 16:52:55 UTC (4,788 KB)  \n**[v2]**\nThu, 10 Sep 2026 13:32:35 UTC (4,788 KB)\n\nFull-text links:\n\n## Access Paper:\n\nView a PDF of the paper titled VibeVoice-ASR-Streaming Technical Report, by Yujie Tu and 13 other authors\n\n* View PDF\n* HTML (experimental)\n* TeX Source\n\nview license\n\n### Current browse context:\n\neess.AS\n\n< prev\n  |   \nnext >\n\nnew\n | \nrecent\n | 2026-09\n\nChange to browse by:\n\neess\n\n### References & Citations\n\n* SciX\n* Google Scholar\n* Semantic Scholar\n\nLoading...\n\n## BibTeX formatted citation\n\nData provided by:\n\n### Bookmark\n\n\n\nBibliographic Tools\n\n# Bibliographic and Citation Tools\n\nBibliographic Explorer Toggle\n\nBibliographic Explorer *(What is the Explorer?)*\n\nConnected Papers Toggle\n\nConnected Papers *(What is Connected Papers?)*\n\nLitmaps Toggle\n\nLitmaps *(What is Litmaps?)*\n\nscite.ai Toggle\n\nscite Smart Citations *(What are Smart Citations?)*\n\nCode, Data, Media\n\n# Code, Data and Media Associated with this Article\n\nalphaXiv Toggle\n\nalphaXiv *(What is alphaXiv?)*\n\nLinks to Code Toggle\n\nCatalyzeX Code Finder for Papers *(What is CatalyzeX?)*\n\nDagsHub Toggle\n\nDagsHub *(What is DagsHub?)*\n\nGotitPub Toggle\n\nGotit.pub *(What is GotitPub?)*\n\nHuggingface Toggle\n\nHugging Face *(What is Huggingface?)*\n\nScienceCast Toggle\n\nScienceCast *(What is ScienceCast?)*\n\nDemos\n\n# Demos\n\nReplicate Toggle\n\nReplicate *(What is Replicate?)*\n\nSpaces Toggle\n\nHugging Face Spaces *(What is Spaces?)*\n\nSpaces Toggle\n\nTXYZ.AI *(What is TXYZ.AI?)*\n\nRelated Papers\n\n# Recommenders and Search Tools\n\nLink to Influence Flower\n\nInfluence Flower *(What are Influence Flowers?)*\n\nCore recommender toggle\n\nCORE Recommender *(What is CORE?)*\n\n* Author\n* Venue\n* Institution\n* Topic\n\n\nAbout arXivLabs\n\n# arXivLabs: experimental projects with community collaborators\n\narXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.\n\nBoth individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.\n\nHave an idea for a project that will add value for arXiv's community? **Learn more about arXivLabs**.",
+      "retrieval": {
+        "method": "archive",
+        "source_path": "autonomy/workspace/requests/MT-2026-11-13-literature-review-v3/sources-2.md.json",
+        "source_sha256": "b07df71ce545f0f053114222d09d732e7cf251c2a11898428c67f309dd62cdc1",
+        "receipt_path": "autonomy/workspace/requests/MT-2026-11-13-literature-review-v3/run/evidence/20261114T190525-c19db36126fb/receipt.json",
+        "receipt_sha256": "9d30a1472d2aeabe7ebb026fde683c350e65b07671a7c855226c26a36f1d2e9a",
+        "original_accessed": "2026-11-14T14:05:47Z",
+        "captured_accessed": "2026-11-14T14:05:47Z",
+        "max_age_days": 30,
+        "verified_at": "2026-11-17T11:57:50.011782Z",
+        "age_days": 2.911145969699074,
+        "limitation": "Archived fetched text; no scientific acceptance inherited"
+      }
+    },
+    {
+      "url": "https://huggingface.co/papers/2609.02812",
+      "content": "Papers\n\narxiv:2609.02812\n\n# VibeVoice-ASR-Streaming Technical Report\n\nPublished on Sep 2\n\n·  Submitted by  zhiliang  on Sep 3\n\n \n\n·  Microsoft\n\nUpvote\n\n16\n\nAuthors: \n\n,\n\n,\n\n,\n\nLi Dong  ,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n,\n\n## Abstract\n\nA streaming, LLM-based end-to-end model unifies speaker-attributed speech recognition and diarization for low-latency real-time applications.\n\nGenerated by thinkingmachines/Inkling-Small\n\nTraditional speaker-attributed ASR systems treated ASR and speaker diarization as two separate tasks. Recently, end-to-end models such as VibeVoice-ASR have unified the two tasks within a single model. However, existing unified models still mainly support offline recognition, making it difficult to meet the low-latency requirements of real-time voice assistants and agents. To tackle this issue, we present VibeVoice-ASR-Streaming, one of the first LLM-based end-to-end approaches to streaming speaker-attributed ASR. It interleaves fixed-size audio chunks, a small amount of lookahead audio and previous text. This allows the model to produce ''who said what'' as speech arrives, without a separate diarization stage. For transcription accuracy, our 7B model achieves the lowest average WER/CER across five evaluation sets. For speaker attribution, it achieves the best or tied-best on 12 of 13 evaluation settings. We release the 1.5B and 7B model weights together with inference code.\n\nView arXiv page View PDF     Add to collection\n\n    \n\n### Community\n\nzzliang\n\n   Paper submitter    Sep 3\n\nVibeVoice-ASR-Streaming, a unified streaming ASR model that continuously transcribes ''who said what'' as speech arrives,\n\nlibrarian-bot\n\n       Sep 4\n\nThis is an automated message from the Librarian Bot. I found the following papers similar to this paper.\n\nThe following papers were recommended by the Semantic Scholar API\n\nPlease give a thumbs up to this comment if you found it helpful!\n\nIf you want recommendations for any Paper on Hugging Face checkout this Space\n\nYou can directly ask Librarian Bot for paper recommendations by tagging it in a comment: `@librarian-bot recommend`\n\nUpload images, audio, and videos by dragging in the text input, pasting, or clicking here.\n\nTap or paste here to upload images\n\n· Sign up or log in to comment\n\nUpvote\n\n16\n\nGet this paper in your agent:\n\n`hf papers read 2609.02812`\n\nDon't have the latest CLI?\n\n`curl -LsSf https://hf.co/cli/install.sh | bash`\n\n## Models citing this paper 10\n\n Browse 10 models citing this paper\n\n## Datasets citing this paper 0\n\nNo dataset linking this paper\n\nCite arxiv.org/abs/2609.02812 in a dataset README.md to link it from this page.\n\n### Spaces citing this paper 4\n\n## Collections including this paper 1",
+      "retrieval": {
+        "method": "archive",
+        "source_path": "autonomy/workspace/requests/MT-2026-11-13-literature-review-v4/sources-1.md.json",
+        "source_sha256": "3980a4cf981e6cf579021f5ea15d495b223c0367a9430e70eedb80d9a48ae8b9",
+        "receipt_path": "autonomy/workspace/requests/MT-2026-11-13-literature-review-v4/run/evidence/20261114T191905-373b99a32843/receipt.json",
+        "receipt_sha256": "20abb1c70b69fb3ab4ae45f7c3221e5cd60156be4e88471fac51e215763b5644",
+        "original_accessed": "2026-11-14T14:19:24Z",
+        "captured_accessed": "2026-11-14T14:19:24Z",
+        "max_age_days": 30,
+        "verified_at": "2026-11-17T11:57:50.011782Z",
+        "age_days": 2.9016899511805554,
+        "limitation": "Archived fetched text; no scientific acceptance inherited"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://arxiv.org/abs/2609.02812",
+        "canonical_url": "https://arxiv.org/abs/2609.02812",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "arxiv:2609.02812#group-0",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/abs/2609.02812",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 1,
+        "url": "https://doi.org/10.48550/arxiv.2107.02852",
+        "canonical_url": "https://doi.org/10.48550/arxiv.2107.02852",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2107.02852#group-1",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://doi.org/10.48550/arxiv.2107.02852",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "doi.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 2,
+        "url": "https://huggingface.co/papers/2609.02812",
+        "canonical_url": "https://huggingface.co/papers/2609.02812",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://huggingface.co/papers/2609.02812#group-2",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/papers/2609.02812",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 3,
+        "url": "https://arxiv.org/html/2410.05986v1",
+        "canonical_url": "https://arxiv.org/html/2410.05986v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2410.05986#group-3",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2410.05986v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 4,
+        "url": "https://huggingface.co/blog/nvidia/nemotron-diarization",
+        "canonical_url": "https://huggingface.co/blog/nvidia/nemotron-diarization",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/blog/nvidia/nemotron-diarization#group-4",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/blog/nvidia/nemotron-diarization",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 5,
+        "url": "https://arxiv.org/html/2101.08473v2",
+        "canonical_url": "https://arxiv.org/html/2101.08473v2",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2101.08473#group-5",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2101.08473v2",
+        "versions": [
+          "v2"
+        ],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 6,
+        "url": "https://arxiv.org/pdf/2604.11269",
+        "canonical_url": "https://arxiv.org/pdf/2604.11269",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2604.11269#group-6",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2604.11269",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 7,
+        "url": "https://huggingface.co/papers?q=ASR%20evaluation",
+        "canonical_url": "https://huggingface.co/papers?q=ASR+evaluation",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/papers?q=ASR+evaluation#group-7",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/papers?q=ASR%20evaluation",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 8,
+        "url": "https://sibnn.github.io/asr_eval/guide_streaming_evaluation.html",
+        "canonical_url": "https://sibnn.github.io/asr_eval/guide_streaming_evaluation.html",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://sibnn.github.io/asr_eval/guide_streaming_evaluation.html#group-8",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://sibnn.github.io/asr_eval/guide_streaming_evaluation.html",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "sibnn.github.io",
+        "primary_source_hints": []
+      },
+      {
+        "index": 9,
+        "url": "https://www.mindstudio.ai/blog/what-is-nvidia-nemotron-3-5-asr",
+        "canonical_url": "https://mindstudio.ai/blog/what-is-nvidia-nemotron-3-5-asr",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://mindstudio.ai/blog/what-is-nvidia-nemotron-3-5-asr#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.mindstudio.ai/blog/what-is-nvidia-nemotron-3-5-asr",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "mindstudio.ai",
+        "primary_source_hints": []
+      },
+      {
+        "index": 10,
+        "url": "https://arcxiv.org/abs/2601.20992",
+        "canonical_url": "https://arcxiv.org/abs/2601.20992",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://arcxiv.org/abs/2601.20992#group-10",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://arcxiv.org/abs/2601.20992",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "arcxiv.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 11,
+        "url": "https://arxiv.org/html/1901.01342v2",
+        "canonical_url": "https://arxiv.org/html/1901.01342v2",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:1901.01342#group-11",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/1901.01342v2",
+        "versions": [
+          "v2"
+        ],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 12,
+        "url": "https://arxiv.org/html/2508.10580",
+        "canonical_url": "https://arxiv.org/html/2508.10580",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2508.10580#group-12",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2508.10580",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 13,
+        "url": "https://github.com/TaoRuijie/TalkNet-ASD",
+        "canonical_url": "https://github.com/TaoRuijie/TalkNet-ASD",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/TaoRuijie/TalkNet-ASD#group-13",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/TaoRuijie/TalkNet-ASD",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 14,
+        "url": "https://huggingface.co/alphacep/vosk-model-small-streaming-uz/commit/ead769744f9f71955db00a7b8685143e2f1b88c7",
+        "canonical_url": "https://huggingface.co/alphacep/vosk-model-small-streaming-uz/commit/ead769744f9f71955db00a7b8685143e2f1b88c7",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/alphacep/vosk-model-small-streaming-uz/commit/ead769744f9f71955db00a7b8685143e2f1b88c7#group-14",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/alphacep/vosk-model-small-streaming-uz/commit/ead769744f9f71955db00a7b8685143e2f1b88c7",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 15,
+        "url": "https://huggingface.co/alphacep/vosk-model-streaming-ru/blame/83bbf6f40059480e96251be8aed3d32bc7c80c33/README.md",
+        "canonical_url": "https://huggingface.co/alphacep/vosk-model-streaming-ru/blame/83bbf6f40059480e96251be8aed3d32bc7c80c33/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/alphacep/vosk-model-streaming-ru/blame/83bbf6f40059480e96251be8aed3d32bc7c80c33/README.md#group-15",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/alphacep/vosk-model-streaming-ru/blame/83bbf6f40059480e96251be8aed3d32bc7c80c33/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 16,
+        "url": "https://www.isca-archive.org/interspeech_2022/park22e_interspeech.pdf",
+        "canonical_url": "https://isca-archive.org/interspeech_2022/park22e_interspeech.pdf",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://isca-archive.org/interspeech_2022/park22e_interspeech.pdf#group-16",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.isca-archive.org/interspeech_2022/park22e_interspeech.pdf",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "isca-archive.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 17,
+        "url": "https://arxiv.org/html/2305.12831v3",
+        "canonical_url": "https://arxiv.org/html/2305.12831v3",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2305.12831#group-17",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2305.12831v3",
+        "versions": [
+          "v3"
+        ],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 18,
+        "url": "https://github.com/DongKeon/Awesome-Speaker-Diarization",
+        "canonical_url": "https://github.com/DongKeon/Awesome-Speaker-Diarization",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/DongKeon/Awesome-Speaker-Diarization#group-18",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/DongKeon/Awesome-Speaker-Diarization",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 19,
+        "url": "https://github.com/collabora/WhisperLive/pull/491/files",
+        "canonical_url": "https://github.com/collabora/WhisperLive/pull/491/files",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/collabora/WhisperLive/pull/491/files#group-19",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/collabora/WhisperLive/pull/491/files",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 0,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      }
+    ],
+    "selected": [
+      "https://arxiv.org/abs/2609.02812",
+      "https://huggingface.co/papers/2609.02812"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 35,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "unavailable",
+      "error_code": "transport_error"
+    },
+    {
+      "provider": "archive",
+      "operation": "local_candidates",
+      "outcome": "success",
+      "limitation": "Not a fresh web search"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://arxiv.org/abs/2609.02812",
+      "outcome": "success",
+      "source_path": "autonomy/workspace/requests/MT-2026-11-13-literature-review-v3/sources-2.md.json",
+      "source_sha256": "b07df71ce545f0f053114222d09d732e7cf251c2a11898428c67f309dd62cdc1"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://huggingface.co/papers/2609.02812",
+      "outcome": "success",
+      "source_path": "autonomy/workspace/requests/MT-2026-11-13-literature-review-v4/sources-1.md.json",
+      "source_sha256": "3980a4cf981e6cf579021f5ea15d495b223c0367a9430e70eedb80d9a48ae8b9"
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [],
+  "error_codes": [],
+  "search_results_count": 20,
+  "fetch_attempted": true
+}

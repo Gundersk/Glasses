@@ -1,0 +1,7 @@
+{"accessed": "2026-11-15T19:29:24Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "archive", "operation": "scan", "outcome": "complete", "eligible_urls": 35, "max_age_days": 30}
+{"accessed": "2026-11-15T19:29:24Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "search", "outcome": "started"}
+{"accessed": "2026-11-15T19:29:28Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "search", "outcome": "response_received"}
+{"accessed": "2026-11-15T19:29:28Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "archive", "operation": "read", "requested_url": "https://arxiv.org/html/2307.11394v3", "outcome": "miss", "error_code": "no_bound_origin"}
+{"accessed": "2026-11-15T19:29:28Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "archive", "operation": "read", "requested_url": "https://github.com/fgnt/meeteval", "outcome": "miss", "error_code": "no_bound_origin"}
+{"accessed": "2026-11-15T19:29:28Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "read", "outcome": "started", "requested_urls": ["https://arxiv.org/html/2307.11394v3", "https://github.com/fgnt/meeteval"]}
+{"accessed": "2026-11-15T19:29:45Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "read", "requested_urls": ["https://arxiv.org/html/2307.11394v3", "https://github.com/fgnt/meeteval"], "outcome": "available", "error_codes": []}

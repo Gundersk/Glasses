@@ -1,0 +1,48 @@
+21:55:08 [+   0.0s] STEP  PLAN
+21:55:08 [+   0.0s] INFO  план с диска: перегенерация не нужна, проверяю критиком
+21:55:59 [+  50.5s] INFO  critic: kimi_pro ok in=18351 out=3402 reasoning=2094 cost=$0.0000 lat=50.5s
+21:56:07 [+  58.5s] INFO  planner: chatgpt ok in=16452 out=155 reasoning=33 cost=$0.0000 lat=8.0s
+21:56:45 [+  96.6s] INFO  critic: kimi_pro ok in=18522 out=2220 reasoning=1302 cost=$0.0000 lat=38.1s
+21:56:45 [+  96.6s] INFO  критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v7\run\outbox\critique.md
+21:56:45 [+  96.6s] INFO  критик: approve (раундов 2, замечаний 3)
+21:56:45 [+  96.6s] OK    план построен: 2 задач: collect-sources->MT-2026-11-15-literature-review-v7, answer-mentor->MT-2026-11-15-literature-review-v7
+21:56:45 [+  96.8s] STEP  EXECUTE задача=collect-sources
+21:56:45 [+  96.9s] INFO  summary: утверждённый протокол без LLM
+21:56:45 [+  96.9s] INFO  $ python -m autonomy.research "smart glasses live captions deaf hard of hearing speaker identification research study accessibility products official" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7
+21:57:07 [+ 119.0s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v7\sources-0.md (ссылок: 2)
+
+21:57:07 [+ 119.0s] INFO  $ python -m autonomy.research "CHiME-8 MMCSG speaker attributed ASR online offline diarization cpWER WDER DER audio visual active speaker detection benchmark papers" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-1.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7
+21:57:21 [+ 133.0s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v7\sources-1.md (ссылок: 2)
+
+21:57:21 [+ 133.0s] INFO  $ python -m autonomy.research "Russian streaming speech recognition ASR benchmark WER latency dataset Vosk sherpa-onnx model code weights data licenses hardware official documentation" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7
+21:57:36 [+ 148.1s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v7\sources-2.md (ссылок: 2)
+
+21:57:37 [+ 148.2s] STEP  VERIFY задача=collect-sources
+21:57:37 [+ 148.5s] INFO  verify: pass=True (collect-sources-1794761857342056900-eb38e37c.json)
+21:57:37 [+ 148.6s] STEP  REVIEW задача=collect-sources
+21:57:54 [+ 165.8s] INFO  verifier: kimi_pro ok in=21183 out=632 reasoning=331 cost=$0.0000 lat=17.2s
+21:57:54 [+ 165.8s] INFO  вердикт контролёра: SEARCH — Прочитанные страницы покрывают очковые субтитры (hla-fl.org) и аудиовизуальную диаризацию (MISP 2022), частично — потоковый русский ASR (Vosk ru streaming, WER 11.3, apache-2.0). Не покрыты ключевые к
+21:57:54 [+ 166.0s] INFO  дополнительные запросы в пределах поручения; нужен новый независимый critic
+21:57:54 [+ 166.0s] STEP  PLAN
+21:57:54 [+ 166.0s] INFO  план с диска: перегенерация не нужна, проверяю критиком
+21:58:29 [+ 200.5s] INFO  critic: chatgpt_critic ok in=21091 out=510 reasoning=516 cost=$0.0000 lat=34.5s
+21:58:29 [+ 200.5s] INFO  критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v7\run\outbox\critique.md
+21:58:29 [+ 200.5s] INFO  критик: approve (раундов 1, замечаний 1)
+21:58:29 [+ 200.6s] OK    план построен: 3 задач: collect-sources->MT-2026-11-15-literature-review-v7, collect-sources-r2->MT-2026-11-15-literature-review-v7, answer-mentor->MT-2026-11-15-literature-review-v7
+21:58:29 [+ 200.9s] STEP  EXECUTE задача=collect-sources-r2
+21:58:29 [+ 200.9s] INFO  summary: утверждённый протокол без LLM
+21:58:29 [+ 200.9s] INFO  $ python -m autonomy.research "CHiME-8 MMCSG speaker-attributed ASR official challenge page cpWER WDER definition results" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-3.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7
+21:58:42 [+ 214.0s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v7\sources-3.md (ссылок: 2)
+
+21:58:42 [+ 214.0s] INFO  $ python -m autonomy.research "streaming diarization comparison pyannote speaker-diarization-3.1 sherpa-onnx streaming zipformer CPU hardware requirements latency" --max-pages 2 --out "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-4.md" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7
+21:58:53 [+ 225.0s] OK    rc=0: заметка: C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\workspace\requests\MT-2026-11-15-literature-review-v7\sources-4.md (ссылок: 2)
+
+21:58:53 [+ 225.1s] STEP  VERIFY задача=collect-sources-r2
+21:58:54 [+ 225.4s] INFO  verify: pass=True (collect-sources-r2-1794761934250100400-5b7637f7.json)
+21:58:54 [+ 225.5s] STEP  REVIEW задача=collect-sources-r2
+21:59:30 [+ 261.6s] INFO  verifier: kimi_pro ok in=26358 out=2043 reasoning=1785 cost=$0.0000 lat=36.0s
+21:59:30 [+ 261.6s] INFO  вердикт контролёра: SEARCH — Классы решений покрыты (продукты-очки, потоковый ASR с русским, pyannote/diarize диаризация, AV-диаризация MISP 2022, CHiME-8 MMCSG speaker-attributed ASR), но обязательное требование указать определе
+21:59:30 [+ 262.1s] STEP  EXECUTE задача=answer-mentor
+21:59:31 [+ 262.2s] STEP  REPORT
+21:59:31 [+ 262.2s] OK    отчёт: autonomy\workspace\requests\MT-2026-11-15-literature-review-v7\run\outbox\reports\20261115.md (и report.md)
+21:59:31 [+ 262.2s] OK    ночь завершена: бюджет $0.000, задачи: collect-sources=done, collect-sources-r2=done, answer-mentor=pending

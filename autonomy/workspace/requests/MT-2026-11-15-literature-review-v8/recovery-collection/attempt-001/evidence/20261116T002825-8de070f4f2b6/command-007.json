@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"speaker attributed transcription cpWER tcpWER WDER DER definitions evaluation original papers MeetEval\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "17f1290cddcc1628df1b1e6acfe75bdee277c1ea88f072c9e4844cdf9f9b1047",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794770964323997200,
+  "finished_ns": 1794770985470607200,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-007.stdout.txt",
+    "status": "file",
+    "sha256": "c28ac628797de24cd74c3d2260b987aa6a5005f6ffdf6b7add6463cfc59f7b1a",
+    "size": 194,
+    "mtime_ns": 1794770985471636200
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-007.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794770985478345900
+  }
+}

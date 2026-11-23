@@ -1,0 +1,355 @@
+{
+  "query": "deaf hard of hearing live captions latency comprehension user study participants ACM ASSETS CHI paper",
+  "accessed": "2026-11-17T11:57:49Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=CRyhfPrfywU",
+      "content": "Sign in to confirm you’re not a bot\n\nThis helps protect our community\n\nSign in\n\nLearn more\n\n# Smart Caption Glasses for the Deaf - AugmentOS\n\ncaydengineer (Cayden Pierce)\n\n9.93K subscribers\n\n## Comments\n\n## Comments 60\n\n## In this video\n\n## Chapters\n\nThese chapters are auto-generated\n\n### Introduction to Smart Glasses\n\n0:00\n\n### Live Demo of Live Captions\n\n0:28\n\n### User Experience with Captions\n\n1:12\n\n### Augment OS Real-World Test\n\n3:41\n\n### Future Impact of Technology\n\n4:49\n\n## Smart Caption Glasses for the Deaf - AugmentOS\n\ncaydengineer (Cayden Pierce)\n\n240Likes\n\n16KViews\n\n2025Feb 20\n\nAugmentOS has built-in live captions for the deaf and hard of hearing. They're fast, accurate, and 100% free. You can buy any pair of supported glasses (Even Realities G1, Vuzix Z100, Mentra Mach1) and instantly get high quality captions overlaid on your vision.\nCheck it out: https://AugmentOS.org/captions\n\nHow this was made\n\nAuto-dubbed\n\nAudio tracks for some languages were automatically generated. Learn more\n\nTranscript\n\nFollow along using the transcript.\n\n## Video details\n\nDate\n\nFeb 20, 2025\n\nViews\n\n16,268\n\nLikes\n\n240\n\n## Transcript\n\n### Captify\n\nHLAADiabloValley\n\n1.2K1y ago\n\nZGadgetReview\n\n12h ago\n\nDruffasa\n\n143K2w ago\n\nThe Diary Of A CEOand DavidPerlmutterMD\n\n1.8M2d ago\n\n### AirCaps glasses review - real-time captions\n\nBrian Frey\n\n2.7K4mo ago\n\n### FRAMED LANDSCAPE OIL PAINTINGS | FRAMED ART\n\nFramed Screensavers\n\n134K5y ago\n\nThe Weekly Show with Jon Stewartand Senator Bernie Sanders\n\n1.5M2d ago\n\nBorn Sharp\n\n3K7mo ago\n\nGallery Bloom TV\n\n1.8K1mo ago\n\nHearing Loss Association of America- Twin Cities\n\n2216mo ago\n\nScreen Decor Lab\n\n1.3K2mo ago\n\nCeleb Cuts\n\n3.7M2w ago\n\nDeaf Tech with Eric\n\n2.6K8mo ago\n\nGamma\n\n3.2K2y ago\n\nTV Frame Art Channel\n\n3.9K3mo ago\n\n### Inside AI Models: How All of Them ACTUALLY Work\n\nFuture Decoded\n\n31K3mo ago\n\nDoctor Eye Health\n\n42K1y ago",
+      "retrieval": {
+        "method": "archive",
+        "source_path": "autonomy/workspace/requests/MT-2026-11-14-literature-review-v6/sources-0.md.json",
+        "source_sha256": "9f25354fc1b030927b2cf9c3965df5215372e8947cbdf04bc3809d687f6a45c2",
+        "receipt_path": "autonomy/workspace/requests/MT-2026-11-14-literature-review-v6/run/evidence/20261114T210852-3b888687ef35/receipt.json",
+        "receipt_sha256": "c0139dc98df2643438bfef099e1cbb463120bae6e0884e526e92936cbd881802",
+        "original_accessed": "2026-11-14T16:09:16Z",
+        "captured_accessed": "2026-11-14T16:09:16Z",
+        "max_age_days": 30,
+        "verified_at": "2026-11-17T11:57:48.752021Z",
+        "age_days": 2.8253790743171296,
+        "limitation": "Archived fetched text; no scientific acceptance inherited"
+      }
+    },
+    {
+      "url": "https://hla-fl.org/hearing-help/captioning-glasses",
+      "content": "# Captioning Glasses: Live Captions in Your Line of Sight\n\nCaptioning glasses turn speech into text and float it in the lenses, so you can watch the speaker's face and read the words at the same time. Here is what is on the market, what it costs when the maker publishes a price, how the glasses compare with caption apps and CART, and where Floridians can try them.\n\nFind a chapter to see demosCaptioned telephones\n\n## What are captioning glasses?\n\nCaptioning glasses, also called caption glasses or subtitle glasses, are eyeglasses or clip-on displays that show live speech-to-text captions in your field of vision. A microphone on the glasses or on your phone picks up the speaker, software turns the speech into text, and the words appear on a small transparent display so you can keep looking at the person instead of down at a screen.\n\nMost current models rely on a smartphone app to do the speech recognition, which means they need a phone and usually an internet connection or a downloaded language pack. Accuracy depends on the same things that affect any automatic captioning: how close and clear the speaker is, background noise, accents and specialized vocabulary.\n\nThey are a different product from \"hearing glasses.\" Hearing glasses put open-ear speakers and microphones in the frame to amplify sound. Captioning glasses show text and make no sound at all, which is why many people with severe loss, or who simply tire of straining to hear, find them useful.\n\n## Caption glasses on the market\n\nPrices below are only listed where the manufacturer publishes them, and they change often. Check the maker's page before you buy.\n\n### XRAI\n\nXRAI is a captioning app that works on a phone alone or with augmented-reality glasses. The company sells its own glasses, the XRAI AR2, and lists other compatible AR glasses on its site. The app advertises real-time captions, translation across hundreds of languages, speaker identification and conversation summaries. At the time of writing the AR2 glasses were listed at $699, with the app sold by subscription.\n\n### TranscribeGlass\n\nTranscribeGlass is a small clip-on display that attaches to your own eyeglasses and shows captions from any source on a transparent screen in front of one eye. It is aimed at deaf and hard of hearing people, older adults and anyone who wants captions in conversation, at work or in the cinema. The company does not publish a price on its home page and directs visitors to a waitlist.\n\n### Hearview\n\nHearview sells full smart glasses with captions projected in front of both eyes, powered by a phone app, with support for more than 30 languages and translation. At the time of writing the MYVU Air model was listed at a sale price of $419 against a regular price of $599, with prescription frames and sunglass clips sold separately.\n\n### Nuance Audio glasses are not captioning glasses\n\nNuance Audio glasses come up in the same searches, but they are hearing glasses: frames with built-in open-ear speakers and directional microphones that amplify the voice in front of you. They show no text. If your goal is to read what people say, they are not the product you are looking for.\n\n**Sources:** XRAI · TranscribeGlass · Hearview · Nuance Audio\n\n## Captioning glasses versus caption apps on a phone\n\nBefore spending several hundred dollars, try a caption app on the phone you already own. Google's Live Transcribe is free on Android, comes preinstalled on Pixel phones, and can download language packs so it works without a signal. Apple's Live Captions does the same job on iPhone. Otter and Ava are popular paid apps that add features such as saving transcripts, naming speakers and sharing a caption session with a group.\n\n### Where glasses win\n\n* Eye contact. You read and watch lips at the same time instead of looking down.\n* Hands free. Useful at a counter, on a tour or while eating.\n* Privacy. Nobody else sees the captions.\n\n### Where the phone wins\n\n* Cost. The app is free or a few dollars a month; the glasses are hundreds of dollars plus, for some, a subscription.\n* Screen size. A phone shows more lines of text, which helps when captions run behind.\n* Sharing. You can hand a phone to a companion or put it between two speakers at a table.\n* Battery. Small glasses displays run a few hours; a phone lasts the day.\n\nUnder the display, the speech recognition in most glasses is the same automatic captioning used by phone apps, so the accuracy is similar. The glasses change how you see the text, not how good it is.\n\n## Captioning glasses versus CART\n\nCART (Communication Access Realtime Translation) is a trained human captioner writing what is said, in person or remotely, at near-perfect accuracy with names, technical terms and punctuation right. It is the standard for meetings, classes, medical appointments and legal settings, and under the ADA it is one of the auxiliary aids a covered organization may need to provide at no charge to you.\n\nAutomatic captions in glasses or apps are a personal tool for everyday conversation. They are convenient and private but they make mistakes, especially with noise, several speakers or an accent the software has not heard. For anything where a wrong word matters, request CART or a qualified interpreter.\n\n## Where to try captioning glasses in Florida\n\n* HLAA-FL chapter meetings. Members bring devices they own and vendors sometimes demonstrate; ask your chapter what is coming up.\n* The HLAA national convention exhibit hall, where most captioning glasses makers show their products side by side.\n* Manufacturer trial or return periods. Buy only from a seller that states its return window in writing and test the glasses in the places you struggle most.\n* Florida vocational rehabilitation and some employers may fund captioning devices as a workplace accommodation; ask before you purchase.\n\nHLAA-FL chapters and groups · Programs and events\n\n## Captioning glasses questions\n\nDo captioning glasses work in noisy restaurants?\n\nPartly. The captions come from automatic speech recognition, and every such system loses accuracy as background noise rises. Glasses that use a microphone on the frame or let you place your phone near the speaker do better than a microphone in your pocket. Expect good results one-on-one across a table, mixed results in a loud bar, and better performance from a human captioner or a remote microphone in the hardest rooms.\n\nAre captioning glasses covered by insurance?\n\nGenerally no. Most health plans, including Medicare, do not cover captioning glasses. Some people have had them funded as a workplace accommodation through an employer or vocational rehabilitation, and veterans can ask the VA. Ask the seller whether they accept FSA or HSA cards, and keep receipts in case a program later reimburses assistive technology.\n\nWhat is the difference between captioning glasses and hearing glasses?\n\nCaptioning glasses show live text of what people say on a display in the lenses and make no sound. Hearing glasses, such as Nuance Audio, put speakers and microphones in the frame to amplify the voice in front of you, like an open-fit hearing aid built into eyewear. One is for reading, the other for listening.\n\nCan I get captions without buying glasses?\n\nYes. Live Transcribe on Android and Live Captions on iPhone are free, and paid apps such as Otter and Ava add transcripts and group sessions. For phone calls, Florida residents with hearing loss can get a free captioned telephone through FTRI. For meetings and events, ask the organizer for CART, which the ADA may require them to provide.\n\n## See the technology before you buy\n\nMembers at HLAA-FL chapters across Florida share what works for them, from caption apps to captioning glasses. Bring your questions to a meeting.\n\nFind a chapterFree captioned phones from FTRI",
+      "retrieval": {
+        "method": "archive",
+        "source_path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.json",
+        "source_sha256": "56d77474ab70801e66adc6d6d1f9c70c2c15f886d6822aa1613c435b1f40e646",
+        "receipt_path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/run/evidence/20261115T215645-f064a88351ef/receipt.json",
+        "receipt_sha256": "29cabac9ae7e3e8e6a1ddfe771b66d921f25f3e83f007591c85c9a9f6cf6d6be",
+        "original_accessed": "2026-11-15T16:57:07Z",
+        "captured_accessed": "2026-11-15T16:57:07Z",
+        "max_age_days": 30,
+        "verified_at": "2026-11-17T11:57:48.752021Z",
+        "age_days": 1.7921499076504628,
+        "limitation": "Archived fetched text; no scientific acceptance inherited"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://www.youtube.com/watch?v=CRyhfPrfywU",
+        "canonical_url": "https://youtube.com/watch?v=CRyhfPrfywU",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://youtube.com/watch?v=CRyhfPrfywU#group-0",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.youtube.com/watch?v=CRyhfPrfywU",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "youtube.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 1,
+        "url": "https://hla-fl.org/hearing-help/captioning-glasses",
+        "canonical_url": "https://hla-fl.org/hearing-help/captioning-glasses",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://hla-fl.org/hearing-help/captioning-glasses#group-1",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://hla-fl.org/hearing-help/captioning-glasses",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "hla-fl.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 2,
+        "url": "https://www.reddit.com/r/deaf/comments/1kpiq62/looking_for_any_smart_glasses_that_support/",
+        "canonical_url": "https://reddit.com/r/deaf/comments/1kpiq62/looking_for_any_smart_glasses_that_support",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://reddit.com/r/deaf/comments/1kpiq62/looking_for_any_smart_glasses_that_support#group-2",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.reddit.com/r/deaf/comments/1kpiq62/looking_for_any_smart_glasses_that_support/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "reddit.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 3,
+        "url": "https://arxiv.org/html/2101.08473v2",
+        "canonical_url": "https://arxiv.org/html/2101.08473v2",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2101.08473#group-3",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2101.08473v2",
+        "versions": [
+          "v2"
+        ],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 4,
+        "url": "https://humanprogress.org/the-smart-glasses-that-let-deaf-people-see-conversations",
+        "canonical_url": "https://humanprogress.org/the-smart-glasses-that-let-deaf-people-see-conversations",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://humanprogress.org/the-smart-glasses-that-let-deaf-people-see-conversations#group-4",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://humanprogress.org/the-smart-glasses-that-let-deaf-people-see-conversations",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "humanprogress.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 5,
+        "url": "https://www.hkmu.edu.hk/st/computing/fyp/subtitle-glasses-for-hearing-impaired-communication/",
+        "canonical_url": "https://hkmu.edu.hk/st/computing/fyp/subtitle-glasses-for-hearing-impaired-communication",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://hkmu.edu.hk/st/computing/fyp/subtitle-glasses-for-hearing-impaired-communication#group-5",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.hkmu.edu.hk/st/computing/fyp/subtitle-glasses-for-hearing-impaired-communication/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "hkmu.edu.hk",
+        "primary_source_hints": []
+      },
+      {
+        "index": 6,
+        "url": "https://arxiv.org/abs/2609.02812",
+        "canonical_url": "https://arxiv.org/abs/2609.02812",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2609.02812#group-6",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/abs/2609.02812",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 7,
+        "url": "https://arxiv.org/html/2410.05986v1",
+        "canonical_url": "https://arxiv.org/html/2410.05986v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2410.05986#group-7",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2410.05986v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 8,
+        "url": "https://doi.org/10.48550/arxiv.2107.02852",
+        "canonical_url": "https://doi.org/10.48550/arxiv.2107.02852",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2107.02852#group-8",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://doi.org/10.48550/arxiv.2107.02852",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "doi.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 9,
+        "url": "https://github.com/DongKeon/Awesome-Speaker-Diarization",
+        "canonical_url": "https://github.com/DongKeon/Awesome-Speaker-Diarization",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/DongKeon/Awesome-Speaker-Diarization#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/DongKeon/Awesome-Speaker-Diarization",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 10,
+        "url": "https://github.com/TaoRuijie/TalkNet-ASD",
+        "canonical_url": "https://github.com/TaoRuijie/TalkNet-ASD",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://github.com/TaoRuijie/TalkNet-ASD#group-10",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/TaoRuijie/TalkNet-ASD",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 11,
+        "url": "https://huggingface.co/blog/nvidia/nemotron-diarization",
+        "canonical_url": "https://huggingface.co/blog/nvidia/nemotron-diarization",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/blog/nvidia/nemotron-diarization#group-11",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/blog/nvidia/nemotron-diarization",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 12,
+        "url": "https://huggingface.co/papers/2609.02812",
+        "canonical_url": "https://huggingface.co/papers/2609.02812",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/papers/2609.02812#group-12",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/papers/2609.02812",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 13,
+        "url": "https://www.mindstudio.ai/blog/what-is-nvidia-nemotron-3-5-asr",
+        "canonical_url": "https://mindstudio.ai/blog/what-is-nvidia-nemotron-3-5-asr",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://mindstudio.ai/blog/what-is-nvidia-nemotron-3-5-asr#group-13",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.mindstudio.ai/blog/what-is-nvidia-nemotron-3-5-asr",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "mindstudio.ai",
+        "primary_source_hints": []
+      },
+      {
+        "index": 14,
+        "url": "https://xrai.glass/",
+        "canonical_url": "https://xrai.glass/",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://xrai.glass/#group-14",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://xrai.glass/",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 0,
+        "domain": "xrai.glass",
+        "primary_source_hints": []
+      }
+    ],
+    "selected": [
+      "https://www.youtube.com/watch?v=CRyhfPrfywU",
+      "https://hla-fl.org/hearing-help/captioning-glasses"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 35,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "unavailable",
+      "error_code": "transport_error"
+    },
+    {
+      "provider": "archive",
+      "operation": "local_candidates",
+      "outcome": "success",
+      "limitation": "Not a fresh web search"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://www.youtube.com/watch?v=CRyhfPrfywU",
+      "outcome": "success",
+      "source_path": "autonomy/workspace/requests/MT-2026-11-14-literature-review-v6/sources-0.md.json",
+      "source_sha256": "9f25354fc1b030927b2cf9c3965df5215372e8947cbdf04bc3809d687f6a45c2"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://hla-fl.org/hearing-help/captioning-glasses",
+      "outcome": "success",
+      "source_path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md.json",
+      "source_sha256": "56d77474ab70801e66adc6d6d1f9c70c2c15f886d6822aa1613c435b1f40e646"
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [],
+  "error_codes": [],
+  "search_results_count": 15,
+  "fetch_attempted": true
+}

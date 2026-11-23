@@ -1,0 +1,22 @@
+{
+  "request_sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811",
+  "previous_sha256": null,
+  "queries": [
+    "augmented reality smart glasses live captions deaf hard of hearing speaker identification user study research paper",
+    "smart glasses live captions XRAI AirCaps Even Realities official documentation supported languages speaker identification",
+    "Russian multilingual streaming speech recognition benchmark WER latency datasets research paper",
+    "streaming ASR sherpa-onnx Vosk NVIDIA NeMo official documentation hardware requirements code model license",
+    "streaming speaker attributed speech recognition t-SOT SURT serialized output training original paper",
+    "online offline speaker diarization EEND diart Sortformer speaker label stability original paper",
+    "Russian conversational speech corpus speaker diarization transcripts dataset license",
+    "audiovisual active speaker detection TalkNet Light-ASD AVA original papers captions",
+    "speaker attributed transcription cpWER tcpWER WDER DER definitions evaluation original papers MeetEval",
+    "live caption latency accuracy deaf hard of hearing comprehension user study",
+    "on-device cloud edge hybrid speech recognition diarization real-time captions research latency privacy",
+    "speech recognition diarization pretrained model weights code dataset licenses official documentation"
+  ],
+  "reason": "Запросы охватывают восемь тем, альтернативные подходы и сравнение инструментов; первичные исследования, документация и материалы продуктов требуют раздельной проверки. Покрытие и достаточность обзора не гарантированы.",
+  "kind": "plan",
+  "author_model": "gpt-6.1-terra",
+  "sha256": "086766215c28e1afe5ddb49a352b49cc08690eb69aebcfeb0ab4f84f2b37e10e"
+}

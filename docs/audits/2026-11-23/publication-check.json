@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-23",
+  "closes": "LG-2026-11-17-01",
+  "scope": "Staged-tree inspection before adding this report; no research, live LLM or night execution",
+  "remote_baseline_after_fetch": "6961ca2",
+  "previous_snapshot_merged_to_main": "4a9191b",
+  "staged_files_scanned": 1247,
+  "staged_changes_at_check": 463,
+  "staged_blob_bytes_at_check": 12231807,
+  "zip_entries_scanned": 6,
+  "utf16_files_decoded": 12,
+  "secret_env_values_checked": 3,
+  "unresolved_secret_hits": [],
+  "forbidden_paths": [],
+  "reviewed_synthetic_fixtures": [
+    "autonomy/tests/test_evidence.py:111",
+    "autonomy/tests/test_source_outcomes.py:106",
+    "autonomy/tests/test_source_selection.py:142",
+    "autonomy/tests/test_valyu_reader.py:175"
+  ],
+  "accepted_v8_artifact_index_sha256_matches": {
+    "response.md": true,
+    "claims.json": true,
+    "decision.json": true
+  },
+  "json_parse_before_this_report": {"files": 439, "errors": 0},
+  "changed_python_ast_parse": {"files": 46, "errors": 0},
+  "final_staged_recheck": {
+    "files": 1248,
+    "json_files": 440,
+    "unresolved_secret_hits": 0,
+    "handoff_hashes_matching": 10,
+    "accepted_v8_artifacts_matching": 3,
+    "unstaged_changes": 0,
+    "code_and_current_document_whitespace_check": "PASS"
+  },
+  "offline_tests": {
+    "command": ".venv\\Scripts\\python.exe -m unittest experiments.v8_supplement.tests -q",
+    "tests": 21,
+    "seconds": 1.476,
+    "result": "OK",
+    "scope": "Mock/offline tests, not scientific results or full autonomy regression suite"
+  },
+  "limitations": [
+    "Heuristic credential scan; binary byte scan only, no OCR",
+    "No guarantee of historical key rotation, billing, or absence of every possible secret",
+    "Git push success must be checked from actual remote response and matching remote SHA",
+    "Passing tests does not complete the literature review or prove live quota recovery"
+  ],
+  "status": "PASS_WITH_STATED_SCOPE"
+}

@@ -1,0 +1,372 @@
+{
+  "night_id": "20261116",
+  "phase": "DONE",
+  "task": null,
+  "tasks": [
+    {
+      "goal_id": "MT-2026-11-15-literature-review-v8",
+      "closes": "roadmap:этап1-шаг2",
+      "max_iter": 1,
+      "status": "done",
+      "request_sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811",
+      "id": "collect-sources",
+      "goal": "Проверить актуальные внешние источники по заданию",
+      "kind": "research",
+      "execution": "approved_commands",
+      "commands": [
+        "python -m autonomy.research \"smart glasses live captions XRAI AirCaps Even Realities official documentation supported languages speaker identification\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"Russian multilingual streaming speech recognition benchmark WER latency datasets research paper\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"streaming ASR sherpa-onnx Vosk NVIDIA NeMo official documentation hardware requirements code model license\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"streaming speaker attributed speech recognition t-SOT SURT serialized output training original paper\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"online offline speaker diarization EEND diart Sortformer speaker label stability original paper\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"Russian conversational speech corpus speaker diarization transcripts dataset license\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"audiovisual active speaker detection TalkNet Light-ASD AVA original papers captions\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"speaker attributed transcription cpWER tcpWER WDER DER definitions evaluation original papers MeetEval\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"live caption latency accuracy deaf hard of hearing comprehension user study\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"on-device cloud edge hybrid speech recognition diarization real-time captions research latency privacy\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+        "python -m autonomy.research \"speech recognition diarization pretrained model weights code dataset licenses official documentation\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8"
+      ],
+      "inputs": [
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/request.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/context.md",
+        "docs/agent-context.md",
+        "docs/scope.md",
+        "docs/benchmarks.md",
+        "docs/roadmap-changes.md",
+        "docs/environment.md",
+        "STATUS.md",
+        "docs/local-goals.md",
+        "docs/literature-review-2026-11.md",
+        "docs/sources.md",
+        "docs/research-thesis.md",
+        "reports/analytics-note-2026-11.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/research-plan-01.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json"
+      ],
+      "time_limit_minutes": 45.0,
+      "acceptance": [
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md"
+        },
+        {
+          "file_exists": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json"
+        },
+        {
+          "research_collection": "MT-2026-11-15-literature-review-v8"
+        }
+      ],
+      "time_budget": {
+        "lane": "sources",
+        "scope": "shared_request_lane",
+        "allowed_seconds": 2700.0
+      },
+      "hint": "",
+      "verify_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/collect-sources-1794771695533601300-7a09c4db.json",
+      "receipt": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/evidence/20261116T002825-8de070f4f2b6/receipt.json",
+      "verify_fingerprint": {
+        "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/collect-sources-1794771695533601300-7a09c4db.json",
+        "status": "file",
+        "sha256": "33d69f7022847eca6fb89521e4bfa6f6b3f0adad91a0cff94bbfac643018ebda",
+        "size": 27508,
+        "mtime_ns": 1794771695533601300
+      }
+    },
+    {
+      "goal_id": "MT-2026-11-15-literature-review-v8",
+      "closes": "roadmap:этап1-шаг2",
+      "max_iter": 4,
+      "status": "failed",
+      "request_sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811",
+      "id": "answer-mentor",
+      "kind": "documentation",
+      "execution": "document_only",
+      "goal": "Здравствуйте, прошу сделать литературный обзор, что было сделано по Вашей теме до Вас.\n\nТогда далее будет проще сравнивать Ваши результаты с аналогами, если они есть.",
+      "inputs": [
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/request.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/context.md",
+        "docs/agent-context.md",
+        "docs/scope.md",
+        "docs/benchmarks.md",
+        "docs/roadmap-changes.md",
+        "docs/environment.md",
+        "STATUS.md",
+        "docs/local-goals.md",
+        "docs/literature-review-2026-11.md",
+        "docs/sources.md",
+        "docs/research-thesis.md",
+        "reports/analytics-note-2026-11.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/research-plan-01.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md",
+        "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json"
+      ],
+      "depends_on": [
+        "collect-sources"
+      ],
+      "time_limit_minutes": 30,
+      "hint": "Писать только response.md, claims.json, decision.json в reports/mentor/MT-2026-11-15-literature-review-v8. claims: список {id, claim, status:supported|unverified, source_url, quote, evidence_file}. supported — точная цитата из sources-*.md.json, не из памяти. decision: {roadmap_change:boolean, report_change:boolean, reason, trigger, options:[no_change,...], owner_actions:[...]}. При roadmap_change нужен trigger и минимум один supported claim; не менять канонические документы. В response.md ссылаться на claim id и URL, разделять источник/измерено/план; дать ответ по каждому requirements карточки и ограничения поиска. Обязательная матрица decision.coverage: [{topic: точная тема research_policy.topics, claim_ids: [ID подтверждённых утверждений]}], по записи на каждую тему. Минимумы разных URL/доменов берутся из research_policy; количество не доказывает полноту. Если источников не хватает, не выдумывай цитаты: decision.completion_status=partial, limitations=[причины/что не проверено], по каждой непокрытой теме claim_ids=[] и gap=причина. В response.md явно напиши ЧАСТИЧНЫЙ РЕЗУЛЬТАТ и перечисли ограничения. Это сохранение материала, не выполнение задания; полный исход completion_status=complete. decision.strategic_assessment is mandatory even for partial results: {recommendation:continue|narrow|propose_change|insufficient_evidence, rationale:string, alternatives:[{option:exact contract alternative, assessment:string, claim_ids:[supported IDs]}], candidate_contributions:[{contribution:string,value:string,claim_ids:[supported IDs],uncertainty:string,minimal_test:string,stop_condition:string}], next_experiment:{question:string,protocol:string,success_condition:string,stop_condition:string}, revisit_when:string}. Cover each alternative exactly once; 0–3 contributions. All text fields nonempty, at most 2000 characters. Cite supported claims; zero references only for insufficient_evidence with rationale explicitly stating insufficient or no evidence. Treat plans as plans, not facts. propose_change requires roadmap_change=true and existing RC conditions; no automatic change.",
+      "acceptance": [
+        {
+          "file_exists": "reports/mentor/MT-2026-11-15-literature-review-v8/response.md"
+        },
+        {
+          "file_exists": "reports/mentor/MT-2026-11-15-literature-review-v8/claims.json"
+        },
+        {
+          "file_exists": "reports/mentor/MT-2026-11-15-literature-review-v8/decision.json"
+        },
+        {
+          "mentor_response": "MT-2026-11-15-literature-review-v8"
+        }
+      ],
+      "time_budget": {
+        "lane": "answer",
+        "scope": "shared_request_lane",
+        "allowed_seconds": 1800.0
+      },
+      "verify_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/answer-mentor-1794771889306147500-29700cf6.json",
+      "receipt": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/evidence/20261116T004448-4b2c217b82a3/receipt.json",
+      "verify_fingerprint": {
+        "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/verdicts/answer-mentor-1794771889306147500-29700cf6.json",
+        "status": "file",
+        "sha256": "1e52d1981a7457d962385df6418ed6e089ab1786f0e0eb3abb9cd313ff1079cf",
+        "size": 16257,
+        "mtime_ns": 1794771889307146700
+      }
+    }
+  ],
+  "iter": 0,
+  "budget_used_usd": 0.049417681,
+  "calls_by_provider": {
+    "kimi_pro": 6,
+    "chatgpt": 1,
+    "deepseek1017": 4
+  },
+  "history": [
+    {
+      "h": "22f3ccbca587",
+      "n": 1
+    },
+    {
+      "h": "fc38641aa63b",
+      "n": 2
+    },
+    {
+      "h": "1b0ca22d65b8",
+      "n": 1
+    },
+    {
+      "h": "44e54f96d951",
+      "n": 1
+    },
+    {
+      "h": "1b0ca22d65b8",
+      "n": 1
+    },
+    {
+      "h": "44e54f96d951",
+      "n": 1
+    },
+    {
+      "h": "74a47c47a7c5",
+      "n": 1
+    },
+    {
+      "h": "1b0ca22d65b8",
+      "n": 1
+    },
+    {
+      "h": "44e54f96d951",
+      "n": 1
+    }
+  ],
+  "violations": [],
+  "last_error": null,
+  "manager_context": null,
+  "goal_bump_night": "20261116",
+  "needs_human": null,
+  "lessons_admitted": [],
+  "updated": 1794771889.6205432,
+  "request_coordinator_seconds": 845.280999999959,
+  "night_started_ts": 1794769221.1129916,
+  "context_manifests": [
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/context/383840e602424fecb3670e4f037f53a3.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/context/04a15709c75841a8bde2c596a2f60202.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/context/6be31774f57844a89115a1c641b7b8a6.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/context/c8244c83a7ea4613b3aae37303a18012.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/context/653916e4f008453c87c588f8ab32c5ed.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/context/bed8f274c2eb4710899628f6b4882918.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/context/6d2ef437a97a4a9aa735b8515f72ebb3.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/context/9b094198e8174aa5abf302b9330ffe12.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/context/da6939fcc9124c63897ad08ffb3cf56e.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/context/6ffd24dc4aff4aed9e712c29d70dd143.json",
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/context/b196661fc88347168d057f53b4814c8f.json"
+  ],
+  "last_context_manifest": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001/context/b196661fc88347168d057f53b4814c8f.json",
+  "provider_fails": {
+    "kimi_pro": 0,
+    "chatgpt": 2,
+    "deepseek1017": 0
+  },
+  "attempts_by_provider": {
+    "kimi_pro": 6,
+    "chatgpt": 3,
+    "deepseek1017": 4
+  },
+  "attempts_night": "20261116",
+  "last_model_by_role": {
+    "critic": "kimi-for-coding",
+    "planner": "gpt-6.1-terra",
+    "verifier": "kimi-for-coding",
+    "executor": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "subscription_run_id": "e8696e2346734cb9ba8c61effbf19f34",
+  "plan_author_model": "gpt-6.1-terra",
+  "critique": {
+    "verdict": "approve",
+    "summary": "План восстановления v8 соответствует карточке: 11 запросов покрывают все 8 тем research_policy и closes (сравнение sherpa-onnx/Vosk/NeMo + лицензии), лимиты вписываются в машинный контракт (17 оставшихся запросов ≥ 12 плановых, sources ~42.9 мин, answer 30/30), acceptance измеримы, человек не нужен, шаг не объявляется закрытым. Высоких замечаний нет; есть низкие: расхождение 45 мин карточки с остатком полосы sources и тонкое покрытие научных AR-caption работ/CHiME-бенчмарков, лечимое разрешённым резервом. С учётом истории сбоев чтения (page_not_found, bot_blocked) и UNKNOWN-подписки выполнимос",
+    "objections": [
+      {
+        "task_id": "collect-sources",
+        "severity": "low",
+        "issue": "time_limit_minutes=45 и time_budget.allowed_seconds=2700 расходятся с актуальным машинным контрактом: полоса sources имеет remaining_seconds=2571.5 (~42.9 мин), used=128.45с. Если исполнитель отсчитывает полные 45 мин, полоса sources может втиснуться в ответ или быть обрезана, а ответ уже использует свои полные 1800с.",
+        "fix": "Привести declared-бюджет задачи к остатку контракта (~42.9 мин) или явно указать, что фактический дедлайн — machine remaining; порядок запросов ставить так, чтобы базовое покрытие 8 тем и closes-инструменты шли первыми."
+      },
+      {
+        "task_id": "collect-sources",
+        "severity": "low",
+        "issue": "Плановые запросы покрывают тему 1 в основном продуктово (Q1 — XRAI/AirCaps/Even Realities документация) и темы 3/6 без явного бенчмарка CHiME-8/MMCSG-стиля для streaming speaker-attributed transcription с задержкой; 2 страницы на запрос делают покрытие тонким. Это не блокер: резерв 6 запросов (17-11) и 4 followup-раунда разрешены, темы 1 и 3 частично закрыты sources-0 и Q4/Q8.",
+        "fix": "Если после базового сбора тема 1 (научные AR-caption системы) и потоковый SA-ASR-бенчмарк остаются пустыми, потратить разрешённый followup-резерв именно на них; непокрытое пометить gap в decision.coverage, не выдумывать цитаты."
+      },
+      {
+        "task_id": "answer-mentor",
+        "severity": "low",
+        "issue": "acceptance гарантирует только существование файлов; качество покрытия тем и сопоставимость метрик обеспечиваются hint'ом и downstream-intake/REVIEW, но в самой задаче нет проверяемого порога (например, непустая decision.coverage по всем 8 темам).",
+        "fix": "Не расширять обязательства; убедиться, что intake-проверка decision.coverage (запись на каждую тему, claim_ids или gap) выполняется до REVIEW=PASS, иначе completion_status=partial."
+      }
+    ],
+    "defense_value": [
+      {
+        "task_id": "collect-sources",
+        "verdict": "covers",
+        "why": "Собранные первичные источники по 8 темам — база черновика литобзора, аналитической записки этап1-шаг2 и будущего сравнения наших WER/задержки с аналогами в отчёте и на защите."
+      },
+      {
+        "task_id": "answer-mentor",
+        "verdict": "adds",
+        "why": "Структурированный обзор с claims/decision.strategic_assessment (альтернативы, next_experiment, критерии выбора инструментов) идёт в отчёт и даёт ментору проверяемое основание для сравнения результатов проекта с аналогами."
+      }
+    ],
+    "searches": [],
+    "rounds": 1,
+    "model_answered": true
+  },
+  "snapshot": "before",
+  "request_sources_attempted": 13,
+  "retrieval_charge_usd": 0,
+  "retrieval_usage": {
+    "counts": 0,
+    "reserved_usd": 0.0,
+    "reported_cost_usd": 0,
+    "unknown_cost_attempts": 0,
+    "charge_usd": 0
+  },
+  "request_work_seconds": {
+    "sources": 128.45199999999022,
+    "answer": 158.85900000005495
+  },
+  "collection_recovery": true,
+  "resolved_orchestrator_violations": [
+    {
+      "task": "collect-sources",
+      "kind": "changed_out_of_scope",
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/.supervisorstdout.log"
+    }
+  ],
+  "request_answer_attempts": 4,
+  "disabled_providers": {
+    "chatgpt": "ChatGPT input exceeds conservative budget; split task"
+  }
+}

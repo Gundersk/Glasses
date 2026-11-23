@@ -1,0 +1,5 @@
+# Evidence includes byte-level SHA-256: keep original LF/CRLF and encoding.
+# Do not normalize frozen source pages, prompts, receipts or accepted reports.
+autonomy/workspace/requests/** -text
+reports/mentor/** -text
+docs/audits/** -text

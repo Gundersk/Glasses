@@ -1,0 +1,3 @@
+{"ts": "2026-11-17 16:57:52", "t": 1794916672.307, "type": "model_fail", "role": "executor", "provider": "deepseek1017", "kind": "provider", "error": "deepseek1017: request_failed (provider)", "cost_usd": 0.0, "in_tok": 0, "out_tok": 0, "attempt": 5}
+{"ts": "2026-11-17 17:06:09", "t": 1794917169.968, "type": "model_fail", "role": "executor", "provider": "chatgpt", "kind": "provider", "error": "chatgpt: request_failed (provider)", "cost_usd": 0.0, "in_tok": 0, "out_tok": 0, "attempt": 4}
+{"ts": "2026-11-17 17:06:09", "t": 1794917169.969, "type": "provider_disabled", "provider": "chatgpt", "reason": "chatgpt: request_failed (provider)"}

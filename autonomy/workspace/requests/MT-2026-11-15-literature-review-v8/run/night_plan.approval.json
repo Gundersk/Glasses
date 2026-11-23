@@ -1,0 +1,11 @@
+{
+ "version": 3,
+ "mock": false,
+ "raw_ok": true,
+ "context_sha256": "0371a381dc4fc99a006d8df7987651571efb0c43028ff438bd3712ef66ea9e66",
+ "verdict": "approve",
+ "sha256": "53a75f1e91ef864ce8edb984384a572d1b3715e26bcd5b01ebdca8718bb1e7ca",
+ "rounds": 2,
+ "searches": [],
+ "ts": 1794769413.14953
+}

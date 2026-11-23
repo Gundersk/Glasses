@@ -70,14 +70,16 @@ def _excerpts(text, budget, tokens, quotes, claim_tokens):
 def author_bundle(card, input_paths, claims=None, max_chars=60000):
     from . import intake, request_research
     from .source_outcomes import inspect_document
+    from .task_profiles import caps
 
     if type(max_chars) is not int or not 8000 <= max_chars <= 60000:
         raise AuthorEvidenceError("max_chars must be an integer in 8000..60000")
     try:
         spec = card["spec"]
         policy = request_research.policy(card)
+        limits = caps(policy or {})
         queries = request_research.read_plan(card)["queries"] if policy else spec["research_queries"]
-        if not isinstance(queries, list) or len(queries) > (6 if policy else 3):
+        if not isinstance(queries, list) or len(queries) > (limits['max_queries'] if policy else 3):
             raise ValueError("invalid queries")
         base = intake.root(spec["id"])
         allowed = [intake.rel(base / f"sources-{i}.md.json") for i in range(len(queries))]
@@ -94,7 +96,7 @@ def author_bundle(card, input_paths, claims=None, max_chars=60000):
                 raise ValueError("unknown source input")
         if claims is None:
             claims = []
-        if not isinstance(claims, list) or len(claims) > 30 or any(not isinstance(c, dict) for c in claims):
+        if not isinstance(claims, list) or len(claims) > limits['max_claims'] or any(not isinstance(c, dict) for c in claims):
             raise ValueError("invalid claims")
         tokens = _tokens(spec.get("requirements", []) + (policy or {}).get("topics", []) + queries)
         pages, unavailable = [], []
@@ -146,7 +148,7 @@ def author_bundle(card, input_paths, claims=None, max_chars=60000):
                                          'receipt_sha256', 'original_accessed', 'verified_at', 'attempt_id', 'limitation'}
                               and isinstance(value, str)}
                 pages.append((name, sha, page["url"], text, quotes, _tokens([c.get("claim") for c in related]), provenance))
-        if not pages or len(pages) > (18 if policy else 6):
+        if not pages or len(pages) > (limits['max_pages'] if policy else 6):
             raise ValueError("no selected source pages or page limit exceeded")
 
         def render(per_page):

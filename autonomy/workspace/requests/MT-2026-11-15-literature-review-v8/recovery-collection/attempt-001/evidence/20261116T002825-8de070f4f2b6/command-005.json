@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"Russian conversational speech corpus speaker diarization transcripts dataset license\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "242a38297b0e18b9311ee2cbacaee2c58f91fb7c42356ad2454c841b0a05bb75",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794770948424723600,
+  "finished_ns": 1794770955159930100,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-005.stdout.txt",
+    "status": "file",
+    "sha256": "fe0c545994fdf277ba819d8ba11e3ece2b847aed0cf128a0a340fa67fb5a74a5",
+    "size": 194,
+    "mtime_ns": 1794770955159930100
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-005.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794770955166953500
+  }
+}

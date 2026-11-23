@@ -63,6 +63,7 @@ class PartialTests(unittest.TestCase):
         claims = self.claims + [dict(self.claims[0], id='C2', source_url='https://b.example/page')]
         self.decision['completion_status'] = 'complete'
         self.decision['coverage'][1]['claim_ids'] = ['C2']
+        self.decision['coverage'][1].pop('gap')  # The evidence gap has actually been resolved.
         self.assertTrue(rr.check_coverage(self.card, claims, self.decision)['coverage_complete'])
 
     def test_partial_missing_gap_rejected(self):
@@ -139,6 +140,7 @@ class PartialTests(unittest.TestCase):
         self.text += ' C2 https://b.example/page'
         self.decision['completion_status'] = 'complete'
         self.decision['coverage'][1]['claim_ids'] = ['C2']
+        self.decision['coverage'][1].pop('gap')
         self.assertEqual(self.check()['completion_status'], 'complete')
         st, task = self.review('PARTIAL')
         self.assertEqual(st['phase'], 'EXECUTE')

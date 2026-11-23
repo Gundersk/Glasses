@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"speech recognition diarization pretrained model weights code dataset licenses official documentation\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "e3ab0c009efcc839b14f3ca9b60c9c809cbe27c46b01f7abbd6ba41ae2dff9ab",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794771010119459600,
+  "finished_ns": 1794771017185890700,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-010.stdout.txt",
+    "status": "file",
+    "sha256": "3c2b8d463dab690be6202eba05ff89e90cb591038d9a37fda6bbf0316fa5ca13",
+    "size": 195,
+    "mtime_ns": 1794771017186889200
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-010.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794771017192886100
+  }
+}

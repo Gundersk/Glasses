@@ -1,0 +1,257 @@
+{
+  "request_id": "MT-2026-11-15-literature-review-v8",
+  "request_sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811",
+  "workspace": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/recovery-collection/attempt-001",
+  "context_sha256": {
+    "docs/agent-context.md": "3b86aeef528a95da40f116dbdf91a331a88f89e66e32a33e6bf2256a6183f6db",
+    "docs/scope.md": "59cbac7b085d460bdddc380e99d4b590b11266ef62269aeebba6ddb2eaaa946b",
+    "docs/benchmarks.md": "3151ce1fdc6a26e542387fae27a197308d5742c257f938ede7b1fb7da18d23c5",
+    "docs/roadmap-changes.md": "7680005c559882050a8b188e8958842efcb698602592528af5cdcb62141e3190",
+    "docs/environment.md": "feb6c4e0091177c1c931b2da13c295f585085238460953dcdf6d92a47f6a58c7",
+    "STATUS.md": "86c26a55a51e4aea609279e40389803802e1e8d5f9e3b140507dfadf9536dd68",
+    "docs/local-goals.md": "849a0a79c19897d2af1e790a50bf52c5164b3391cc53a56630bb652b0558d81c",
+    "docs/literature-review-2026-11.md": "c18c61aebf21eb7bdf204f6e253591b0649e4ee1c0824b53aedae4cf92b84022",
+    "docs/sources.md": "a1e0e942c543f191e11ac213ad652016d14765cd7a9470c1a33e557e447c758b",
+    "docs/research-thesis.md": "22574df38bc52dbb8b3c1c1c6adefe4ac7d0e42cde046d5b6afcbe98f7d91f15",
+    "reports/analytics-note-2026-11.md": "28ff44a27ff975ef923c58d95dce37b0f3b233c84e93e3605512dee7b92641b5"
+  },
+  "original_run_manifest": {
+    "cache/web/page-1693cf08ad85acde.json": "a65eb6048dc580e7bc86828bfda3097e0946660470c15908830b612f60399bf4",
+    "cache/web/page-beddc36f501062e9.json": "80f6c36c4f3a1f32f5f7792338c7ea6b443658d876402c821b442c7085516569",
+    "cache/web/page-e3b0eb1a71f32cc9.json": "898327d88b0994af2464022939b8f842fac00b12f684b340857033cc7e8e9598",
+    "cache/web/search-8cb1cfa53cf448d5.json": "9eaeb4aba5a876f2ee1376c335166cf29003b947762c160eec6e0b2c1638e614",
+    "cache/web/search-a8224f8c47f6a109.json": "7eccab39d1ff3215b723263c27e09a9c9669eb53446d2f6782f08583540252a0",
+    "context/04a15709c75841a8bde2c596a2f60202.json": "5b60d913bb10a18993b0ed94c030e1712cc558520584fd57ce3b062658bc3ac5",
+    "context/383840e602424fecb3670e4f037f53a3.json": "39d7c84d832737916077228f85bc2eb63e26e38465c4c0aa84a40585ef6389ee",
+    "context/6be31774f57844a89115a1c641b7b8a6.json": "02cfbe530ba332be4cb082d17cd5c269171f322d1838138c1e7d7b6cf8edaff8",
+    "digest.md": "0ebf640cde2c493121c7144f12d76f0608a72ff11858738219b209cfcd50687e",
+    "events.jsonl": "bae671950f6a298d7190a31fafcbf3905eb9bdf0e23d5c744217d3fdc445057d",
+    "evidence/20261116T000333-a30cc90b0f4f/command-000.json": "c85007d68e90b91f3b01687c6a81afc10e0618fc42768c055909c69cbe8a1e6a",
+    "evidence/20261116T000333-a30cc90b0f4f/command-000.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/20261116T000333-a30cc90b0f4f/command-000.stdout.txt": "0c62c50fdced118aa5a0c3050b5414f73ec799c385f98cfc2753c80e5dd7d721",
+    "evidence/20261116T000333-a30cc90b0f4f/command-001.json": "f09ed6635a97c1574c7221e6e839037b71c9e2614a306008a7af5b20de6213bb",
+    "evidence/20261116T000333-a30cc90b0f4f/command-001.stderr.txt": "96ee3fd3da2ff788918d350ebf4f30bb297562be5b946d6c853b48a0686f43e6",
+    "evidence/20261116T000333-a30cc90b0f4f/command-001.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/20261116T000333-a30cc90b0f4f/receipt.json": "611e5bb3486f1c39de41a94e174e78eec450af089404560387a2ebd95d0db431",
+    "evidence/20261116T000333-a30cc90b0f4f/start.json": "17a8cdd426a976029f956e015e6991a19d89c00f63a48c996f3c7d42ea189ca5",
+    "goals.yaml": "f5f2b24487c386ac72504ce56a7d0d532e185021e2707f53b7bfe0aab7dc8aca",
+    "NIGHT_LOG.md": "7ad6702b17437862b6fa13b56db2a744f6f0ab483ef4fb708aacb7e12f3612e3",
+    "night_plan.approval.json": "bdc1a1ca50fa525f1d1132376117db75631310034da97ce9065d1fce7ddc5a1e",
+    "night_plan.yaml": "0b76a4f634e673c3068de1fbc923e61b0988cf28271c76bde6532c69e797f690",
+    "outbox/critique.md": "c86b65a5c3b732d07a333ce07dc88d7c65a8d250d5687567f8c36b19be8b960e",
+    "outbox/facts.json": "ae839e9a398f16115c6b47f07f04830ee7456d30e7cc91bf9710b846fc4c9a2d",
+    "outbox/report.md": "66565671f6662c4e041395aae807184a22b2a696d57c0449cb85e3fa69fd5f95",
+    "outbox/reports/20261116.facts.json": "ae839e9a398f16115c6b47f07f04830ee7456d30e7cc91bf9710b846fc4c9a2d",
+    "outbox/reports/20261116.md": "66565671f6662c4e041395aae807184a22b2a696d57c0449cb85e3fa69fd5f95",
+    "research-plan-01.json": "be1ea38f5d697ca1fbc1fed75a7ecfbe633a4924cd7677c19a1d58ceb3fca7ec",
+    "runs/tick-20261116-000021.log": "910250baedf734c85d0cdb9ada54084e480fa2c7e1b4e7afe4482a4a0a95fe7b",
+    "snapshot_before.json": "b7a18265abff039aded4044b850e4567912205324437ec3b967f5d7ba201e52b",
+    "STATE.json": "84e4688a716899cbe4492b57cd15aae328dcd8efdeb8829dacf54949f037f462"
+  },
+  "operator_changes": {
+    "autonomy/receipt_revalidation.py": {
+      "before": null,
+      "after": [
+        "571dcf2117ccd457eeeb745d7b3f9135b9ff945df74e9826c36e18db7c123396",
+        8081,
+        1794771381.626
+      ]
+    },
+    "autonomy/tests/test_receipt_revalidation.py": {
+      "before": null,
+      "after": [
+        "621f8df1bf7e16d6aae5f2aa77c55f8714a9ca69158ef52e8ddd483f4820aace",
+        3753,
+        1794771381.626
+      ]
+    },
+    "autonomy/collection_recovery.py": {
+      "before": [
+        "2cd5d06bf2308d79e2c815243c5f64c642ff09a4d3d690a01617c5f631568bc3",
+        16024,
+        1794770523.252
+      ],
+      "after": [
+        "c611c1ba43922c9603938b53d8dc6ef1f3d43a37f2483b596e8d7b9044ac493e",
+        16163,
+        1794771127.072
+      ]
+    },
+    "autonomy/manifest.py": {
+      "before": [
+        "141fd19bfd8c767091974f17d8ba201ed9932052ebcfe2ec63efd61fb9c0b0be",
+        3725,
+        1794750354.533
+      ],
+      "after": [
+        "92aaccee90e81ab604e1be8d82f23a6d7b83e9a0d9db51f8a41c21b07e5d71f1",
+        4179,
+        1794771159.826
+      ]
+    },
+    "autonomy/request_supervisor.py": {
+      "before": [
+        "40cbf5907da8f1492a980f938b9aaeef4ce2d491047a200351c9fe83bebda4db",
+        8758,
+        1794770523.252
+      ],
+      "after": [
+        "c70ae3299295305670d5f6afcd4d4502ca4b6e9ffe962121df20406600a8d044",
+        8799,
+        1794771381.625
+      ]
+    },
+    "autonomy/runner.py": {
+      "before": [
+        "8fa0132fcc7056def43bf5221cfede973e44142429169fb7e2cb8d946727284b",
+        108409,
+        1794770282.738
+      ],
+      "after": [
+        "c5cb4b3e4b885c857c909031a6e29ee66694613cc54528c2aed417d446ac60d7",
+        108706,
+        1794771159.827
+      ]
+    },
+    "autonomy/scripts/start_request.ps1": {
+      "before": [
+        "ea0cd1537d6590b6afdab666db8e96f70267550c4c07582791b599286f6005f9",
+        1275,
+        1794770301.83
+      ],
+      "after": [
+        "101be61d55497b0b637d42b07ad32672d95642f43dff9177503c894873b1fb7c",
+        1357,
+        1794771127.071
+      ]
+    },
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/.supervisorstdout.log": {
+      "before": [
+        "97f2c37c5e882f501a01b98acabe3982f7d500da6b55fda2d5fba53da7f72a07",
+        700,
+        1794770905.598
+      ],
+      "after": [
+        "00194bfe3b22e9117c693fd0841941f35376f1c0bfa848eb6fda8af08363f407",
+        8215,
+        1794771017.965
+      ]
+    },
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/supervisor/lease.json": {
+      "before": [
+        "0487de725ea19f4bb7d576a01bcbc33764b553bebc602a46b855b46bccaffe2e",
+        14,
+        1794770759.246
+      ],
+      "after": null
+    },
+    "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/supervisor/lifecycle.json": {
+      "before": [
+        "52093cdaf8aabbea02749539edd130c59d71847920b1886a0b394f1e333e8e8b",
+        101,
+        1794770759.399
+      ],
+      "after": null
+    }
+  },
+  "prior_state_sha256": "91cb27b5061bb3faf337efa9b79d4d86b3ac2eca8fc3ac09b8ff36accfae884c",
+  "seed_state_sha256": "1b917d471403c2086ddf2e380095ec58f5c867aaee41f97581b88d24a70213a2",
+  "snapshot_sha256": "544619fe6ffaeace9cc41285c8fe973457322023fa857e22d482dd75ce44dc48",
+  "receipt_sha256": "c500c0f5a3862fe5aeaa4a439880cac4c54fea7acee4a9d89c2c4ec906427143",
+  "card": {
+    "version": 1,
+    "origin": "owner_relay_not_authenticated_mentor",
+    "spec": {
+      "id": "MT-2026-11-15-literature-review-v8",
+      "instruction": "Здравствуйте, прошу сделать литературный обзор, что было сделано по Вашей теме до Вас.\n\nТогда далее будет проще сравнивать Ваши результаты с аналогами, если они есть.",
+      "kind": "research",
+      "closes": "roadmap:этап1-шаг2",
+      "strategic_review": {
+        "decision_question": "Какой ценный, проверяемый и достижимый результат проекта выбрать по предшествующим работам: готовое решение, воспроизводимое исследование или узкую интеграцию? Нужны ли очки для этого результата или достаточно другого интерфейса?",
+        "alternatives": [
+          "Использование готовой системы без дублирующей реализации",
+          "Воспроизводимая оценка готовых методов в определённом русском сценарии",
+          "Узкое исследование или интеграция с проверяемой гипотезой"
+        ],
+        "revisit_when": "Проверенный аналог снимает предполагаемый пробел; минимальный эксперимент отвергает пользу или достижимость; недоступны необходимые данные, лицензии или ресурсы. Новая статья сама по себе не требует смены направления."
+      },
+      "requirements": [
+        "Обзор должен обосновать решение о направлении, а не только перечислить работы. В decision.strategic_assessment сравнить все варианты strategic_review.alternatives и указать recommendation=continue|narrow|propose_change|insufficient_evidence, rationale, alternatives[{option,assessment,claim_ids}], candidate_contributions (0–3: contribution,value,claim_ids,uncertainty,minimal_test,stop_condition), next_experiment{question,protocol,success_condition,stop_condition}, revisit_when. Ссылки только на supported claims; планы не факты. Для уверенной рекомендации требуется подтверждённое основание. Допустимо не найти обоснованного вклада и вернуть insufficient_evidence; при partial объяснить, что пробелы не позволяют решить. Показать, зачем делать своё при готовом аналоге, какую неизвестность устранит исследование, нужны ли очки. Не требовать мировой новизны или выдуманной незанятой ниши; воспроизводимая оценка тоже требует обоснования ценности. Предложенный эксперимент должен быть достижим на нашем оборудовании/данных, иметь базовый вариант и критерий отказа. propose_change означает только предложение RC, не изменение обязательств. Complete требует осмысленного стратегического заключения, а не заполнения полей; при недостатке доказательств явно ограничить вывод.",
+        "Подготовить структурированный черновик литературного обзора на русском языке о предшествующих научных работах и доступных продуктовых аналогах по задаче субтитров с определением говорящего для умных очков. Это ограниченный обзор восьми заданных тем, не систематический обзор всей литературы и не доказательство новизны или отсутствия других работ. Рассматривать альтернативные классы решений, а не только выбранный стек и CPU.",
+        "Использовать docs/literature-review-2026-11.md как рабочую основу и источник направлений поиска, но не как доказательство внешних фактов. Источники незавершённого v7 можно переиспользовать только при действительных provenance/receipt/SHA/TTL и с новой научной приёмкой; v5–v7 остаются blocked, их старые verdicts и claims не наследуются. Явно указать, что подтверждено первичными источниками в этом проходе, что осталось непроверенным и какие прежние выводы требуют исправления.",
+        "Для ключевых работ и аналогов дать таблицу: название/авторы или продукт, год, задача и подход, язык и данные, потоковость, определение/атрибуция говорящего, метрики и условия, результат по источнику, ограничения, URL и дата обращения. Разделять рецензируемые статьи, препринты/технические отчёты, код, документацию и маркетинговые материалы.",
+        "Добавить матрицу «класс решения → работа/продукт → первоисточник → подтверждённые сведения → пробел». Охватить системы субтитров для очков и доступности; end-to-end speaker-attributed ASR; модульные ASR + диаризация; потоковую и офлайн-диаризацию; аудиовизуальное определение активного говорящего; восприятие субтитров; on-device/cloud/edge-подходы. Каждый непокрытый класс явно отметить; минимум URL и доменов не считать доказательством полноты.",
+        "Связать обзор с roadmap:этап1-шаг2: сравнить 2–3 готовых инструмента потокового ASR/диаризации, указать подтверждённые первичными источниками требования к оборудованию и отдельно лицензии кода, весов и данных, а также связь с предварительной архитектурой. Не ограничиваться sherpa-onnx/Vosk: рассмотреть найденные альтернативы и условия их применимости. Сформулировать предварительные критерии выбора для аналитической записки, не выдавая их за окончательное обоснование при нехватке источников и не закрывая шаг автоматически.",
+        "Для сравнения с нашими результатами указать определения и условия WER, cpWER/tcpWER/speaker-attributed или multitalker WER, WDER, DER/ошибок атрибуции, задержки и ресурсов, не смешивая эти метрики и не выводя одну из другой без подтверждённой методики. Наши числа приводить только из docs/benchmarks.md и STATUS.md как предварительные измерения с их условиями; несопоставимые сравнения запретить и указать протокол честного сравнения.",
+        "Сформулировать, что уже исследовано и где остаётся проверяемый пробел именно для русского языка и нашей постановки. Не утверждать новизну, отсутствие аналогов или превосходство без достаточных доказательств. При расхождении docs/benchmarks.md, STATUS.md или источника зафиксировать противоречие и необходимость проверки, не выбирая удобное число.",
+        "Завершить практическим выводом: какие метрики и методики взять в отчёт и последующие эксперименты, какие рекомендации требуют нашего отдельного измерения, нужна ли правка отчёта или предложение RC в существующий docs/roadmap-changes.md. Не менять ROADMAP, отчёт, ADR или карту автоматически.",
+        "research_policy.profile=literature. Общий envelope, включая проверки и ремонт: budget_usd=0.5; 30 запросов (12 начальных + 18 резервных); 2 страницы на запрос; 3 правки плана; 4 followup; 4 попытки ответа; минимум 12 URL и 6 доменов — формальный минимум, не научная достаточность. Complete требует покрытия всех восьми тем в decision.coverage, сравнения 2–3 инструментов по closes, проверенных claims для существенных выводов и REVIEW=PASS. Если по теме ничего не найдено, нужно показать выполненные запросы и ограничения; невыполненный поиск не означает отсутствие работ. time_limit_minutes=30 — все попытки ответа, fallback и запись; sources_time_limit_minutes=45 — все сборы источников. Источники + ответ ≤75 минут; coordinator_time_limit_minutes=120 включает также планирование, критику, REVIEW, упаковку и ремонт. Сначала базовое покрытие восьми тем и сравнение инструментов, затем углубление. Резерв использовать для непокрытых классов, первоисточников, метрик и лицензий. Для авторского пакета и REVIEW отбирать необходимые проверяемые фрагменты с явными omissions в пределах context caps; молчаливое исключение доказательств и усечение обязательного REVIEW запрещены.",
+        "Разрешены reuse_sources=true и только при необходимости чтения точного выбранного URL после archive/TinyFish — Valyu Contents с отдельным суббюджетом retrieval_budget_usd=0.02 и max_reader_calls=2 внутри общего budget_usd=0.5; это локальный резерв, не гарантированный billing cap. Новый платный поиск и автоматический Exa/Perplexity fallback не разрешены. Архивные страницы помечать исходной датой и статусом «не свежий поиск» при fallback. Локальные provider caps не означают доступную подписочную квоту; реальная квота неизвестна. Планирование, критика, четыре возможные попытки автора, REVIEW и ремонт делят общие provider caps: это потолки, а не гарантированные циклы. Сохранять ресурс на финальный REVIEW; если после очередной попытки его не хватит, не начинать новую полную попытку и зафиксировать blocked. При нехватке лимитов вернуть явно маркированный частичный результат со всеми пробелами, если он успешно создан и прошёл REVIEW=PARTIAL; иначе честно завершить blocked, не расширять поиск и не выдавать непроверенный черновик за partial.",
+        "Результат — только черновые response.md, claims.json и decision.json в reports/mentor/MT-2026-11-15-literature-review-v8. Каждое внешнее утверждение, используемое в выводах, связать цепочкой «ID утверждения в response.md → запись claims.json → сохранённый URL → точная цитата → вывод/ограничение»; цитата не заменяет смысловую проверку. В response.md кратко перечислить фактически выполненные поисковые запросы и причины оставшихся пробелов. STATUS.md и docs/scope.md входят в обязательный контекст intake автоматически, даже не будучи повторно перечислены в context_files. Не отправлять ментору, не создавать PDF, не проводить новые измерения и не закрывать этап автоматически."
+      ],
+      "research_queries": [
+        "smart glasses live captions deaf hard of hearing speaker attribution research",
+        "augmented reality captions selected speaker hearing accessibility study",
+        "streaming speaker attributed ASR t-SOT SURT token speaker embeddings",
+        "CHiME-8 MMCSG streaming speaker attributed transcription evaluation latency",
+        "online streaming speaker diarization Sortformer Nemotron diart EEND DER benchmark",
+        "Russian streaming automatic speech recognition models WER latency benchmark dataset",
+        "Russian conversational speech dataset speaker diarization transcription license",
+        "audiovisual active speaker detection Light-ASD TalkNet AVA benchmark",
+        "speaker attributed transcription metrics cpWER tcpWER WDER MeetEval",
+        "live captions latency accuracy deaf hard of hearing comprehension study",
+        "commercial smart glasses captions speaker identification Russian offline XRAI AirCaps Even Realities",
+        "real time captioning on-device cloud edge ASR diarization latency architecture"
+      ],
+      "research_policy": {
+        "profile": "literature",
+        "topics": [
+          "Научные и продуктовые системы живых субтитров на умных очках для людей с нарушением слуха, включая атрибуцию или выбор собеседника",
+          "Потоковое распознавание русской и многоязычной речи: модели, данные, WER, задержка и вычислительные требования",
+          "End-to-end потоковая speaker-attributed ASR и альтернативные способы пословной атрибуции",
+          "Модульные конвейеры ASR с онлайн- и офлайн-диаризацией, устойчивостью меток и фильтрацией говорящего",
+          "Аудиовизуальное определение активного говорящего и существующие связи ASD с субтитрами",
+          "Метрики, датасеты и протоколы сравнения WER, cpWER/tcpWER, multitalker WER, WDER, DER, задержки и ресурсов",
+          "Восприятие живых субтитров людьми с нарушением слуха, требования доступности и пользовательские критерии качества",
+          "On-device, cloud, edge и гибридные архитектуры, воспроизводимость, лицензии и проверяемые пробелы для нашей постановки"
+        ],
+        "max_queries": 30,
+        "pages_per_query": 2,
+        "max_plan_revisions": 3,
+        "max_followup_rounds": 4,
+        "answer_attempts": 4,
+        "min_sources": 12,
+        "min_domains": 6,
+        "reuse_sources": true,
+        "retrieval_budget_usd": 0.02,
+        "max_reader_calls": 2,
+        "sources_time_limit_minutes": 45,
+        "coordinator_time_limit_minutes": 120
+      },
+      "budget_usd": 0.5,
+      "time_limit_minutes": 30,
+      "context_files": [
+        "docs/literature-review-2026-11.md",
+        "docs/sources.md",
+        "docs/benchmarks.md",
+        "docs/research-thesis.md",
+        "reports/analytics-note-2026-11.md"
+      ]
+    },
+    "scope_quote": "| 2 | 15.10.2026 - 20.10.2026 | Сравнить 2–3 готовых инструмента потокового распознавания речи и диаризации; проверить требования к оборудованию и лицензии. | Аналитическая записка PDF (3–5 страниц): сравнение решений, лицензии, выбранный вариант, критерии испытаний и предварительная архитектурная схема. |",
+    "context_sha256": {
+      "docs/agent-context.md": "df0276fdfaea533acc8601bf6b60155e96b81856445b48614437546b9dcfb512",
+      "docs/scope.md": "59cbac7b085d460bdddc380e99d4b590b11266ef62269aeebba6ddb2eaaa946b",
+      "docs/benchmarks.md": "3151ce1fdc6a26e542387fae27a197308d5742c257f938ede7b1fb7da18d23c5",
+      "docs/roadmap-changes.md": "7680005c559882050a8b188e8958842efcb698602592528af5cdcb62141e3190",
+      "docs/environment.md": "feb6c4e0091177c1c931b2da13c295f585085238460953dcdf6d92a47f6a58c7",
+      "STATUS.md": "9bc3dfe53ea85160bb2fbf11cf4526984ca6f676c4b60d2bb15df5bd223ef552",
+      "docs/local-goals.md": "2333ac0f4d27c7244282e3c903cc850f9ca0183db006b0d98563274bb715d386",
+      "docs/literature-review-2026-11.md": "c18c61aebf21eb7bdf204f6e253591b0649e4ee1c0824b53aedae4cf92b84022",
+      "docs/sources.md": "a1e0e942c543f191e11ac213ad652016d14765cd7a9470c1a33e557e447c758b",
+      "docs/research-thesis.md": "22574df38bc52dbb8b3c1c1c6adefe4ac7d0e42cde046d5b6afcbe98f7d91f15",
+      "reports/analytics-note-2026-11.md": "28ff44a27ff975ef923c58d95dce37b0f3b233c84e93e3605512dee7b92641b5"
+    },
+    "sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "closes": "LG-2026-11-15-07",
+  "created": "2026-11-15T23:46:40.710762+05:00",
+  "scope": "offline; no research/night/model calls",
+  "runs": [
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "strategic-planning-tests-0.log",
+      "sha256": "9b8f080fb6397ba0c57051222bf796d872b954acb7d5b91be4718dfc6a2164b0"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "autonomy/tests/test_critic_search.py"
+      ],
+      "returncode": 0,
+      "log": "strategic-planning-tests-1.log",
+      "sha256": "55b41b96b89a8a54c6a86ee89e7496b1db3777cee1b783f948cb149b58fb7fe4"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "autonomy/tests/test_noise_manifest_merge.py"
+      ],
+      "returncode": 0,
+      "log": "strategic-planning-tests-2.log",
+      "sha256": "5039278e368bde630b710206f6ede3675be078c96f7a10a407fa630cc7d70b7f"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "autonomy/tests/test_plan_approval.py"
+      ],
+      "returncode": 0,
+      "log": "strategic-planning-tests-3.log",
+      "sha256": "f848689e54605f7b571f2f54b2463e3cf9001cd64a480e44d9eec3c5d9759557"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "autonomy/tests/test_tick_budget.py"
+      ],
+      "returncode": 0,
+      "log": "strategic-planning-tests-4.log",
+      "sha256": "8ced8ddb8ba536f1941f1763498eef1cbda02171d86558c967459ff685f90a3d"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 1,
+      "log": "strategic-planning-tests-final.log",
+      "sha256": "0ff635c916930493728818fb9faca88c09bdce9ec4f575ed1be7a62e8d99e989"
+    },
+    {
+      "command": [
+        "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "autonomy/tests",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "log": "strategic-planning-tests-final-fixed.log",
+      "sha256": "471da60ec9dfbea6eda14afb51816f233573bebbe92b853e59ba517b22866f04"
+    }
+  ],
+  "source_sha256": {
+    "autonomy/strategic_review.py": "7376024367848a53982a49a785201207d5dfb8a70aa07bb34b7d24db89d85f0c",
+    "autonomy/intake.py": "77ac02ce5a5c95f1f8cbcb84eac9e6bea08f2f388fc295d80111a8a7ab4d8693",
+    "autonomy/critic.py": "034a016b6240909f1567cbcbf2707bf3524f399f3700ee17647e21afe3debbe7",
+    "autonomy/prompts.py": "10b487b6f2a7dd1060661d39b7f91dd94fa1d9d11ea8c78a6b8f7e609e038bb9",
+    "autonomy/runner.py": "552af8d9edf8b2898ff249521de06b417b162ae463198f53a4050633d9f25c4e",
+    "autonomy/tests/test_strategic_review.py": "333a937dfb95ade488830d23c7460da59d5b67752a2d163bacfc1ca2f05a8d2f",
+    "autonomy/tests/test_critic_strategy.py": "0b6d4f08b489c49fb807d559e76ddaa90a99b4fa6af33aca8f721fdd2027a9c2",
+    "autonomy/workspace/requests/drafts/literature-review-v8.json": "bc635880a412c9a1fcbc9fd07ed64f6af0bd963fd35e494405376eca8f2d2803"
+  },
+  "note": "Added cfg test initially used invalid synthetic request ID; fixture corrected, failed log preserved."
+}

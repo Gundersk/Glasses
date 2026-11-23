@@ -1,0 +1,32 @@
+normal: rc= 0 | normal ok
+timeout path: rc=-1 за 6.2s | grandchild pid=35540
+stdout tail: 8 / �⢥� �� 127.0.0.1: �᫮ ����=32 �६�<1�� TTL=128 / �⢥� �� 127.0.0.1: �᫮ ����=32 �६�<1�� TTL=128 /  / [TIMEOUT 6s — дерево убито]
+внук после таймаута: DEAD
+TREE-KILL OK: дерево процессов умирает по таймауту
+V7_REPLAY {"characters": 181719, "system": 2612, "user": 179107}
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpa_hw2o2p\source.md (ссылок: 1)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpr6xd4pv1\source.md (ссылок: 1)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmp6__e3rax\source.md (ссылок: 0)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmp3j9pmofr\source.md (ссылок: 2)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmp_edirkm_\note.md (ссылок: 1)
+
+STDERR
+======================================================================
+FAIL: test_mark_uncertain_write_error_fail_closed (test_browser_gateway.GatewayTests.test_mark_uncertain_write_error_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\tests\test_browser_gateway.py", line 343, in test_mark_uncertain_write_error_fail_closed
+    self.assertTrue(entered.is_set())
+AssertionError: False is not true
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\tests\test_browser_gateway.py", line 348, in test_mark_uncertain_write_error_fail_closed
+    self.assertTrue(finished.wait(3))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 512 tests in 34.641s
+
+FAILED (failures=1, skipped=2)

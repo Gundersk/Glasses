@@ -1,0 +1,16 @@
+{
+  "closes": "LG-2026-11-16-02",
+  "recorded": "2026-11-16T10:11:54.888655+05:00",
+  "authorization": "owner explicitly requested primary mentor self-wake and no further confirmations",
+  "launch": "experiments/mission_watchdog/start_mission.ps1",
+  "job": "sh_1e2c4361e001EtN31YTiOXf5Jo",
+  "scope": "one configured primary mentor session, same-session quota resume; scientific v8 caps unchanged",
+  "runtime": "experiments/mission_watchdog/runtime",
+  "outcome": "pending live verification; do not infer successful wake from launch",
+  "source_sha256": {
+    "controller.py": "e114b94a177775f143a6cb6984775fec5267b38a150432ac53527ea112930dc9",
+    "observe.py": "f4512a58298be21a5d65e6512711c778fbbd449e5ba0719f0d2a59eddf780b49",
+    "live.py": "b19d1d0c8442bf94aaaacefc4a143564847d6338b6d7b003e6cd8e7bcb179826",
+    "start_mission.ps1": "b200b9887af92bad7d6dff91f1b7f96bb589dad79130388249a7995cd83e2ea2"
+  }
+}

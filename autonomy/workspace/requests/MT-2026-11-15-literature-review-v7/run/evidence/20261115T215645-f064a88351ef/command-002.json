@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"Russian streaming speech recognition ASR benchmark WER latency dataset Vosk sherpa-onnx model code weights data licenses hardware official documentation\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-2.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7",
+  "command_sha256": "f480336abc6b683e668e2d5888e4930a9d6725b6419a580a27df365db4c6f67e",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794761841863215100,
+  "finished_ns": 1794761856954581300,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215645-f064a88351ef\\command-002.stdout.txt",
+    "status": "file",
+    "sha256": "bec0faeb00820ba08ea94aeb24363e9bed5512dd152e0879ba42c2cfc9a6e61c",
+    "size": 194,
+    "mtime_ns": 1794761856954581300
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215645-f064a88351ef\\command-002.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794761856961581300
+  }
+}

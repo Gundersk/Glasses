@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"Russian multilingual streaming speech recognition benchmark WER latency datasets research paper\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "ef9e097f367c85d52c0175c803dcb965bd81a15307bc9f4947294e03ca5fc743",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794770912112044500,
+  "finished_ns": 1794770925270036800,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-001.stdout.txt",
+    "status": "file",
+    "sha256": "765f7f9ce53994d67c83b71e7b2f481b3a538a352cb6ac42795ef4b870816eb3",
+    "size": 194,
+    "mtime_ns": 1794770925271011600
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-001.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794770925276039900
+  }
+}

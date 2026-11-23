@@ -1,0 +1,1 @@
+{"all_attempts_preserved": {"chatgpt": 3, "chatgpt_critic": 1, "deepseek1017": 5, "kimi_pro": 8}, "native_input_cap": 500000, "payload_utf8_bytes": 50359, "reason_lifted": "ChatGPT input exceeds conservative budget; split task", "required_with_reserve": 78359, "scope": "New compact packet fits; no quota/circuit/account reset"}

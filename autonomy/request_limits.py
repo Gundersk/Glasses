@@ -37,7 +37,8 @@ def lane_caps(card):
         answer = minutes * 60.0
         if not math.isfinite(answer):
             raise ValueError("invalid time limit")
-        return {"sources": 600.0, "answer": answer}
+        from .task_profiles import caps
+        return {"sources": float(caps(spec['research_policy'])['sources_seconds']), "answer": answer}
     except (KeyError, TypeError, AttributeError):
         raise ValueError("invalid research card") from None
 

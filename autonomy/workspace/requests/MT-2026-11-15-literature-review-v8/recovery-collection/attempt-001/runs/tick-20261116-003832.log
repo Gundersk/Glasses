@@ -1,0 +1,46 @@
+00:38:32 [+   0.0s] STEP  PLAN
+00:38:32 [+   0.0s] INFO  план с диска: перегенерация не нужна, проверяю критиком
+00:39:58 [+  86.0s] INFO  critic: kimi_pro ok in=26342 out=6118 reasoning=3773 cost=$0.0000 lat=85.9s
+00:39:58 [+  86.0s] WARN  критик вернул невалидный ответ — повторю один раз
+00:41:35 [+ 182.1s] INFO  critic: kimi_pro ok in=26359 out=6428 reasoning=3689 cost=$0.0000 lat=96.1s
+00:41:35 [+ 182.1s] INFO  критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\critique.md
+00:41:35 [+ 182.1s] INFO  критик: approve (раундов 1, замечаний 3)
+00:41:35 [+ 182.2s] OK    план построен: 2 задач: collect-sources->MT-2026-11-15-literature-review-v8, answer-mentor->MT-2026-11-15-literature-review-v8
+00:41:35 [+ 182.2s] STEP  VERIFY задача=collect-sources
+00:41:35 [+ 182.7s] INFO  verify: pass=True (collect-sources-1794771695533601300-7a09c4db.json)
+00:41:35 [+ 182.8s] STEP  REVIEW задача=collect-sources
+00:42:06 [+ 213.7s] INFO  verifier: kimi_pro ok in=28892 out=1160 reasoning=790 cost=$0.0000 lat=30.6s
+00:42:06 [+ 213.8s] INFO  вердикт контролёра: PASS — Все восемь тем research_policy покрыты первичными источниками с цитатами: субтитры для очков/доступность (AirCaps, AR-captioning), русское/многоязычное потоковое ASR (Golos, asr_eval, GigaAM/onnx-asr,
+00:42:07 [+ 214.3s] STEP  EXECUTE задача=answer-mentor
+00:42:07 [+ 214.8s] WARN  executor: chatgpt -> ChatGPT input exceeds conservative budget; split task
+00:42:42 [+ 249.2s] INFO  executor: deepseek1017 ok in=57822 out=11516 reasoning=0 cost=$0.0078 lat=34.4s
+00:42:42 [+ 249.3s] INFO  записан reports/mentor/MT-2026-11-15-literature-review-v8/claims.json (15550 симв.)
+00:42:42 [+ 249.3s] INFO  записан reports/mentor/MT-2026-11-15-literature-review-v8/decision.json (7575 симв.)
+00:42:42 [+ 249.3s] INFO  записан reports/mentor/MT-2026-11-15-literature-review-v8/response.md (9823 симв.)
+00:42:42 [+ 249.3s] INFO  summary: Пишу черновик ответа ментору по литературному обзору v8: response.md, claims.json, decision.json в reports/mentor/MT-2026-11-15-literature-review-v8. Использую только видимые фрагменты sources-*.md.json; часть тем остаётся непокрытой, поэтому completion_status=partial и явные gaps. Канонические доку
+00:42:42 [+ 249.4s] STEP  VERIFY задача=answer-mentor
+00:42:42 [+ 249.7s] INFO  verify: pass=False (answer-mentor-1794771762562521900-5353fcbe.json)
+00:42:42 [+ 249.8s] STEP  REVIEW задача=answer-mentor
+00:42:43 [+ 250.4s] WARN  executor: chatgpt -> ChatGPT input exceeds conservative budget; split task
+00:42:43 [+ 250.4s] WARN  провайдер chatgpt отключён до утра: ChatGPT input exceeds conservative budget; split task
+00:43:11 [+ 279.0s] INFO  executor: deepseek1017 ok in=58042 out=10243 reasoning=0 cost=$0.0178 lat=28.5s
+00:43:11 [+ 279.0s] INFO  записан reports/mentor/MT-2026-11-15-literature-review-v8/response.md (12156 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004311\reports\mentor\MT-2026-11-15-literature-review-v8\response.md
+00:43:11 [+ 279.0s] INFO  записан reports/mentor/MT-2026-11-15-literature-review-v8/claims.json (8847 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004311\reports\mentor\MT-2026-11-15-literature-review-v8\claims.json
+00:43:11 [+ 279.0s] INFO  записан reports/mentor/MT-2026-11-15-literature-review-v8/decision.json (7598 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004311\reports\mentor\MT-2026-11-15-literature-review-v8\decision.json
+00:43:11 [+ 279.0s] INFO  summary: Пишу три файла черновика: response.md (структурированный обзор по 8 темам с claim ID и URL), claims.json (supported только с точными цитатами из видимого excerpts sources-*.md.json, остальное unverified), decision.json с обязательным strategic_assessment и coverage по каждой теме. Ответ — ЧАСТИЧНЫЙ 
+00:43:11 [+ 279.1s] STEP  VERIFY задача=answer-mentor
+00:43:12 [+ 279.5s] INFO  verify: pass=False (answer-mentor-1794771792324214300-742c4fe9.json)
+00:43:12 [+ 279.5s] STEP  REVIEW задача=answer-mentor
+00:43:41 [+ 308.8s] INFO  executor: deepseek1017 ok in=58339 out=8377 reasoning=0 cost=$0.0095 lat=28.8s
+00:44:48 [+ 375.9s] INFO  executor: deepseek1017 ok in=58389 out=12774 reasoning=0 cost=$0.0142 lat=66.7s
+00:44:48 [+ 376.0s] INFO  записан reports/mentor/MT-2026-11-15-literature-review-v8/claims.json (12709 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004448\reports\mentor\MT-2026-11-15-literature-review-v8\claims.json
+00:44:48 [+ 376.0s] INFO  записан reports/mentor/MT-2026-11-15-literature-review-v8/decision.json (6800 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004448\reports\mentor\MT-2026-11-15-literature-review-v8\decision.json
+00:44:48 [+ 376.0s] INFO  записан reports/mentor/MT-2026-11-15-literature-review-v8/response.md (17205 симв.), копия прежней версии: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\backups\20261116-004448\reports\mentor\MT-2026-11-15-literature-review-v8\response.md
+00:44:48 [+ 376.0s] INFO  summary: Пишу черновик ответа ментору по литературному обзору v8: response.md, claims.json, decision.json. Исправляю адресную ошибку прошлой итерации — URL TalkNet (C13/C14) должен присутствовать в response.md. Все supported-claims опираются на точные видимые цитаты из sources-*.md.json.
+00:44:48 [+ 376.1s] STEP  VERIFY задача=answer-mentor
+00:44:49 [+ 376.4s] INFO  verify: pass=False (answer-mentor-1794771889306147500-29700cf6.json)
+00:44:49 [+ 376.5s] STEP  REVIEW задача=answer-mentor
+00:44:49 [+ 376.7s] WARN  answer-mentor: исчерпаны итерации (4)
+00:44:49 [+ 376.7s] STEP  REPORT
+00:44:49 [+ 376.7s] OK    отчёт: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\reports\20261116.md (и report.md)
+00:44:49 [+ 376.7s] OK    ночь завершена: бюджет $0.049, задачи: collect-sources=done, answer-mentor=failed

@@ -1,0 +1,46 @@
+normal: rc= 0 | normal ok
+timeout path: rc=-1 за 6.2s | grandchild pid=50656
+stdout tail: 8 / �⢥� �� 127.0.0.1: �᫮ ����=32 �६�<1�� TTL=128 / �⢥� �� 127.0.0.1: �᫮ ����=32 �६�<1�� TTL=128 /  / [TIMEOUT 6s — дерево убито]
+внук после таймаута: DEAD
+TREE-KILL OK: дерево процессов умирает по таймауту
+C:\Users\Yurgirus\AppData\Local\Temp\tmp8vvvcn78\request\recovery-collection\attempt-001
+V7_REPLAY {"characters": 182942, "system": 2612, "user": 180330}
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmp52j2mn1t\source.md (ссылок: 1)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpcya8jghk\source.md (ссылок: 1)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpn_1f4qgq\source.md (ссылок: 0)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmpipp9kw3w\source.md (ссылок: 2)
+заметка: C:\Users\Yurgirus\AppData\Local\Temp\tmphhnc5ck3\note.md (ссылок: 1)
+
+STDERR
+======================================================================
+ERROR: test_complete_accepts_full_coverage (test_request_partial.PartialTests.test_complete_accepts_full_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\tests\test_request_partial.py", line 66, in test_complete_accepts_full_coverage
+    self.assertTrue(rr.check_coverage(self.card, claims, self.decision)['coverage_complete'])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\request_research.py", line 311, in check_coverage
+    raise ValueError('explicit coverage gap requires partial result and reason')
+ValueError: explicit coverage gap requires partial result and reason
+
+======================================================================
+ERROR: test_review_partial_cannot_accept_complete (test_request_partial.PartialTests.test_review_partial_cannot_accept_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\tests\test_request_partial.py", line 142, in test_review_partial_cannot_accept_complete
+    self.assertEqual(self.check()['completion_status'], 'complete')
+                     ^^^^^^^^^^^^
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\tests\test_request_partial.py", line 42, in check
+    return intake.check_response(self.spec['id'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\intake.py", line 278, in check_response
+    coverage = request_research.check_coverage(card, claims, decision)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Yurgirus\Desktop\urfu\Поддержка талантов\OpenCodeGlasses\autonomy\request_research.py", line 311, in check_coverage
+    raise ValueError('explicit coverage gap requires partial result and reason')
+ValueError: explicit coverage gap requires partial result and reason
+
+----------------------------------------------------------------------
+Ran 588 tests in 33.925s
+
+FAILED (errors=2, skipped=3)

@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"smart glasses live captions XRAI AirCaps Even Realities official documentation supported languages speaker identification\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "62cd2324c11703935a2bb1e5fee633a895ede9af5c0ac6018d75534cda0f2c88",
+  "returncode": 1,
+  "status": "completed",
+  "started_ns": 1794769423687859900,
+  "finished_ns": 1794769430936726300,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\run\\evidence\\20261116T000333-a30cc90b0f4f\\command-001.stdout.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794769430936726300
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\run\\evidence\\20261116T000333-a30cc90b0f4f\\command-001.stderr.txt",
+    "status": "file",
+    "sha256": "96ee3fd3da2ff788918d350ebf4f30bb297562be5b946d6c853b48a0686f43e6",
+    "size": 1192,
+    "mtime_ns": 1794769430939382400
+  }
+}

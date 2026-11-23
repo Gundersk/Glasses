@@ -1,0 +1,14 @@
+09:37:40 [+   0.0s] STEP  PLAN
+09:37:40 [+   0.0s] INFO  план с диска: перегенерация не нужна, проверяю критиком
+09:38:34 [+  53.8s] INFO  critic: chatgpt_critic ok in=27099 out=1558 reasoning=420 cost=$0.0000 lat=53.7s
+09:38:34 [+  53.8s] INFO  критика записана: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\critique.md
+09:38:34 [+  53.8s] INFO  критик: approve (раундов 1, замечаний 0)
+09:38:34 [+  53.8s] OK    план построен: 2 задач: collect-sources->MT-2026-11-15-literature-review-v8, answer-mentor->MT-2026-11-15-literature-review-v8
+09:38:34 [+  53.9s] STEP  VERIFY задача=answer-mentor
+09:38:34 [+  54.2s] INFO  verify: pass=True (answer-mentor-1794803914826394700-8542b1f5.json)
+09:38:34 [+  54.3s] STEP  REVIEW задача=answer-mentor
+09:39:15 [+  94.8s] INFO  verifier: kimi_pro ok in=40037 out=1364 reasoning=1049 cost=$0.0000 lat=40.5s
+09:39:15 [+  94.8s] INFO  вердикт контролёра: PARTIAL — Частичный материал корректен: все 23 claims имеют точные цитаты из сохранённых источников, матрица coverage покрывает все 8 тем с честными gap (темы 2, 3, 6, 7), completion_status=partial и ограничени
+09:39:15 [+  94.9s] STEP  REPORT
+09:39:15 [+  94.9s] OK    отчёт: autonomy\workspace\requests\MT-2026-11-15-literature-review-v8\recovery-collection\attempt-001\outbox\reports\20261116.md (и report.md)
+09:39:15 [+  94.9s] OK    ночь завершена: бюджет $0.049, задачи: collect-sources=done, answer-mentor=partial

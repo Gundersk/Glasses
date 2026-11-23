@@ -1,0 +1,21 @@
+{
+  "closes": "LG-2026-11-17-01",
+  "date": "2026-11-17T16:57:36.430315+05:00",
+  "command": [
+    "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "experiments.v8_supplement.tests",
+    "-q"
+  ],
+  "returncode": 0,
+  "log_sha256": "ff4af9a1710db1b703c397c507833a20b0ebd96f04a29cb794f51031934e0896",
+  "scope": "offline/mocked subprocess and model Router; not science result",
+  "reviewer": "ses_e16a56a98ffeZuoT0yXGIh2oRQ scoped static PASS after4fixes",
+  "source_sha256": {
+    "experiments/v8_supplement/run.py": "7b3eb76fd5ba57b770e054cf90f744981bd6f55040eeeea781bd7a3978e356b0",
+    "experiments/v8_supplement/queries.json": "ab8572f0e21b2fdb90a01f7e148e5abb8286d613f58eb8f273f35f11d8c981ae",
+    "experiments/v8_supplement/brief.md": "c5f237baab4a5c0936bf5f1fd47bdf63cd87208587e03d99aba775cafd90d3bd",
+    "experiments/v8_supplement/tests.py": "856b722c63b62107f17b2c76f7c383cc05d6db6b88b3b3fdb7083428e200a8af"
+  }
+}

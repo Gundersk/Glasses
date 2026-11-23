@@ -79,6 +79,40 @@ class RouteTests(unittest.TestCase):
                               reader_budget_usd=.02, reader_max_calls=2)
         paid.assert_not_called()
 
+    def test_page_not_found_is_unavailable_not_unclassified_failure(self):
+        url = 'https://example.org/page'
+        client = self.client()
+        client.fetch.return_value = {'results': [], 'errors': [{'url': url, 'error': 'page_not_found'}]}
+        with patch.object(valyu_reader, 'read_page') as paid:
+            _, _, fetched, _ = retrieval.acquire(client, 'CPU', 'fixture', max_pages=1, fresh=True,
+                scope_id='new', reader_budget_usd=.02, reader_max_calls=2)
+        paid.assert_not_called()
+        self.assertEqual(fetched, {'results': [], 'errors': [{'error': 'resource_unavailable'}]})
+        self.assertIn('page_not_found', __import__('autonomy.source_outcomes', fromlist=['RESOURCE_ERRORS']).RESOURCE_ERRORS)
+
+    def test_page_not_found_misattribution_is_rejected(self):
+        for wrong in (None, 'https://other.org/page'):
+            client = self.client()
+            client.fetch.return_value = {'results': [], 'errors': [{'url': wrong, 'error': 'page_not_found'}]}
+            with patch.object(valyu_reader, 'read_page') as paid, self.assertRaises(RuntimeError):
+                retrieval.acquire(client, 'CPU', 'fixture', max_pages=1, fresh=True,
+                                  scope_id='new', reader_budget_usd=.02, reader_max_calls=2)
+            paid.assert_not_called()
+
+    def test_mixed_errors_only_fund_recoverable_url(self):
+        missing, blocked = 'https://one.org/a', 'https://two.org/b'
+        client = self.client()
+        client.search.return_value = {'results': [{'url': missing}, {'url': blocked}]}
+        client.fetch.return_value = {'results': [], 'errors': [
+            {'url': missing, 'error': 'page_not_found'}, {'url': blocked, 'error': 'bot_blocked'}]}
+        outcome = {'page': {'url': blocked, 'content': 'Primary content'},
+                   'attempt': {'provider': 'valyu', 'requested_url': blocked, 'reserved_usd': .01}}
+        with patch.object(valyu_reader, 'read_page', return_value=outcome) as paid:
+            _, _, fetched, _ = retrieval.acquire(client, 'CPU', 'fixture', max_pages=2, fresh=True,
+                scope_id='new', reader_budget_usd=.02, reader_max_calls=2)
+        paid.assert_called_once_with(blocked, scope_id='new', budget_usd=.02, max_calls=2)
+        self.assertEqual(fetched['results'][0]['url'], blocked)
+
     def test_unknown_schema_never_triggers_paid_fallback(self):
         client = self.client()
         client.fetch.return_value = {'results': [], 'errors': [{'error': 'schema_error'}]}

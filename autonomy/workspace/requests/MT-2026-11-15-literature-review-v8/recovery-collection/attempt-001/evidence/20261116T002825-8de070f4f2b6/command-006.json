@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"audiovisual active speaker detection TalkNet Light-ASD AVA original papers captions\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "9fa34d69d1c14015f89c89ef7bc9e8587af33d123fab74d82ee38467a979d27f",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794770955178495000,
+  "finished_ns": 1794770964312011800,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-006.stdout.txt",
+    "status": "file",
+    "sha256": "fcc9cef396141d831554c48fddd41d4f8cba78ab590adaf842c57513ab9fe5ca",
+    "size": 194,
+    "mtime_ns": 1794770964312998200
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-006.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794770964318997400
+  }
+}

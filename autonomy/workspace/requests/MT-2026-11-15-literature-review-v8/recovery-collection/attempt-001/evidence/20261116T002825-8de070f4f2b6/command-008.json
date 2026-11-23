@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"live caption latency accuracy deaf hard of hearing comprehension user study\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "f026284f5cab90a696f571b6acdecdea819efbd289327762f5fc2adb7fde8dfa",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794770985482842200,
+  "finished_ns": 1794771001463497400,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-008.stdout.txt",
+    "status": "file",
+    "sha256": "0bcf5d6fe92abed48ebaa0e8737d01240dae795e50dcaaea25cbc7652d3ee218",
+    "size": 194,
+    "mtime_ns": 1794771001464065000
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-008.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794771001470378800
+  }
+}

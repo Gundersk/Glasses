@@ -1,0 +1,196 @@
+{
+  "request_id": "MT-2026-11-15-literature-review-v8",
+  "request_sha256": "b908bfbc5c16149cf35589e86baac28981570548b7f34344717a5aab183d2811",
+  "note": "Каждый supported claim опирается на непрерывную цитату из видимого фрагмента сохранённой страницы. Цитата подтверждает наличие слов, но не истинность маркетинговых заявлений и не полноту статьи.",
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "AirCaps заявляет на своём сайте субтитры в реальном времени с точностью 97% и задержкой 300 мс, а также функцию speaker identification в разделе AI Meeting Intelligence.",
+      "status": "supported",
+      "source_url": "https://aircaps.com",
+      "quote": "Real-Time Captions 97% accuracy, even in noisy restaurants, parties, and crowded spaces. 300ms latency — captions faster than you can blink.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json",
+      "limitation": "Маркетинговый материал производителя; методика измерения точности и задержки не приведена, независимой проверки нет."
+    },
+    {
+      "id": "C02",
+      "claim": "AirCaps описывает себя как очки с дисплеем в линзах, четырьмя микрофонами с beamforming и поддержкой 60+ языков.",
+      "status": "supported",
+      "source_url": "https://aircaps.com",
+      "quote": "Four microphones capture nearby speech. AI converts it into text, or a translation, in a fraction of a second. A private display built into the lenses shows the result, visible only to you.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json",
+      "limitation": "Описание продукта производителем; русский язык и качество атрибуции отдельно не подтверждены."
+    },
+    {
+      "id": "C03",
+      "claim": "Статья Golos сообщает об открытом русском корпусе речи объёмом около 1240 часов с ручной аннотацией и WER около 3.3% и 11.5% для обученной акустической модели.",
+      "status": "supported",
+      "source_url": "https://www.isca-archive.org/interspeech_2021/karpov21_interspeech.pdf",
+      "quote": "The total duration of the audio is about 1240 hours. We have made the corpus freely available to download, along with the acoustic model with CTC loss prepared on this corpus.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json",
+      "limitation": "Числа WER 3.3%/11.5% видны в соседнем фрагменте той же страницы, но условия (split, нормализация, домен) в видимом тексте не раскрыты; это не потоковый и не диалоговый результат."
+    },
+    {
+      "id": "C04",
+      "claim": "Препринт asr_eval предлагает метрику MWER с multi-reference разметкой и инструменты оценки потокового распознавания, включая DiverseSpeech-Ru — тестовый набор длинной русской речи.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/pdf/2601.20992",
+      "quote": "we collect a novel test set DiverseSpeech-Ru of longform in-the-wild Russian speech with careful multivariant labeling",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json",
+      "limitation": "Препринт (Preprint, January 30, 2026), рецензирование не подтверждено; доступность кода/данных заявлена, но не проверена."
+    },
+    {
+      "id": "C05",
+      "claim": "Документация sherpa-onnx описывает потоковую английскую модель nemotron-speech-streaming-en-0.6b с четырьмя размерами чанка 80/160/560/1120 мс и указывает, что больший чанк даёт более высокую точность.",
+      "status": "supported",
+      "source_url": "https://k2-fsa.github.io/sherpa/onnx/nemo/nemotron-streaming.html",
+      "quote": "The model supports 4 different chunk sizes: 80ms, 160ms, 560ms, and 1120ms.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json",
+      "limitation": "Документация проекта; модель английская, к русскому языку напрямую не относится; лицензия весов в видимом фрагменте не указана."
+    },
+    {
+      "id": "C06",
+      "claim": "Пакет onnx-asr 0.7.0 поддерживает модели GigaAM v2 (Ru) наряду с Parakeet и Whisper и работает без PyTorch/transformers, только на ONNX.",
+      "status": "supported",
+      "source_url": "https://pypi.org/project/onnx-asr/0.7.0/",
+      "quote": "Supports Parakeet TDT 0.6B V2 (En), Parakeet TDT 0.6B V3 (Multilingual) and GigaAM v2 (Ru) models!",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json",
+      "limitation": "Страница пакета; потоковость GigaAM v2 и лицензии весов в видимом фрагменте не раскрыты."
+    },
+    {
+      "id": "C07",
+      "claim": "Статья t-SOT (Kanda et al.) предлагает потоковое multi-talker ASR с одним выходным слоем, выдающим токены нескольких говорящих в хронологическом порядке, и сообщает о state-of-the-art WER на LibriSpeechMix и LibriCSS.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/pdf/2202.00842v2",
+      "quote": "the t-SOT model has only a single output layer that generates recognition tokens (e.g., words, subwords) of multiple speakers in chronological order based on their emission times",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json",
+      "limitation": "Английский язык, наборы LibriSpeechMix/LibriCSS; конкретные числа WER в видимом фрагменте не приведены."
+    },
+    {
+      "id": "C08",
+      "claim": "Статья Streaming Sortformer описывает потоковую диаризацию с Arrival-Order Speaker Cache и отмечает, что разрыв между офлайн- и потоковой диаризацией шире, чем между офлайн- и онлайн-ASR.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/html/2507.18446v1",
+      "quote": "the performance gap between offline and streaming speaker diarization is significantly wider than the gap observed between offline and online ASR systems",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json",
+      "limitation": "Числа DER в видимом фрагменте не приведены; русский язык не рассматривается."
+    },
+    {
+      "id": "C09",
+      "claim": "Репозиторий Nexdata описывает русский корпус спонтанных телефонных диалогов объёмом 93 часа с транскриптами и speaker ID, распространяемый по коммерческой лицензии.",
+      "status": "supported",
+      "source_url": "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+      "quote": "Russian(Russia) Spontaneous Dialogue Telephony speech dataset, collected from dialogues based on given topics, covering 20+ domains. Transcribed with text content, speaker's ID, gender, age and other attributes.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json",
+      "limitation": "Коммерческая лицензия (Commercial License) — бесплатное использование не подтверждено; качество разметки заявлено продавцом (WAR 98%)."
+    },
+    {
+      "id": "C10",
+      "claim": "Репозиторий Nexdata описывает второй русский корпус диалогов (107 часов, 16 кГц WAV) с транскриптами, временем предложений и speaker identification, также по коммерческой лицензии.",
+      "status": "supported",
+      "source_url": "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone",
+      "quote": "All the speech audio was manually transcribed with text content, the start and end time of each effective sentence, and speaker identification.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json",
+      "limitation": "Коммерческая лицензия; условия доступа и цена в видимом фрагменте не указаны."
+    },
+    {
+      "id": "C11",
+      "claim": "Репозиторий TalkNet-ASD сообщает mAP 92.3 на валидации и 90.8 на тесте AVA-ActiveSpeaker для предобученной модели.",
+      "status": "supported",
+      "source_url": "https://github.com/TaoRuijie/TalkNet-ASD/tree/main",
+      "quote": "Our pretrained model performs mAP: 92.3 in validation set",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json",
+      "limitation": "Числа из README репозитория; условия оценки и версия весов в видимом фрагменте не детализированы; к русскому языку и субтитрам напрямую не относится."
+    },
+    {
+      "id": "C12",
+      "claim": "Статья о ASD в egocentric-записях указывает, что такие записи (в том числе с умных/AR-очков) страдают от окклюзий, размытия и аудиопомех, а синхронизационные методы деградируют в first-person условиях.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/html/2508.10580",
+      "quote": "ASD (ASD) in egocentric recordings is challenged by frequent occlusions, motion blur, and audio interference, which undermine the discernability of temporal synchrony between lip movement and speech.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json",
+      "limitation": "Источник получен из архива v4 (не свежий поиск), научная приёмка не наследуется; числа mAP в видимом фрагменте скрыты."
+    },
+    {
+      "id": "C13",
+      "claim": "MeetEval — открытый инструмент для вычисления cpWER, ORC-WER, MIMO-WER и других определений WER для систем транскрипции встреч, с временным ограничением для cpWER.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/html/2307.11394v3",
+      "quote": "It provides a unified interface for the computation of commonly used Word Error Rates (WERs), specifically cpWER, ORC-WER and MIMO-WER along other WER definitions.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json",
+      "limitation": "Определения метрик подтверждены, но применимость к нашей постановке требует отдельного решения."
+    },
+    {
+      "id": "C14",
+      "claim": "Репозиторий MeetEval перечисляет CLI-команды для cpWER, tcpWER, greedy_dicpwer и DER (через обёртку dscore/mdeval).",
+      "status": "supported",
+      "source_url": "https://github.com/fgnt/meeteval",
+      "quote": "Time-Constrained minimum-Permutation Word Error Rate (tcpWER) `meeteval-wer tcpwer -r ref.stm -h hyp.stm --collar 5`",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json",
+      "limitation": "Наличие команд подтверждено; версия и корректность агрегации на нашем материале не проверены."
+    },
+    {
+      "id": "C15",
+      "claim": "В обсуждении r/hardofhearing пользователь с нарушением слуха предпочитает точность 85–90% при синхронности субтитров с речью, называя задержку около 5 секунд крайне раздражающей.",
+      "status": "supported",
+      "source_url": "https://www.reddit.com/r/hardofhearing/comments/viosgh/goodbad_live_captioning_need_your_insight/",
+      "quote": "I would rather have 85-90% accuracy if it means those live captions are in time with the actual audio.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json",
+      "limitation": "Анонимное мнение одного пользователя в форуме, не исследование; не обобщать на всех людей с нарушением слуха."
+    },
+    {
+      "id": "C16",
+      "claim": "Picovoice Cheetah позиционируется как on-device потоковый STT с моделью 34 МБ и приводит собственный сравнительный бенчмарк WER по английскому, где Cheetah 7.7% против Google Streaming 9.0% и Vosk Streaming Large 11.5%.",
+      "status": "supported",
+      "source_url": "https://picovoice.ai/products/voice/streaming-speech-to-text/",
+      "quote": "14% fewer word errors than Google Streaming STT in English (7.7% vs 9.0% WER)",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json",
+      "limitation": "Маркетинговый материал вендора с собственным бенчмарком; методика и набор данных не раскрыты, независимой проверки нет; английский язык."
+    },
+    {
+      "id": "C17",
+      "claim": "Applied Brain Research заявляет потоковый ASR для edge-устройств, выдающий текст через 120 мс от начала аудио, и противопоставляет это системам, измеряющим задержку от конца высказывания.",
+      "status": "supported",
+      "source_url": "https://www.appliedbrainresearch.com/speech-to-text",
+      "quote": "producing text just 120ms from the start of audio input, while competing systems measure latency from the end of a spoken utterance that may take several seconds",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json",
+      "limitation": "Маркетинговый материал; определение задержки отличается от принятого в CHiME/MMCSG, прямое сравнение некорректно."
+    },
+    {
+      "id": "C18",
+      "claim": "Статья DASHA описывает модульный каскад диаризации, speaker-attributed ASR и LLM-извлечения для код-свитчинговых медицинских диалогов и сообщает о снижении tcpWER с 26.78% до 19.27%.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/html/2603.06373v2",
+      "quote": "A Qwen3-ASR model adapted to Hindi and the target domain, with Devanagari normalization, reduces tcpWER from 26.78% to 19.27%",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json",
+      "limitation": "Хинди-английский код-свитчинг, медицинский домен; к русскому языку напрямую не переносится."
+    },
+    {
+      "id": "C19",
+      "claim": "Карточка pyannote/speaker-diarization требует принятия условий Hugging Face для доступа к файлам модели и указывает RTF около 2.5% на одной V100 для нейронной части.",
+      "status": "supported",
+      "source_url": "https://huggingface.co/pyannote/speaker-diarization",
+      "quote": "This repository is publicly accessible, but you have to accept the conditions to access its files and content.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json",
+      "limitation": "RTF измерен на GPU V100, не на нашем CPU; версия пайплайна 2.1.1, актуальность для нашей среды не проверена."
+    },
+    {
+      "id": "C20",
+      "claim": "Препринт об эмоционально обогащённых AR-субтитрах для глухих и слабослышащих студентов в STEM описывает AR-интерфейс на Unity с аннотациями тона и жестов и сообщает о предварительной оценке улучшения понимания.",
+      "status": "supported",
+      "source_url": "https://arxiv.org/pdf/2504.17171",
+      "quote": "This paper introduces an augmented reality (AR) captioning framework designed to support Deaf and Hard of Hearing (DHH) learners in STEM classrooms by integrating non-verbal emotional cues into live transcriptions.",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json",
+      "limitation": "Препринт; размер и дизайн предварительной оценки в видимом фрагменте не раскрыты; атрибуция говорящего не является темой работы."
+    },
+    {
+      "id": "C21",
+      "claim": "Страница YouTube по URL из sources-0 содержит только служебный текст Google, пригодного содержимого о субтитрах нет.",
+      "status": "supported",
+      "source_url": "https://www.youtube.com/watch?v=TXH_JzxV7xw",
+      "quote": "About Press Copyright Contact us Creators Advertise Developers Terms Privacy Policy & Safety How YouTube works Test new features NFL Sunday Ticket © 2026 Google LLC",
+      "evidence_file": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json",
+      "limitation": "Источник непригоден как научное свидетельство; фиксируется как пробел сбора."
+    }
+  ]
+}

@@ -115,6 +115,15 @@ def acquire(tf, query, purpose, *, max_pages, fresh, reuse_archive=False,
     if live:
         emit({'provider': 'tinyfish', 'operation': 'read', 'requested_urls': live,
                     'outcome': 'available' if not missing else 'incomplete', 'error_codes': codes})
+    not_found_urls = []
+    for error in errors:
+        if isinstance(error, dict) and error.get('error') == 'page_not_found':
+            url = error.get('url')
+            if url not in missing or url in not_found_urls:
+                raise RuntimeError('page_not_found has invalid URL attribution')
+            if sum(isinstance(e, dict) and e.get('url') == url for e in errors) != 1:
+                raise RuntimeError('conflicting errors for absent page')
+            not_found_urls.append(url)
     # Unknown/schema failures are not converted into resource failures. Only an
     # explicitly funded alternative may repair a known primary transport failure.
     if reader_budget_usd and missing:
@@ -125,6 +134,10 @@ def acquire(tf, query, purpose, *, max_pages, fresh, reuse_archive=False,
         if not scope_id or not reader_max_calls:
             raise ValueError('reader scope and call cap required')
         for url in missing:
+            if url in not_found_urls:
+                emit({'provider': 'valyu', 'operation': 'read', 'requested_url': url,
+                      'outcome': 'not_called', 'error_code': 'page_not_found', 'reserved_usd': 0})
+                continue  # Permanent URL absence is never a funded second read.
             attributed = any(isinstance(error, dict) and error.get('url') == url
                              and _fallback_code(error.get('error'))
                              for error in errors)

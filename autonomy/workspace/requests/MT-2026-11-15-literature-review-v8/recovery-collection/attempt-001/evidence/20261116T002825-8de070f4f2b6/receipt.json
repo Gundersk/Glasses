@@ -1,0 +1,619 @@
+{
+  "version": 2,
+  "run_id": "20261116T002825-8de070f4f2b6",
+  "task_id": "collect-sources",
+  "plan_sha256": "017e7feab57ac769ee361d1a434d7902876385326e5f9441e269f9ae3e691623",
+  "execution": "approved_commands",
+  "mock": false,
+  "started_ns": 1794770905876113000,
+  "python": "3.12.15 (main, Oct  9 2026, 15:21:55) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\Yurgirus\\Desktop\\urfu\\Поддержка талантов\\OpenCodeGlasses\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seed": null,
+  "protocol": null,
+  "inputs": [
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/request.json",
+      "status": "file",
+      "sha256": "f967de744a2c8f0d6079fb6ecd43b050ab4be34475aa56d8369ad8dde7480ee4",
+      "size": 19712,
+      "mtime_ns": 1794769214791026800
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/context.md",
+      "status": "file",
+      "sha256": "21485455e8da7838d0ec0f805ed0c195d7cfad5a4fa4dbdea5f659104548a1f9",
+      "size": 20218,
+      "mtime_ns": 1794769214792026900
+    },
+    {
+      "path": "docs/agent-context.md",
+      "status": "file",
+      "sha256": "3b86aeef528a95da40f116dbdf91a331a88f89e66e32a33e6bf2256a6183f6db",
+      "size": 25386,
+      "mtime_ns": 1794770242120685600
+    },
+    {
+      "path": "docs/scope.md",
+      "status": "file",
+      "sha256": "59cbac7b085d460bdddc380e99d4b590b11266ef62269aeebba6ddb2eaaa946b",
+      "size": 19825,
+      "mtime_ns": 1794498249201621100
+    },
+    {
+      "path": "docs/benchmarks.md",
+      "status": "file",
+      "sha256": "3151ce1fdc6a26e542387fae27a197308d5742c257f938ede7b1fb7da18d23c5",
+      "size": 12991,
+      "mtime_ns": 1794758648979801700
+    },
+    {
+      "path": "docs/roadmap-changes.md",
+      "status": "file",
+      "sha256": "7680005c559882050a8b188e8958842efcb698602592528af5cdcb62141e3190",
+      "size": 11459,
+      "mtime_ns": 1793956454705395900
+    },
+    {
+      "path": "docs/environment.md",
+      "status": "file",
+      "sha256": "feb6c4e0091177c1c931b2da13c295f585085238460953dcdf6d92a47f6a58c7",
+      "size": 10370,
+      "mtime_ns": 1794568589096297600
+    },
+    {
+      "path": "STATUS.md",
+      "status": "file",
+      "sha256": "86c26a55a51e4aea609279e40389803802e1e8d5f9e3b140507dfadf9536dd68",
+      "size": 100639,
+      "mtime_ns": 1794770723521979000
+    },
+    {
+      "path": "docs/local-goals.md",
+      "status": "file",
+      "sha256": "849a0a79c19897d2af1e790a50bf52c5164b3391cc53a56630bb652b0558d81c",
+      "size": 64237,
+      "mtime_ns": 1794770197767787800
+    },
+    {
+      "path": "docs/literature-review-2026-11.md",
+      "status": "file",
+      "sha256": "c18c61aebf21eb7bdf204f6e253591b0649e4ee1c0824b53aedae4cf92b84022",
+      "size": 29544,
+      "mtime_ns": 1794568380777391100
+    },
+    {
+      "path": "docs/sources.md",
+      "status": "file",
+      "sha256": "a1e0e942c543f191e11ac213ad652016d14765cd7a9470c1a33e557e447c758b",
+      "size": 37147,
+      "mtime_ns": 1794759138779553000
+    },
+    {
+      "path": "docs/research-thesis.md",
+      "status": "file",
+      "sha256": "22574df38bc52dbb8b3c1c1c6adefe4ac7d0e42cde046d5b6afcbe98f7d91f15",
+      "size": 5267,
+      "mtime_ns": 1794768211966487900
+    },
+    {
+      "path": "reports/analytics-note-2026-11.md",
+      "status": "file",
+      "sha256": "28ff44a27ff975ef923c58d95dce37b0f3b233c84e93e3605512dee7b92641b5",
+      "size": 16101,
+      "mtime_ns": 1794227546667681100
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/run/research-plan-01.json",
+      "status": "file",
+      "sha256": "be1ea38f5d697ca1fbc1fed75a7ecfbe633a4924cd7677c19a1d58ceb3fca7ec",
+      "size": 1986,
+      "mtime_ns": 1794769328654422200
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md",
+      "status": "file",
+      "sha256": "bd4ab1324d118b9749f6455a17fb183685e084154edd4a5a5f339fa777f11dd3",
+      "size": 5715,
+      "mtime_ns": 1794769423646875300
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-0.md.json",
+      "status": "file",
+      "sha256": "d556926dfe01cb729c0172066369a83fbe88ca2306e0a67f2ff46a627a2066c1",
+      "size": 34220,
+      "mtime_ns": 1794769423648050400
+    }
+  ],
+  "outputs_before": [
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md",
+      "status": "missing_or_not_file"
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json",
+      "status": "missing_or_not_file"
+    }
+  ],
+  "commands": [
+    {
+      "command": "python -m autonomy.research \"smart glasses live captions XRAI AirCaps Even Realities official documentation supported languages speaker identification\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "62cd2324c11703935a2bb1e5fee633a895ede9af5c0ac6018d75534cda0f2c88",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794770905970031700,
+      "finished_ns": 1794770912094705100,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-000.stdout.txt",
+        "status": "file",
+        "sha256": "7e630774eaa064a4fa2f7e20389b1eaea9f8df39ce52eea68ca9a5139e3f407c",
+        "size": 194,
+        "mtime_ns": 1794770912095291500
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-000.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794770912102465700
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"Russian multilingual streaming speech recognition benchmark WER latency datasets research paper\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "ef9e097f367c85d52c0175c803dcb965bd81a15307bc9f4947294e03ca5fc743",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794770912112044500,
+      "finished_ns": 1794770925270036800,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-001.stdout.txt",
+        "status": "file",
+        "sha256": "765f7f9ce53994d67c83b71e7b2f481b3a538a352cb6ac42795ef4b870816eb3",
+        "size": 194,
+        "mtime_ns": 1794770925271011600
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-001.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794770925276039900
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"streaming ASR sherpa-onnx Vosk NVIDIA NeMo official documentation hardware requirements code model license\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "d86dd9cca243fb98e5bb32deea7a2885a99cfdaf28f9a7798698775167a06ff2",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794770925288833700,
+      "finished_ns": 1794770931291121000,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-002.stdout.txt",
+        "status": "file",
+        "sha256": "2d3403200820c633f03e26e2bbf2895054a5974f45276e1a1aa49edf199c67bb",
+        "size": 194,
+        "mtime_ns": 1794770931291121000
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-002.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794770931297660700
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"streaming speaker attributed speech recognition t-SOT SURT serialized output training original paper\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "ba5704370e05a870187b2c76e42698306d3d0ce90c4b953a5474beaf0eda3bf1",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794770931301655400,
+      "finished_ns": 1794770942469893600,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-003.stdout.txt",
+        "status": "file",
+        "sha256": "9009cf108a8ab98fe23d5d7b03561b4dcf2f069dbfa273f9bae1796e0d72f6a1",
+        "size": 194,
+        "mtime_ns": 1794770942469893600
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-003.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794770942475894300
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"online offline speaker diarization EEND diart Sortformer speaker label stability original paper\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "bdcc7b99edc71c0abce3207184af178be7539c365acfe5849f8086003e0afd64",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794770942487663800,
+      "finished_ns": 1794770948407513100,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-004.stdout.txt",
+        "status": "file",
+        "sha256": "85d1cbc494f1f64a6821fe77dc9e15acafa8db8a0334a75230ff93f6ee26147e",
+        "size": 194,
+        "mtime_ns": 1794770948408573700
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-004.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794770948415021900
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"Russian conversational speech corpus speaker diarization transcripts dataset license\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "242a38297b0e18b9311ee2cbacaee2c58f91fb7c42356ad2454c841b0a05bb75",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794770948424723600,
+      "finished_ns": 1794770955159930100,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-005.stdout.txt",
+        "status": "file",
+        "sha256": "fe0c545994fdf277ba819d8ba11e3ece2b847aed0cf128a0a340fa67fb5a74a5",
+        "size": 194,
+        "mtime_ns": 1794770955159930100
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-005.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794770955166953500
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"audiovisual active speaker detection TalkNet Light-ASD AVA original papers captions\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "9fa34d69d1c14015f89c89ef7bc9e8587af33d123fab74d82ee38467a979d27f",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794770955178495000,
+      "finished_ns": 1794770964312011800,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-006.stdout.txt",
+        "status": "file",
+        "sha256": "fcc9cef396141d831554c48fddd41d4f8cba78ab590adaf842c57513ab9fe5ca",
+        "size": 194,
+        "mtime_ns": 1794770964312998200
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-006.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794770964318997400
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"speaker attributed transcription cpWER tcpWER WDER DER definitions evaluation original papers MeetEval\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "17f1290cddcc1628df1b1e6acfe75bdee277c1ea88f072c9e4844cdf9f9b1047",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794770964323997200,
+      "finished_ns": 1794770985470607200,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-007.stdout.txt",
+        "status": "file",
+        "sha256": "c28ac628797de24cd74c3d2260b987aa6a5005f6ffdf6b7add6463cfc59f7b1a",
+        "size": 194,
+        "mtime_ns": 1794770985471636200
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-007.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794770985478345900
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"live caption latency accuracy deaf hard of hearing comprehension user study\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "f026284f5cab90a696f571b6acdecdea819efbd289327762f5fc2adb7fde8dfa",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794770985482842200,
+      "finished_ns": 1794771001463497400,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-008.stdout.txt",
+        "status": "file",
+        "sha256": "0bcf5d6fe92abed48ebaa0e8737d01240dae795e50dcaaea25cbc7652d3ee218",
+        "size": 194,
+        "mtime_ns": 1794771001464065000
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-008.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794771001470378800
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"on-device cloud edge hybrid speech recognition diarization real-time captions research latency privacy\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "701974795988458e93c8349edc69550dcbe32f15a76f33297cb1fcad4d0ae0f8",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794771001474532700,
+      "finished_ns": 1794771010099951900,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-009.stdout.txt",
+        "status": "file",
+        "sha256": "37c777049d7713030f0b8e8c227bde46d46763492ce5c5f54c47587828bc222f",
+        "size": 195,
+        "mtime_ns": 1794771010099951900
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-009.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794771010106962500
+      }
+    },
+    {
+      "command": "python -m autonomy.research \"speech recognition diarization pretrained model weights code dataset licenses official documentation\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+      "command_sha256": "e3ab0c009efcc839b14f3ca9b60c9c809cbe27c46b01f7abbd6ba41ae2dff9ab",
+      "returncode": 0,
+      "status": "completed",
+      "started_ns": 1794771010119459600,
+      "finished_ns": 1794771017185890700,
+      "stdout": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-010.stdout.txt",
+        "status": "file",
+        "sha256": "3c2b8d463dab690be6202eba05ff89e90cb591038d9a37fda6bbf0316fa5ca13",
+        "size": 195,
+        "mtime_ns": 1794771017186889200
+      },
+      "stderr": {
+        "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-010.stderr.txt",
+        "status": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "mtime_ns": 1794771017192886100
+      }
+    }
+  ],
+  "finished_ns": 1794771017204295100,
+  "outputs_after": [
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md",
+      "status": "file",
+      "sha256": "31047330b9eaaaa9be08190953ee5d550c0aae59b4d5fde6178a003e3e921e00",
+      "size": 4860,
+      "mtime_ns": 1794770912068343300
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-1.md.json",
+      "status": "file",
+      "sha256": "a4fa04d33ce99b729ede7531ecbb2b26f3763bd2a672c4e7131241fb173882e0",
+      "size": 20995,
+      "mtime_ns": 1794770912069349100
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md",
+      "status": "file",
+      "sha256": "d9f9c8e60f710a256fa5c784b5aa611118e8b24dc3e2ba6d5c38c90be5f03e44",
+      "size": 7112,
+      "mtime_ns": 1794771010074695000
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-10.md.json",
+      "status": "file",
+      "sha256": "36baf9330b2716e62e3fc9ee2d724366fa0fe63ab86e0aed196c570d9c10e0a9",
+      "size": 42964,
+      "mtime_ns": 1794771010075833000
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md",
+      "status": "file",
+      "sha256": "6a5f6ed046fdd3c6ee0ba23067c7e1c24ae3c74e213b46b2f6fda00048f4428f",
+      "size": 6876,
+      "mtime_ns": 1794771017160883300
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-11.md.json",
+      "status": "file",
+      "sha256": "987418b1e3815901c4fe1a046653dbcabb4b592fa2026ae1f7d0e9d8cbcfda34",
+      "size": 41924,
+      "mtime_ns": 1794771017161883300
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md",
+      "status": "file",
+      "sha256": "3e61a46b1530dd46c42a3dd41d4378df60e169c4127f7652572a4f949f89e77a",
+      "size": 6881,
+      "mtime_ns": 1794770925246038200
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-2.md.json",
+      "status": "file",
+      "sha256": "13b64387aa56313a12c1dd5fa52e5e654a9ed4dfc9b09494f663bb6721f601a1",
+      "size": 63029,
+      "mtime_ns": 1794770925247023200
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md",
+      "status": "file",
+      "sha256": "fe173a5b633904ec833791ecb288bdb5534b16035e8985c442765d278a688b00",
+      "size": 7135,
+      "mtime_ns": 1794770931261892100
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md.json",
+      "status": "file",
+      "sha256": "ac6d368880116cf42a01e667d7e958e82f7b6105ba00b30bb3d172612d8895e0",
+      "size": 44198,
+      "mtime_ns": 1794770931268102100
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md",
+      "status": "file",
+      "sha256": "2a1ea62e7d1d2a3c2c82018ee07006ee2e10c8af1f02b28816b26fa88da5741b",
+      "size": 5245,
+      "mtime_ns": 1794770942444434700
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-4.md.json",
+      "status": "file",
+      "sha256": "7dc6e0ffd64067d6e89e5cfc7132a2e303f6ec152a3b28788813ceae820e746e",
+      "size": 41483,
+      "mtime_ns": 1794770942445532600
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md",
+      "status": "file",
+      "sha256": "078ab0bc875704cdf3fc49343f3fa59dfb3c95e80432948ecbb81b2c9dcfe5c7",
+      "size": 4940,
+      "mtime_ns": 1794770948383547900
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md.json",
+      "status": "file",
+      "sha256": "2213d15af015526e5e7696611ecb7ba57e797bede68c75b6bb1427f41ff02954",
+      "size": 40505,
+      "mtime_ns": 1794770948385513600
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md",
+      "status": "file",
+      "sha256": "4fa092b045363adcaa6b2b9970f25ca0f4380dea9484f9b9474e33a19925d2ea",
+      "size": 6851,
+      "mtime_ns": 1794770955129470700
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-6.md.json",
+      "status": "file",
+      "sha256": "c8e1f600f921c5c3d76a7cce76da7606c0717b3890841912cb1abfba4d7fafad",
+      "size": 14126,
+      "mtime_ns": 1794770955129989300
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md",
+      "status": "file",
+      "sha256": "b29358c47d5797661ba23f987afdb83b60d74aebf51e858714ccd09a39fcb214",
+      "size": 7114,
+      "mtime_ns": 1794770964286997300
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-7.md.json",
+      "status": "file",
+      "sha256": "c27f435848625909f1e917cdc9abe53b829e93f158b503b44d409bc33d9b5f6d",
+      "size": 46931,
+      "mtime_ns": 1794770964287997500
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md",
+      "status": "file",
+      "sha256": "c06bb8310b8588ccd79f81cf24031ead9c71309062b9d6d1cf9e4af4739dcdc0",
+      "size": 6907,
+      "mtime_ns": 1794770985446603000
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-8.md.json",
+      "status": "file",
+      "sha256": "1add4ecba73e57097669c15f544b07f791441343b4dc4b54a8ad24590e107308",
+      "size": 60249,
+      "mtime_ns": 1794770985447604000
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md",
+      "status": "file",
+      "sha256": "16923bfe9f0d933c3be4d7a00f758f265c8ef8ccc2c874929122c0ad08e0bc5e",
+      "size": 5457,
+      "mtime_ns": 1794771001438300300
+    },
+    {
+      "path": "autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-9.md.json",
+      "status": "file",
+      "sha256": "7354e8b7b39aa6beb2de39b2395e13ae3c17df0868237f64f2fc8467bf65e36b",
+      "size": 22003,
+      "mtime_ns": 1794771001439482300
+    }
+  ]
+}

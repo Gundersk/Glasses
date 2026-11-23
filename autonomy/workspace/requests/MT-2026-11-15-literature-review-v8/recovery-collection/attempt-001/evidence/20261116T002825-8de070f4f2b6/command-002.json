@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"streaming ASR sherpa-onnx Vosk NVIDIA NeMo official documentation hardware requirements code model license\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-3.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "d86dd9cca243fb98e5bb32deea7a2885a99cfdaf28f9a7798698775167a06ff2",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794770925288833700,
+  "finished_ns": 1794770931291121000,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-002.stdout.txt",
+    "status": "file",
+    "sha256": "2d3403200820c633f03e26e2bbf2895054a5974f45276e1a1aa49edf199c67bb",
+    "size": 194,
+    "mtime_ns": 1794770931291121000
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-002.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794770931297660700
+  }
+}

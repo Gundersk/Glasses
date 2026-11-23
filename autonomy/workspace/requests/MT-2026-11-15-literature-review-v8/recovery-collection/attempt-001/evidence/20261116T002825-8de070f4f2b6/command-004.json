@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"online offline speaker diarization EEND diart Sortformer speaker label stability original paper\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v8/sources-5.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v8",
+  "command_sha256": "bdcc7b99edc71c0abce3207184af178be7539c365acfe5849f8086003e0afd64",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794770942487663800,
+  "finished_ns": 1794770948407513100,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-004.stdout.txt",
+    "status": "file",
+    "sha256": "85d1cbc494f1f64a6821fe77dc9e15acafa8db8a0334a75230ff93f6ee26147e",
+    "size": 194,
+    "mtime_ns": 1794770948408573700
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v8\\recovery-collection\\attempt-001\\evidence\\20261116T002825-8de070f4f2b6\\command-004.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794770948415021900
+  }
+}

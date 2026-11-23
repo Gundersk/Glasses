@@ -1,0 +1,255 @@
+{
+  "query": "Russian conversational speech corpus speaker diarization transcripts dataset license",
+  "accessed": "2026-11-15T19:29:15Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+      "content": "BranchesTags\n\n## Repository files navigation\n\n# 93-Hours-Russian-Conversational-Speech-Data-by-Telephone\n\n## Description\n\nRussian(Russia) Spontaneous Dialogue Telephony speech dataset, collected from dialogues based on given topics, covering 20+ domains. Transcribed with text content, speaker's ID, gender, age and other attributes. Our dataset was collected from extensive and diversify speakers(126 native speakers), geographicly speaking, enhancing model performance in real and complex tasks. Quality tested by various AI companies. We strictly adhere to data protection regulations and privacy standards, ensuring the maintenance of user privacy and legal rights throughout the data collection, storage, and usage processes, our datasets are all GDPR, CCPA, PIPL complied.\n\nFor more details, please refer to the link: https://www.nexdata.ai/datasets/speechrecog/1312?source=Github\n\n## Format\n\n8kHz 8bit, a-law/u-law pcm, mono channel\n\n## Content category\n\nDialogue based on given topics\n\n## Recording condition\n\nLow background noise (indoor)\n\n## Recording device\n\nTelephony\n\n## Country\n\nRussia(RUS)\n\n## Language(Region) Code\n\nru-RU\n\n## Language\n\nRussian\n\n## Speaker\n\n126 people in total, 46% male and 54% female\n\n## Features of annotation\n\nTranscription text, timestamp, speaker ID, gender, noise\n\n## Accuracy rate\n\nWord accuracy rate(WAR) 98%\n\n# Licensing Information\n\nCommercial License\n\n## About\n\n93-Hours-Russian-Conversational-Speech-Data-by-Telephone\n\n### Topics\n\n### Resources\n\nReadme\n\nActivity\n\nCustom properties\n\n### Stars\n\n**2** stars\n\n### Watchers\n\n**1** watching\n\n### Forks\n\n**1** fork\n\nReport repository\n\n## Releases\n\n## Packages\n\n## Contributors",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    },
+    {
+      "url": "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone",
+      "content": "BranchesTags\n\n## Repository files navigation\n\n# 107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone\n\n## Description\n\nThe 107 Hours - Russian Conversational Speech Data involved 134 native speakers, developed with proper balance of gender ratio, Speakers would choose a few familiar topics out of the given list and start conversations to ensure dialogues' fluency and naturalness. The recording devices are various mobile phones. The audio format is 16kHz, 16bit, uncompressed WAV, and all the speech data was recorded in quiet indoor environments. All the speech audio was manually transcribed with text content, the start and end time of each effective sentence, and speaker identification.\n\nFor more details, please refer to the link: https://www.nexdata.ai/datasets/speechrecog/1208?source=Github\n\n# Specifications\n\n## Format\n\n16kHz, 16bit, uncompressed wav, mono channel;\n\n## Recording Environment\n\nquiet indoor environment, without echo;\n\n## Recording content\n\ndozens of topics are specified, and the speakers make dialogue under those topics while the recording is performed;\n\n## Demographics\n\n134 speakers totally, with 47% males and 53% females；\n\n## Annotation\n\nannotating for the transcription text, speaker identification, gender and noise symbols\n\n## Device\n\nAndroid mobile phone, iPhone;\n\n## Language\n\nRussian\n\n## Application scenarios\n\nspeech recognition; voiceprint recognition;\n\n## Accuracy rate\n\nthe word accuracy rate is not less than 98%\n\n# Licensing Information\n\nCommercial License\n\n## About\n\nRussian Conversational Speech Data\n\n### Topics\n\n### Resources\n\nReadme\n\nActivity\n\nCustom properties\n\n### Stars\n\n**1** star\n\n### Watchers\n\n**1** watching\n\n### Forks\n\n**0** forks\n\nReport repository\n\n## Releases\n\n## Packages\n\n## Contributors",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone",
+        "canonical_url": "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone#group-0",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 1,
+        "url": "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+        "canonical_url": "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone#group-1",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "github.com",
+        "primary_source_hints": [
+          "repository"
+        ]
+      },
+      {
+        "index": 2,
+        "url": "https://mozilladatacollective.com/datasets/cmp787jb102whmp07hbogpvaw",
+        "canonical_url": "https://mozilladatacollective.com/datasets/cmp787jb102whmp07hbogpvaw",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://mozilladatacollective.com/datasets/cmp787jb102whmp07hbogpvaw#group-2",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://mozilladatacollective.com/datasets/cmp787jb102whmp07hbogpvaw",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "mozilladatacollective.com",
+        "primary_source_hints": []
+      },
+      {
+        "index": 3,
+        "url": "https://huggingface.co/datasets/lab260/openstt_balalaika/blob/main/README.md",
+        "canonical_url": "https://huggingface.co/datasets/lab260/openstt_balalaika/blob/main/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/datasets/lab260/openstt_balalaika/blob/main/README.md#group-3",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/datasets/lab260/openstt_balalaika/blob/main/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 0,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 4,
+        "url": "https://huggingface.co/datasets/lab260/openstt_balalaika/commit/9a635fe76943c0c6f20d1ac0e2cc838e1b3d0791",
+        "canonical_url": "https://huggingface.co/datasets/lab260/openstt_balalaika/commit/9a635fe76943c0c6f20d1ac0e2cc838e1b3d0791",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/datasets/lab260/openstt_balalaika/commit/9a635fe76943c0c6f20d1ac0e2cc838e1b3d0791#group-4",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/datasets/lab260/openstt_balalaika/commit/9a635fe76943c0c6f20d1ac0e2cc838e1b3d0791",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 1,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 5,
+        "url": "https://www.openslr.org/resources.php",
+        "canonical_url": "https://openslr.org/resources.php",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://openslr.org/resources.php#group-5",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.openslr.org/resources.php",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "openslr.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 6,
+        "url": "https://huggingface.co/datasets/datahiveai/russian-conversations-sample",
+        "canonical_url": "https://huggingface.co/datasets/datahiveai/russian-conversations-sample",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/datasets/datahiveai/russian-conversations-sample#group-6",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/datasets/datahiveai/russian-conversations-sample",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 2,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      },
+      {
+        "index": 7,
+        "url": "https://isca-archive.org/interspeech_2021/karpov21_interspeech.pdf",
+        "canonical_url": "https://isca-archive.org/interspeech_2021/karpov21_interspeech.pdf",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://isca-archive.org/interspeech_2021/karpov21_interspeech.pdf#group-7",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://isca-archive.org/interspeech_2021/karpov21_interspeech.pdf",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "isca-archive.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 8,
+        "url": "https://spirelight.ai/datasets/russian",
+        "canonical_url": "https://spirelight.ai/datasets/russian",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://spirelight.ai/datasets/russian#group-8",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://spirelight.ai/datasets/russian",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "spirelight.ai",
+        "primary_source_hints": []
+      },
+      {
+        "index": 9,
+        "url": "https://huggingface.co/datasets/lab260/ToneWebinars_Balalaika/blob/main/README.md",
+        "canonical_url": "https://huggingface.co/datasets/lab260/ToneWebinars_Balalaika/blob/main/README.md",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://huggingface.co/datasets/lab260/ToneWebinars_Balalaika/blob/main/README.md#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://huggingface.co/datasets/lab260/ToneWebinars_Balalaika/blob/main/README.md",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 0,
+        "domain": "huggingface.co",
+        "primary_source_hints": []
+      }
+    ],
+    "selected": [
+      "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+      "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 35,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+        "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://github.com/Nexdata-AI/93-Hours-Russian-Conversational-Speech-Data-by-Telephone",
+        "https://github.com/Nexdata-AI/107-Hours-Russian-Conversational-Speech-Data-by-Mobile-Phone"
+      ],
+      "outcome": "available",
+      "error_codes": []
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [],
+  "error_codes": [],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}

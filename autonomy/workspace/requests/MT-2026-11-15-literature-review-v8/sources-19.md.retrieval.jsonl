@@ -1,0 +1,5 @@
+{"accessed": "2026-11-17T11:57:52Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "archive", "operation": "scan", "outcome": "complete", "eligible_urls": 35, "max_age_days": 30}
+{"accessed": "2026-11-17T11:57:52Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "search", "outcome": "started"}
+{"accessed": "2026-11-17T11:57:52Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "tinyfish", "operation": "search", "outcome": "unavailable", "error_code": "transport_error"}
+{"accessed": "2026-11-17T11:57:52Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "archive", "operation": "local_candidates", "outcome": "success", "limitation": "Not a fresh web search"}
+{"accessed": "2026-11-17T11:57:52Z", "scope_id": "MT-2026-11-15-literature-review-v8", "provider": "archive", "operation": "read", "requested_url": "https://arxiv.org/html/1901.01342v2", "outcome": "success", "source_path": "autonomy/workspace/requests/MT-2026-11-13-literature-review-v3/sources-3.md.json", "source_sha256": "d89b04a11132c36ce054b849632fdf98b8eff3f9a3e51f6b3635964af84a4f36"}

@@ -1,0 +1,22 @@
+{
+  "command": "python -m autonomy.research \"smart glasses live captions deaf hard of hearing speaker identification research study accessibility products official\" --max-pages 2 --out \"autonomy/workspace/requests/MT-2026-11-15-literature-review-v7/sources-0.md\" --fresh --allow-unavailable --reuse-archive --reader-budget-usd 0.02 --reader-max-calls 2 --reader-scope MT-2026-11-15-literature-review-v7",
+  "command_sha256": "33fea31d7a6b4e676d010d83e70151628b15b7c4c90aafad272fc7de47bb7dcd",
+  "returncode": 0,
+  "status": "completed",
+  "started_ns": 1794761805812283400,
+  "finished_ns": 1794761827853699600,
+  "stdout": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215645-f064a88351ef\\command-000.stdout.txt",
+    "status": "file",
+    "sha256": "2117d3ded774d122e839e96240c09e8732f0ac7ab0b44fcbb9ed4647d42d210c",
+    "size": 194,
+    "mtime_ns": 1794761827853699600
+  },
+  "stderr": {
+    "path": "autonomy\\workspace\\requests\\MT-2026-11-15-literature-review-v7\\run\\evidence\\20261115T215645-f064a88351ef\\command-000.stderr.txt",
+    "status": "file",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "mtime_ns": 1794761827859698700
+  }
+}

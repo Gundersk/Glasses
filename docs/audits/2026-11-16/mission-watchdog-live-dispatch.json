@@ -1,0 +1,18 @@
+{
+  "closes": "LG-2026-11-16-02",
+  "recorded": "2026-11-16T19:27:23.280980+05:00",
+  "job": "sh_1e4bf56ab001bKCxgwJH51GrZf",
+  "phase": "inflight",
+  "session_id": "ses_e1b40a47affeuQ5X378Eh2ieEb",
+  "message_id": "msg_1e4bf5d320013GU0FlG43Vdpv1",
+  "ack_created": 1794839108915,
+  "primary_agent": "mentor",
+  "model": {
+    "id": "k3.1-pro",
+    "providerID": "kimi-code-plan-global",
+    "variant": "high"
+  },
+  "proof": "Native Session.Info bound configured agent/model and prompt Inbox.User ACK persisted before polling. Tools/mission completion still pending.",
+  "logical_dispatches": 1,
+  "request_author_caps_reset": false
+}

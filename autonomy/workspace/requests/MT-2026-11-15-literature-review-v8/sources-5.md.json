@@ -1,0 +1,295 @@
+{
+  "query": "online offline speaker diarization EEND diart Sortformer speaker label stability original paper",
+  "accessed": "2026-11-15T19:29:08Z",
+  "fresh_requested": true,
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2507.18446v1",
+      "content": "Medennikov Park Wang Huang Dhawan Wang Balam Ginsburg nocounter]NVIDIAUSA\n\n# Streaming Sortformer: Speaker Cache-Based Online Speaker Diarization with Arrival-Time Ordering\n\n###### Abstract\n\nThis paper presents a streaming extension for the Sortformer speaker diarization framework, whose key property is the arrival-time ordering of output speakers. The proposed approach employs an Arrival-Order Speaker Cache (AOSC) to store frame-level acoustic embeddings of previously observed speakers. Unlike conventional speaker-tracing buffers, AOSC orders embeddings by speaker index corresponding to their arrival time order, and is dynamically updated by selecting frames with the highest scores based on the model’s past predictions. Notably, the number of stored embeddings per speaker is determined dynamically by the update mechanism, ensuring efficient cache utilization and precise speaker tracking. Experiments on benchmark datasets confirm the effectiveness and flexibility of our approach, even in low-latency setups. These results establish Streaming Sortformer as a robust solution for real-time multi-speaker tracking and a foundation for streaming multi-talker speech processing.\n\n###### keywords\n\nstreaming speaker diarization, EEND, speaker cache, Sortformer, arrival-time ordering\n\n## 1 Introduction\n\nAs the accuracy of Automatic Speech Recognition (ASR) systems continues to improve, the demand for robust speaker diarization frameworks has grown significantly. This has spurred increasing interest in developing diarization systems capable of operating seamlessly in live, streaming environments. The ability to accurately tag speakers in real-time transcriptions is critical for a wide range of applications, including live captioning, virtual meetings, and conversational analytics. Despite its potential, streaming speaker diarization remains relatively underexplored compared to offline diarization. Furthermore, the performance gap between offline and streaming speaker diarization is significantly wider than the gap observed between offline and online ASR systems. This disparity underscores the strong need for further research to advance the state of the art in streaming speaker diarization.\n\nRecently, end-to-end speaker neural diarization (EEND) systems have gained popularity due to their improved performance and ease of use. In [1, 2], diarization was framed as a frame-wise multi-class classification problem using permutation invariant training loss [3]. However, these systems were constrained by a fixed output class dimension. To address this limitation, [4] and [5] adopted a chain-rule paradigm for sequential output, accommodating varying speaker numbers. Horiguchi et al. [6, 7] introduced EEND-EDA, which employs an LSTM encoder-decoder to model speaker attractors, later extending it with two-stage clustering [8]. More recently, an attention-based encoder-decoder (AED) system [9] was proposed, incorporating multi-pass inference.\n\nFor online applications, such as real-time subtitling or human-robot interaction, diarization systems must process audio streams and identify speakers in real-time. To meet this demand, several online neural diarization systems have been developed. Building on the offline EEND-EDA framework [6, 7], a block-wise version BW-EDA-EEND was introduced in [10], which incrementally calculates speaker embeddings with a 10-second inference latency. Subsequently, a speaker-tracing buffer (STB) [11, 12] was proposed to enhance speaker consistency by storing previous frames and results, enabling low-latency inference at the cost of additional computational overhead. In [8], unsupervised clustering was integrated into attractor-based EEND, allowing diarization for an unlimited number of speakers. Additionally, a variable chunk-size training (VCT) mechanism was introduced to mitigate errors at the beginning of recordings. Most recently, non-autoregressive self-attention-based attractor systems, FS-EEND [13] and its improved version LS-EEND [14], have pushed the state of the art in online speaker diarization. Moreover, TS-VAD [15] based streaming diarization systems [16, 17] are also noteworthy, showing remarkable performance in recent evaluations.\n\nAnother promising approach recently proposed is Sortformer [18], a self-attention encoder-based end-to-end speaker diarization model which differentiates itself from EEND [8] based models. Sortformer employs a relatively simple architecture without attractors and is trained with Sort Loss which makes the speaker diarization model learn the arrival-time ordering for speaker predictions. This simplifies the integration of a speaker diarization module into end-to-end multi-speaker ASR systems by eliminating the need for permutation-invariant training with token-level objectives. However, the original Sortformer is an offline model that relies on full-length self-attention, making it unsuitable for streaming applications. Additionally, its ability to process long audio recordings is constrained by the maximum input length that the self-attention mechanism can handle, limiting its scalability for extended conversations.\n\nIn this paper, we present a simple yet effective streaming extension for the Sortformer framework. Our approach builds on the STB [11, 12] concept while leveraging Sortformer’s arrival-time sorting capability to resolve between-chunk permutations. Unlike conventional STB, our memory mechanism, called Arrival-Order Speaker Cache (AOSC), accumulates acoustic embeddings in the order of speaker indices, which naturally corresponds to the arrival-time order of all previously observed speakers. While prior works [13, 14] also address permutation resolution using speaker appearance order, our method inherently predicts speakers in arrival-time order without relying on attractors. As demonstrated in Figure 1, our proposed streaming system forms predictions at each step by concatenating the speaker cache, a number of preceding audio chunks (organized as a first-in, first-out (FIFO) queue [8]), and the input buffer. We demonstrate that this simple approach achieves superior performance without relying on self-attention attractors [13, 14], local or global attractors [8], or permutation resolution operations for speaker-tracing buffers [12, 8]. Model11 1 https://huggingface.co/nvidia/diar\\_streaming\\_sortformer\\_4spk-v2 and code are publicly available through the NVIDIA NeMo Framework22 2 https://github.com/NVIDIA/NeMo.\n\n## 2 Related Work\n\n### 2.1 Foundation: Offline Sortformer\n\nThe Sortformer model, as proposed in [18], consists of two primary components: a self-supervised pretrained NEST encoder [19] based on the Fast-Conformer (FC) [20] architecture, and a stack of Transformer [21] encoder layers on top. The model outputs four sigmoids, allowing it to predict the activations of up to four speakers. While the model takes Mel-spectrogram features with a 10 ms frame step as input, the convolutional pre-encode module in the NEST encoder performs 8x downsampling, resulting in an effective prediction step of 80 ms.\n\nA key feature of Sortformer is its sorting of output speakers by their arrival time. This is achieved by the use of Sort Loss, which is a Binary Cross-Entropy computed over sorted target labels, along with the conventional Permutation-Invariant Loss.\n\n### 2.2 Chunk-Wise Processing with a Speaker-Tracing Buffer\n\nOne common approach to streaming speaker diarization is chunk-wise processing of input audio [10, 12, 11, 8]:\n\n|  |\n| --- |\n| (1) |\n\nwhere is chunk index, is a chunk of length from the input features , and is the model’s prediction for speakers in the -th chunk. The primary challenge in this approach is resolving speaker permutations across chunk-wise predictions to obtain a consistently permuted sequence of predictions as the final speaker diarization output.\n\nPreviously, the speaker-tracing buffer (STB) [11, 12] was successfully used to address this problem:\n\n|  |\n| --- |\n| (2) |\n| (3) |\n| (4) |\n| (5) |\n| (6) |\n\nwhere is the speaker-tracing buffer at the -th step, is the sequence of predictions corresponding to the buffer, is the buffer update function, and is the speaker permutation that maximizes the correlation coefficient CC.\n\n## 3 Proposed Method\n\n### 3.1 Arrival-Order Speaker Cache\n\nWhile our approach also utilizes the STB concept, it introduces a specialized buffer design that aligns with Sortformer’s core idea and eliminates the need for an explicit permutation resolution step. More specifically, we propose the Arrival-Order Speaker Cache (AOSC), which stores frame-level embeddings from the pre-encode NEST module. The key difference from STB is that these embeddings are ordered by speaker index, corresponding to the arrival-time order of speakers. Combined with Sortformer’s inherent arrival-ordering mechanism, this allows for automatic resolution of between-chunk permutations:\n\n|  |\n| --- |\n| (7) |\n| (8) |\n| (9) |\n\nwhere is the speaker cache update function, and represents the predictions for the speaker cache at the -th step, which we discard. Figure 2 illustrates the streaming processing steps in the proposed system.\n\n### 3.2 Speaker Cache Update Mechanism\n\nThe AOSC operates as a no-op function when the length of the input sequence is less than the maximum speaker cache length . Otherwise, the input must be compressed into an -length sequence. Compression is performed by retaining the embeddings for frames with the highest scores, based on the model’s predictions for each frame. Below is a step-by-step description of the update mechanism used in AOSC.\n\n* 1.\n\n  Compute speaker scores for each frame:\n\n   (10) |\n\n  where is the speaker index, and represents the model’s prediction for the frame.\n* 2.\n\n  Detect silence frames where the model assigns low probability to all speakers, then compute the average silence embedding over these frames.\n* 3.\n\n  Disable non-speech scores: if , set .\n* 4.\n\n  Prioritize recent frames: For frames corresponding to newly added embeddings, increase their scores by to favor keeping recent speaker data in the speaker cache.\n* 5.\n\n  Ensure speaker representation: For each speaker, increase highest scores by , ensuring that each speaker is represented in the speaker cache.\n* 6.\n\n  Append scores of for each speaker, corresponding to the average silence embedding.\n* 7.\n\n  Concatenate scores for all speakers, then select the highest-scoring frames and return the corresponding embeddings, while preserving their order. For frames corresponding to or scores, use the average silence embedding instead.\n\nThe resulting sequence preserves embeddings for all present speakers, with these embeddings ordered by speaker index. Additionally, silence embeddings are appended after each speaker’s embeddings to facilitate speaker transition detection. These silence embeddings are computed as the average of frames where Sortformer assigns a low probability to all speakers. It is important to note that the number of embeddings per speaker is determined dynamically based on their respective scores. However, a minimum of frames per speaker is enforced, if the corresponding scores are greater than . This design ensures robust and flexible tracking of speaker profiles stored in the speaker cache, allowing the system to focus on the most relevant speech samples for each speaker.\n\n### 3.3 Streaming Inference with a FIFO Queue\n\nShort-chunk processing generally degrades accuracy due to limited context. To mitigate this issue, we integrate a first-in, first-out (FIFO) queue [8] alongside AOSC. This approach not only improves context utilization but also allows AOSC updates to be performed with a larger update period, instead of after each individual chunk, improving both robustness and efficiency. Figure 1 illustrates the placement of the speaker cache, FIFO queue, and input buffer, which contains both the current chunk and future context. When frames stored in the FIFO queue are pushed out, they are processed by the speaker cache update mechanism.\n\n|  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n| Diarization | Latency | Post | DIHARD III Eval | CALLHOME-part2 | CH109 |\n| Systems | (sec) | Processing | 4 spk | 5 spk | all | 2 spk | 3 spk | 4 spk | 5 spk | 6 spk | all | 2 spk |\n| BW-EDA-EEND [10] | 10 | - | - | - | - | 11.82 | 18.30 | 25.93 | - | - | - | - |\n| EEND-EDA + FW-STB [12, 8] | 1 | - | 19.00 | 50.21 | 25.09 | 9.08 | 13.33 | 19.36 | 30.09 | 37.21 | 14.93 | - |\n| EEND-GLA-Large + BW-STB [8] | 1 | - | 14.81 | 45.17 | 20.73 | 9.20 | 12.42 | 18.21 | 29.54 | 35.03 | 14.29 | - |\n| FS-EEND+VCT [13] | 1 | - | - | - | - | 9.40 | 14.00 | 20.90 | - | - | - | - |\n| LS-EEND [14] | 1 | - | 13.96 | 42.98 | 19.61 | 7.03 | 11.59 | 15.30 | 24.63 | 27.89 | 12.11 | - |\n| Offline Sortformer | ✗ | 15.47 | 47.73 | 21.71 | 6.70 | 10.36 | 15.84 | 27.20 | 32.37 | 11.97 | 5.37 |\n| ✓ | 14.17 | 51.51 | 21.39 | 5.82 | 9.19 | 14.25 | 31.75 | 35.38 | 11.26 | 4.86 |\n| Offline Sortformer-AOSC | 10 | ✗ | 21.59 | 53.18 | 27.58 | 12.80 | 16.21 | 23.19 | 34.59 | 39.64 | 18.54 | 12.82 |\n| 1.04 | ✗ | 22.97 | 53.11 | 29.46 | 17.44 | 20.51 | 26.96 | 36.44 | 43.77 | 22.58 | 17.90 |\n| Streaming Sortformer-AOSC | 10 | ✗ | 14.79 | 41.06 | 19.88 | 6.80 | 11.27 | 12.21 | 21.12 | 27.84 | 11.10 | 5.27 |\n| ✓ | 13.67 | 41.45 | 19.02 | 6.06 | 10.01 | 11.22 | 20.34 | 26.97 | 10.09 | 4.82 |\n| 1.04 | ✗ | 14.57 | 42.12 | 19.89 | 7.35 | 11.57 | 13.83 | 25.81 | 29.06 | 12.00 | 5.59 |\n| ✓ | 13.32 | 42.61 | 18.97 | 6.43 | 10.26 | 12.40 | 24.41 | 27.78 | 10.79 | 5.09 |\n| 0.32 | ✗ | 14.63 | 43.76 | 20.25 | 8.60 | 13.23 | 16.08 | 28.10 | 30.63 | 13.66 | 6.60 |\n| ✓ | 13.43 | 43.98 | 19.32 | 6.86 | 10.84 | 13.64 | 25.78 | 28.58 | 11.50 | 5.41 |\n\n## 4 Experimental Results\n\n### 4.1 Datasets\n\nWe adopted the training dataset from [18], which consists of 5150 hours of simulated mixtures and 2030 hours of real multi-talker speech. The real speech data includes Fisher English Training Speech Part 1 and 2 [22], the AMI Corpus Individual Headset Mix (IHM) [23] (train and dev splits from [24]), DIHARD III Dev [25], VoxConverse-v0.3 [26], ICSI [27], AISHELL-4 [28], and NIST SRE 2000 CALLHOME Part133 3 We use two-fold splits from the Kaldi callhome\\_diarization recipe [29], where Part1 is used for training and fine-tuning, and Part2 is reserved for evaluation, consistent with the methodology used in other studies we compare against. [30]. Additionally, we included AMI Lapel Mix and Single Distant Microphone (SDM) recordings, AliMeeting recordings from both near and far microphones [31], and the DiPCo [32] dataset with forced alignment-based RTTMs from [33]. We cut all datasets into 90-second segments with up to four speakers, applying an 8-second shift between consecutive segments. Also, for the AliMeeting [31] dataset, we used an offline Sortformer model to filter out segments with a high insertion rate, addressing unannotated parts of the recordings.\n\nFor evaluation, we assessed the models on DIHARD III Eval [25], CALLHOME Part2 [30], and CH10944 4 While some overlap exists between CH109 recordings and CALLHOME part1 used for training, it is very minor and should not affect the results significantly., a two-speaker subset of 109 sessions from the Callhome American English Speech (CHAES) dataset [34].\n\n### 4.2 Training Setup\n\nFor baseline offline Sortformer training, we follow the configuration described in [18] with minor modifications. First, instead of the 115M-parameter NEST encoder [19] trained on 80-dimensional Mel-spectrogram features and English speech, we use an advanced 109M-parameter version trained on multilingual data with 128-dimensional Mel-spectrograms. Second, we remove global feature normalization, as it is unsuitable for streaming. As in [18], temporal resolution of Sortformer output is 80 ms, and the maximum number of speakers is four. The total number of parameters is 117M.\n\nThe offline Sortformer checkpoint is then fine-tuned with the AOSC mechanism. During training, we process 90-second samples in sequential 15-second windows, updating the speaker cache at each step. Speaker cache size used for training is 15 seconds (188 frames). For speaker cache update mechanism (subsection 3.2), parameters used are frames, . Step 5 was applied twice: strong boosting of frames per speaker by , and weak boosting of frames per speaker by .\n\nNotably, we do not apply common data augmentation techniques such as SpecAugment [35] or RIR+Noise augmentation [36]. Instead, we introduce a random permutation of all speakers in the speaker cache at each streaming step. Additionally, to make the model rely less on future context, we limit the right context of self-attention to 7 frames (560 ms) with a 50% probability for each training batch. All model training runs are conducted with a batch size of 4 on 64×NVIDIA Tesla V100 GPUs.\n\n### 4.3 Evaluation and Comparative Analysis\n\nTable 1 presents the evaluation results of our proposed system across several popular speaker diarization benchmark datasets. Note that, while Sortformer is primarily designed and optimized for scenarios with up to 4 speakers, we also evaluate its performance on benchmarks with 5+ speakers to understand the system’s behavior beyond its primary design scope.\n\nWe compare three variants:\n\n* 1.\n\n  Offline Sortformer: An offline system where the entire input audio is processed at once.\n* 2.\n\n  Offline Sortformer-AOSC: A system that employs AOSC only during inference, without fine-tuning.\n* 3.\n\n  Streaming Sortformer-AOSC: A fully streaming system fine-tuned with the AOSC module to optimize performance.\n\nThe setup details for each latency configuration are provided in Table 2. It should be noted that the declared latency values refer to the input buffer delay and do not include algorithmic latency from computation. To quantify this algorithmic latency, we report the Real-Time Factor (RTF), defined as the time taken to process a recording divided by its length. These RTF measurements were performed with a batch size of 1 on an NVIDIA RTX 6000 Ada Generation GPU.\n\n|  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n| Latency | Chunk | Right | FIFO | Update | Speaker | RTF |\n| Size | Context | Queue | Period | Cache |\n| [sec] | [frame count] |\n| 10.0 | 124 | 1 | 124 | 124 | 188 | 0.005 |\n| 1.04 | 6 | 7 | 188 | 144 | 188 | 0.093 |\n| 0.32 | 3 | 1 | 188 | 144 | 188 | 0.180 |\n\nIt is important to emphasize that, unlike most studies that fine-tune their models separately for each evaluation dataset, our DERs reported in Table 1 are achieved with a single model, without any dataset-specific fine-tuning across all evaluation sets. However, we note that each dataset has a different DER evaluation setup, particularly with respect to collar length. To address errors arising from variations in collar length and annotation styles, we apply timestamp post-processing consisting of six operations: onset thresholding, offset thresholding, onset padding, offset padding, and the removal of short silences or speech segments below a specified threshold. Two distinct sets of post-processing parameters were tuned on recordings with a maximum of 4 speakers: the first on the DIHARD III Dev split for DIHARD III Eval, and the second on the CALLHOME Part1 split for CALLHOME Part2 and CH109.\n\nThe evaluation reveals several important insights. First, AOSC works with the offline Sortformer even without fine-tuning. However, DER significantly increases in this mode, highlighting that fine-tuning with AOSC is essential for optimal results.\n\nNotably, streaming Sortformer demonstrates solid performance on 5+ speaker subsets, while having a constraint of 4 speakers by design. This suggests that the system is able to accurately and robustly track the four most dominant speakers in a conversation, thereby effectively managing the diarization task in these more complex scenarios.\n\nAnother notable observation is that, for DIHARD III and CALLHOME 4+ speakers, the streaming Sortformer outperforms the offline model. This likely stems from the offline Sortformer’s underperformance on long recordings due to a mismatch with 90-second training samples. In contrast, streaming Sortformer avoids this issue with its fixed inference window.\n\nFinally, in comparison with previously published streaming systems, our system achieves state-of-the-art results. Furthermore, although performance expectedly decreases as latency is reduced, the degradation is not severe. Even with a very low latency of 0.32 seconds, the model continues to deliver highly competitive performance. This underscores the robustness and flexibility of the proposed system.\n\n## 5 Conclusion\n\nIn this paper, we propose a streaming version of the Sortformer diarization model, incorporating a novel speaker cache mechanism called AOSC. Our speaker cache management technique dynamically adjusts the cache size for each speaker, focusing on speech frames that are most valuable for caching. The proposed streaming diarization framework achieves state-of-the-art performance on datasets such as DIHARD III and CALLHOME for scenarios with up to four speakers. For future work, we plan to extend the system to handle up to eight speakers, broadening its applicability. Additionally, we aim to integrate the streaming Sortformer diarizer into various multi-speaker speech processing tasks, including ASR, speech translation, and summarization, enabling real-world applications such as broadcasting and meeting transcription. We hope our research will inspire further advancements in multi-speaker ASR, speaker diarization, and other related speech technologies.\n\n## References\n\n* [1] Y. Fujita, N. Kanda, S. Horiguchi, K. Nagamatsu, and S. Watanabe, “End-to-end neural speaker diarization with permutation-free objectives,” in Proc. Interspeech 2019, 2019, pp. 4300–4304.\n* [2] Y. Fujita, N. Kanda, S. Horiguchi, Y. Xue, K. Nagamatsu, and S. Watanabe, “End-to-end neural speaker diarization with self-attention,” in 2019 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU). IEEE, 2019, pp. 296–303.\n* [3] D. Yu, M. Kolbæk, Z.-H. Tan, and J. Jensen, “Permutation invariant training of deep models for speaker-independent multi-talker speech separation,” in 2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2017, pp. 241–245.\n* [4] Y. Fujita, S. Watanabe, S. Horiguchi, Y. Xue, J. Shi, and K. Nagamatsu, “Neural speaker diarization with speaker-wise chain rule,” arXiv preprint arXiv:2006.01796, 2020.\n* [5] Y. Takashima, Y. Fujita, S. Watanabe, S. Horiguchi, P. García, and K. Nagamatsu, “End-to-end speaker diarization conditioned on speech activity and overlap detection,” in 2021 IEEE Spoken Language Technology Workshop (SLT). IEEE, 2021, pp. 849–856.\n* [6] S. Horiguchi, Y. Fujita, S. Watanabe, Y. Xue, and K. Nagamatsu, “End-to-end speaker diarization for an unknown number of speakers with encoder-decoder based attractors,” in Proc. Interspeech 2020, 2020, pp. 269–273.\n* [7] S. Horiguchi, Y. Fujita, S. Watanabe, Y. Xue, and P. Garcia, “Encoder-decoder based attractors for end-to-end neural diarization,” IEEE/ACM Transactions on Audio, Speech, and Language Processing, vol. 30, pp. 1493–1507, 2022.\n* [8] S. Horiguchi, S. Watanabe, P. García, Y. Takashima, and Y. Kawaguchi, “Online neural diarization of unlimited numbers of speakers using global and local attractors,” IEEE/ACM Transactions on Audio, Speech, and Language Processing, vol. 31, pp. 706–720, 2022.\n* [9] Z. Chen, B. Han, S. Wang, and Y. Qian, “Attention-based encoder-decoder end-to-end neural diarization with embedding enhancer,” IEEE/ACM Transactions on Audio, Speech, and Language Processing, vol. 32, pp. 1636–1649, 2024.\n* [10] E. Han, C. Lee, and A. Stolcke, “BW-EDA-EEND: Streaming end-to-end neural speaker diarization for a variable number of speakers,” in ICASSP 2021-2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2021, pp. 7193–7197.\n* [11] Y. Xue, S. Horiguchi, Y. Fujita, Y. Takashima, S. Watanabe, L. P. G. Perera, and K. Nagamatsu, “Online streaming end-to-end neural diarization handling overlapping speech and flexible numbers of speakers,” in Interspeech 2021, 2021, pp. 3116–3120.\n* [12] Y. Xue, S. Horiguchi, Y. Fujita, S. Watanabe, P. García, and K. Nagamatsu, “Online end-to-end neural diarization with speaker-tracing buffer,” in 2021 IEEE Spoken Language Technology Workshop (SLT). IEEE, 2021, pp. 841–848.\n* [13] D. Liang, N. Shao, and X. Li, “Frame-wise streaming end-to-end speaker diarization with non-autoregressive self-attention-based attractors,” in ICASSP 2024-2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2024, pp. 10 521–10 525.\n* [14] D. Liang and X. Li, “LS-EEND: Long-form streaming end-to-end neural diarization with online attractor extraction,” arXiv preprint arXiv:2410.06670, 2024.\n* [15] I. Medennikov, M. Korenevsky, T. Prisyach, Y. Khokhlov, M. Korenevskaya, I. Sorokin, T. Timofeeva, A. Mitrofanov, A. Andrusenko, I. Podluzhny et al., “Target-speaker voice activity detection: a novel approach for multi-speaker diarization in a dinner party scenario,” in Proc. Interspeech 2020, 2020, pp. 274–278.\n* [16] W. Wang and M. Li, “End-to-end online speaker diarization with target speaker tracking,” arXiv preprint arXiv:2411.13849, 2023.\n* [17] M. Cheng, Y. Lin, and M. Li, “Sequence-to-sequence neural diarization with automatic speaker detection and representation,” arXiv preprint arXiv:2411.13849, 2024.\n* [18] T. Park, I. Medennikov, K. Dhawan, W. Wang, H. Huang, N. R. Koluguri, K. C. Puvvada, J. Balam, and B. Ginsburg, “Sortformer: Seamless integration of speaker diarization and asr by bridging timestamps and tokens,” arXiv preprint arXiv:2409.06656, 2024.\n* [19] H. Huang, T. Park, K. Dhawan, I. Medennikov, K. C. Puvvada, N. R. Koluguri, W. Wang, J. Balam, and B. Ginsburg, “NEST: Self-supervised fast conformer as all-purpose seasoning to speech processing tasks,” in ICASSP 2025-2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 2025, pp. 1–5.\n* [20] D. Rekesh, N. R. Koluguri, S. Kriman, S. Majumdar, V. Noroozi, H. Huang, O. Hrinchuk, K. Puvvada, A. Kumar, J. Balam et al., “Fast conformer with linearly scalable attention for efficient speech recognition,” in 2023 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU). IEEE, 2023, pp. 1–8.\n* [21] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, “Attention is all you need,” Advances in neural information processing systems, vol. 30, 2017.\n* [22] C. Cieri, D. Miller, and K. Walker, “The Fisher Corpus: A Resource for the Next Generations of Speech-to-text,” in Proc. LREC, 2004, pp. 69–71.\n* [23] University of Edinburgh, “The AMI corpus,” https://www.openslr.org/16/.\n* [24] F. Landini, J. Profant, M. Diez, and L. Burget, “Bayesian HMM clustering of x-vector sequences (VBx) in speaker diarization: theory, implementation and analysis on standard tasks,” Computer Speech & Language, vol. 71, p. 101254, 2022.\n* [25] N. Ryant, K. Church, C. Cieri, J. Du, S. Ganapathy, and M. Liberman, “Third DIHARD challenge evaluation plan,” arXiv preprint arXiv:2006.05815, 2020.\n* [26] J. S. Chung, J. Huh, A. Nagrani, T. Afouras, and A. Zisserman, “Spot the conversation: speaker diarisation in the wild,” in Proc. Interspeech 2020, 2020, pp. 299–303.\n* [27] University of Edinburgh, “The ICSI meeting corpus,” https://groups.inf.ed.ac.uk/ami/icsi/.\n* [28] Y. Fu, L. Cheng, S. Lv, Y. Jv, Y. Kong, Z. Chen, Y. Hu, L. Xie, J. Wu, H. Bu et al., “AISHELL-4: An open source dataset for speech enhancement, separation, recognition and speaker diarization in conference scenario,” in Proc. Interspeech 2021, 2021, pp. 3665–3669.\n* [29] Kaldi, “Kaldi x-vector Recipe v2,” https://github.com/kaldi-asr/kaldi/tree/master/egs/callhome\\_diarization/v2.\n* [30] M. Przybocki and A. Martin, “2000 NIST Speaker Recognition Evaluation,” 2001. [Online]. Available: https://catalog.ldc.upenn.edu/LDC2001S97\n* [31] F. Yu, S. Zhang, Y. Fu, L. Xie, S. Zheng, Z. Du, W. Huang, P. Guo, Z. Yan, B. Ma, X. Xu, and H. Bu, “M2MeT: The ICASSP 2022 multi-channel multi-party meeting transcription challenge,” in Proc. ICASSP. IEEE, 2022.\n* [32] M. V. Segbroeck, A. Zaid, K. Kutsenko, C. Huerta, T. Nguyen, X. Luo, B. Hoffmeister, J. Trmal, M. Omologo, and R. Maas, “DiPCo–dinner party corpus,” in Proc. Interspeech 2020, 2020, pp. 434–436.\n* [33] A. Mitrofanov, T. Prisyach, T. Timofeeva, S. Novoselov, M. Korenevsky, Y. Khokhlov, A. Akulov, A. Anikin, R. Khalili, I. Lezhenin et al., “STCON system for the CHiME-8 challenge,” in Proc. CHiME 2024, 2024, pp. 13–17.\n* [34] A. Canavan, D. Graff, and G. Zipperlen, “Callhome american english speech,” Web Download, Philadelphia, 1997, lDC97S42. [Online]. Available: https://catalog.ldc.upenn.edu/LDC97S42\n* [35] D. S. Park, W. Chan, Y. Zhang, C.-C. Chiu, B. Zoph, E. D. Cubuk, and Q. V. Le, “SpecAugment: A simple data augmentation method for automatic speech recognition,” in Proc. Interspeech 2019, 2019, pp. 2613–2617.\n* [36] T. Ko, V. Peddinti, D. Povey, M. L. Seltzer, and S. Khudanpur, “A study on data augmentation of reverberant speech for robust speech recognition,” in 2017 IEEE international conference on acoustics, speech and signal processing (ICASSP). IEEE, 2017, pp. 5220–5224.",
+      "retrieval": {
+        "provider": "tinyfish",
+        "method": "fetch"
+      }
+    }
+  ],
+  "selection_manifest": {
+    "candidates": [
+      {
+        "index": 0,
+        "url": "https://www.researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer",
+        "canonical_url": "https://researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "url:https://researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer#group-0",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "researchgate.net",
+        "primary_source_hints": []
+      },
+      {
+        "index": 1,
+        "url": "https://www.alphaxiv.org/abs/2310.08696",
+        "canonical_url": "https://alphaxiv.org/abs/2310.08696",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://alphaxiv.org/abs/2310.08696#group-1",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://www.alphaxiv.org/abs/2310.08696",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "alphaxiv.org",
+        "primary_source_hints": []
+      },
+      {
+        "index": 2,
+        "url": "https://arxiv.org/html/2507.18446v1",
+        "canonical_url": "https://arxiv.org/html/2507.18446v1",
+        "status": "selected",
+        "reason": "relevance_and_domain_diversity",
+        "publication_key": "arxiv:2507.18446#group-2",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/html/2507.18446v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 5,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 3,
+        "url": "http://arxiv.org/pdf/2006.02616v1",
+        "canonical_url": "http://arxiv.org/pdf/2006.02616v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2006.02616#group-3",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "http://arxiv.org/pdf/2006.02616v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 3,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 4,
+        "url": "https://arxiv.org/pdf/2006.02616v2",
+        "canonical_url": "https://arxiv.org/pdf/2006.02616v2",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2006.02616#group-4",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2006.02616v2",
+        "versions": [
+          "v2"
+        ],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 5,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 5,
+        "url": "https://arxiv.org/pdf/2111.13803v1",
+        "canonical_url": "https://arxiv.org/pdf/2111.13803v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2111.13803#group-5",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2111.13803v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [],
+        "score": 4,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 6,
+        "url": "https://docs.nvidia.com/nemo/speech/3.0.0/asr/speaker_diarization/models.html",
+        "canonical_url": "https://docs.nvidia.com/nemo/speech/3.0.0/asr/speaker_diarization/models.html",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://docs.nvidia.com/nemo/speech/3.0.0/asr/speaker_diarization/models.html#group-6",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://docs.nvidia.com/nemo/speech/3.0.0/asr/speaker_diarization/models.html",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "docs.nvidia.com",
+        "primary_source_hints": [
+          "documentation"
+        ]
+      },
+      {
+        "index": 7,
+        "url": "https://arxiv.org/pdf/2310.08696",
+        "canonical_url": "https://arxiv.org/pdf/2310.08696",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2310.08696#group-7",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2310.08696",
+        "versions": [],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 2,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 8,
+        "url": "https://arxiv.org/pdf/2310.08696v1",
+        "canonical_url": "https://arxiv.org/pdf/2310.08696v1",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "arxiv:2310.08696#group-8",
+        "dedup_basis": "explicit",
+        "mirror_of": null,
+        "selected_group": "https://arxiv.org/pdf/2310.08696v1",
+        "versions": [
+          "v1"
+        ],
+        "identity_conflicts": [
+          "arxiv_version"
+        ],
+        "score": 2,
+        "domain": "arxiv.org",
+        "primary_source_hints": [
+          "arxiv_or_doi"
+        ]
+      },
+      {
+        "index": 9,
+        "url": "https://vast.ai/article/whisper-pyannote-sortformer-diarization-vast?srsltid=AYCX9vJUKy4cKQAYlSFS7e8aFC8ugJEoSIc8vMAX4WjSFYxqf4ZI8nRl",
+        "canonical_url": "https://vast.ai/article/whisper-pyannote-sortformer-diarization-vast?srsltid=AYCX9vJUKy4cKQAYlSFS7e8aFC8ugJEoSIc8vMAX4WjSFYxqf4ZI8nRl",
+        "status": "rejected",
+        "reason": "page_limit",
+        "publication_key": "url:https://vast.ai/article/whisper-pyannote-sortformer-diarization-vast?srsltid=AYCX9vJUKy4cKQAYlSFS7e8aFC8ugJEoSIc8vMAX4WjSFYxqf4ZI8nRl#group-9",
+        "dedup_basis": "url",
+        "mirror_of": null,
+        "selected_group": "https://vast.ai/article/whisper-pyannote-sortformer-diarization-vast?srsltid=AYCX9vJUKy4cKQAYlSFS7e8aFC8ugJEoSIc8vMAX4WjSFYxqf4ZI8nRl",
+        "versions": [],
+        "identity_conflicts": [],
+        "score": 3,
+        "domain": "vast.ai",
+        "primary_source_hints": []
+      }
+    ],
+    "selected": [
+      "https://www.researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer",
+      "https://arxiv.org/html/2507.18446v1"
+    ],
+    "limitation": "Publication grouping and representation preferences are heuristics, not verified identity, version equivalence, access, primary status or scientific reliability; title candidates may attach to the newest explicit arXiv version. DNS and redirects are not checked."
+  },
+  "retrieval_log": [
+    {
+      "provider": "archive",
+      "operation": "scan",
+      "outcome": "complete",
+      "eligible_urls": 35,
+      "max_age_days": 30
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "started"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "search",
+      "outcome": "response_received"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://www.researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "archive",
+      "operation": "read",
+      "requested_url": "https://arxiv.org/html/2507.18446v1",
+      "outcome": "miss",
+      "error_code": "no_bound_origin"
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "outcome": "started",
+      "requested_urls": [
+        "https://www.researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer",
+        "https://arxiv.org/html/2507.18446v1"
+      ]
+    },
+    {
+      "provider": "tinyfish",
+      "operation": "read",
+      "requested_urls": [
+        "https://www.researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer",
+        "https://arxiv.org/html/2507.18446v1"
+      ],
+      "outcome": "incomplete",
+      "error_codes": [
+        "bot_blocked"
+      ]
+    },
+    {
+      "provider": "valyu",
+      "operation": "read",
+      "requested_url": "https://www.researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer",
+      "outcome": "started"
+    },
+    {
+      "provider": "valyu",
+      "operation": "read",
+      "requested_url": "https://www.researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer",
+      "outcome": "not_called",
+      "error_code": "missing_key",
+      "reserved_usd": 0
+    }
+  ],
+  "limitation": "Fetched content, not a verified scientific conclusion; primary-source hints are unverified heuristics",
+  "schema_version": 2,
+  "collection_status": "available",
+  "unavailable_urls": [
+    "https://www.researchgate.net/publication/350395585_Online_End-To-End_Neural_Diarization_with_Speaker-Tracing_Buffer"
+  ],
+  "error_codes": [
+    "resource_unavailable"
+  ],
+  "search_results_count": 10,
+  "fetch_attempted": true
+}
